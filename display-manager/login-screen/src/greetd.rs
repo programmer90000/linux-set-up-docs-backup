@@ -42,9 +42,23 @@ pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[Str
                 }
             }
             Response::Success => {
+                let env = vec![
+                    format!("HOME=/home/{}", username),
+                    format!("USER={}", username),
+                    format!("WAYFIRE_CONFIG_FILE=/home/{}/.config/wayfire/wayfire.ini", username),
+                    "XDG_SESSION_TYPE=wayland".to_string(),
+                    "XDG_CURRENT_DESKTOP=wayfire".to_string(),
+                    "PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin".to_string(),
+                ];
+
+                let session_cmd = vec![
+                    "wayfire".to_string(),
+                    "-d".to_string(),
+                ];
+
                 Request::StartSession {
-                    cmd: session_cmd.to_vec(),
-                    env: vec![],
+                    cmd: session_cmd,
+                    env,
                 }
                 .write_to(&mut stream)
                 .map_err(|e| format!("Failed to send StartSession: {e}"))?;
