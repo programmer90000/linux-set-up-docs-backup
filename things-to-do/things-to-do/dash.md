@@ -16,10 +16,6 @@ Add a lock option to the power menu
 
 Remove the wheeltani widget. It should appear on the dash when wheeltani is running
 
-Add a right click context menu to open the network app. Open `nm-connection-editor`
-
-Display a small window when WiFi is pressed
-
 Move the bluetooth widget inside the show_more widget. It should appear on the dash when bluetooth is connected
 
 Remove the keyboard widget. It should appear on the dash when the keyboard layout is changed
