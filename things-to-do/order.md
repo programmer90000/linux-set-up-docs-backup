@@ -1,5 +1,7 @@
 [problems-to-fix.md](things-to-do/problems-to-fix.md)
 
+Create a new file in the backup repo containing the commit ID of the last working commit
+
 Setup Wayfire
 
 Setup all of the apps. To setup Brave, run the [/compare-brave-config-files.sh](../compare-brave-config-files.sh) file in the root of this repo. First update the file to also copy the Preferences file
