@@ -51,13 +51,11 @@ pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[Str
                     "PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin".to_string(),
                 ];
                 
-                let session_cmd = vec![
-                    "wayfire".to_string(),
-                    "-d".to_string(),
-                ];
+                let mut final_cmd = session_cmd.to_vec();
+                final_cmd.push("-d".to_string());
                 
                 Request::StartSession {
-                    cmd: session_cmd,
+                    cmd: final_cmd,
                     env,
                 }
                 .write_to(&mut stream)
