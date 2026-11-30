@@ -2,8 +2,6 @@ Setup the popups that appear for each item in the dash. Test that all of the but
 
 Use [../../dash/HOW-TO-MAKE-WIDGETS-ONLY-APPEAR-WHEN-NEEDED.md](../../dash/HOW-TO-MAKE-WIDGETS-ONLY-APPEAR-WHEN-NEEDED.md)
 
-Look for a calender and clock app which supports Saudi Arabia time and date and allows creating widgets from it
-
 Test if the options in the power menu work
 
 Note: I installed evtest using sudo apt install evtest
