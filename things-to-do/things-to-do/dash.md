@@ -8,7 +8,7 @@ Note: I installed evtest using sudo apt install evtest
 
 Update the order of items and where they appear
 
-Open the calendar app when clicking the date/ time - Clone and install
+Open the calendar app when clicking the date/ time - Clone and install Waycal [https://github.com/ForrestKnight/waycal.git](https://github.com/ForrestKnight/waycal.git)
 
 Add a lock option to the power menu
 
