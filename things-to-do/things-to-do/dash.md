@@ -2,7 +2,7 @@ Setup the popups that appear for each item in the dash. Test that all of the but
 
 Open the calendar app when clicking the date/ time - Clone and install Waycal [https://github.com/ForrestKnight/waycal.git](https://github.com/ForrestKnight/waycal.git)
 
-Test if the options in the power menu work
+Test if the options in the power menu work. Add an option for hibernate
 
 Note: I installed evtest using sudo apt install evtest
 
