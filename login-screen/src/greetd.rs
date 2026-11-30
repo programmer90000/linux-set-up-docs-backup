@@ -51,8 +51,7 @@ pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[Str
                     "PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin".to_string(),
                 ];
                 
-                let mut final_cmd = session_cmd.to_vec();
-                final_cmd.push("-d".to_string());
+                let final_cmd = session_cmd.to_vec();
                 
                 Request::StartSession {
                     cmd: final_cmd,
