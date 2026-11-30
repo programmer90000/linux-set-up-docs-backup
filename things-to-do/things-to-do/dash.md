@@ -6,8 +6,6 @@ Look for a calender and clock app which supports Saudi Arabia time and date and 
 
 Look for a volume manager
 
-Look for a network manager to manage WiFi and Bluetooth
-
 Test if the options in the power menu work
 
 Note: I installed evtest using sudo apt install evtest
@@ -30,4 +28,4 @@ Remove the wheeltani widget. It should appear on the dash when wheeltani is runn
 
 Display a small window when WiFi is pressed
 
-Add a right click context menu to open the network app
+Add a right click context menu to open the network app. Open `nm-connection-editor`
