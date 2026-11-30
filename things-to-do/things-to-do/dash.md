@@ -6,7 +6,7 @@ Test if the options in the power menu work
 
 Note: I installed evtest using sudo apt install evtest
 
-Add a lock option to the power menu
+Add a lock option to the power menu. First rename the lock screen
 
 Update the order of items and where they appear
 
