@@ -6,7 +6,7 @@ Test if the options in the power menu work
 
 Note: I installed evtest using sudo apt install evtest
 
-Add a lock option to the power menu. First rename the lock screen
+Rename the login screen command. It is currently `wayfire-greetd-ui`. Set it to enable straight away but not to run
 
 Update the order of items and where they appear
 
