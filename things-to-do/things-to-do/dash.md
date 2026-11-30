@@ -4,8 +4,6 @@ Use [../../dash/HOW-TO-MAKE-WIDGETS-ONLY-APPEAR-WHEN-NEEDED.md](../../dash/HOW-T
 
 Look for a calender and clock app which supports Saudi Arabia time and date and allows creating widgets from it
 
-Look for a volume manager
-
 Test if the options in the power menu work
 
 Note: I installed evtest using sudo apt install evtest
