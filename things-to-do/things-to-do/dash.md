@@ -12,8 +12,6 @@ Update the order of items and where they appear
 
 Open the calendar app when clicking the date/ time
 
-Add a right click context menu to open the volume app
-
 Add a lock option to the power menu
 
 Remove the wheeltani widget. It should appear on the dash when wheeltani is running
