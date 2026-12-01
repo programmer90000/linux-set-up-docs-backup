@@ -1,5 +1,3 @@
-Setup the popups that appear for each item in the dash. Test that all of the buttons work. If a button in the other widgets panel needs to, it should automatically be added to the dash
-
 Test if the options in the power menu work
 
 Note: I installed evtest using sudo apt install evtest
