@@ -6,6 +6,4 @@ Update the order of items and where they appear
 
 Update the wheeltani widget. Currently, it uses polling to check if wheeltani is running
 
-Remove the bluetooth widget. It should appear on the dash when bluetooth is connected
-
 Remove the MPD widget. It should appear on the dash when MPD is running. I will need to install a package. Run: `sudo apt install playerctl mpv-mpris`
