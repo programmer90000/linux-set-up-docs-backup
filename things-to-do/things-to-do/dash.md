@@ -10,4 +10,4 @@ Remove the bluetooth widget. It should appear on the dash when bluetooth is conn
 
 Remove the keyboard widget. It should appear on the dash when the keyboard layout is changed
 
-Remove the MPD widget. It should appear on the dash when MPD is running
+Remove the MPD widget. It should appear on the dash when MPD is running. I will need to install a package. Run: `sudo apt install playerctl mpv-mpris`
