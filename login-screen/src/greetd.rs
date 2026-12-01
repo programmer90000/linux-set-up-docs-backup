@@ -51,13 +51,9 @@ pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[Str
                     "PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin".to_string(),
                 ];
                 
-                let session_cmd = vec![
-                    "wayfire".to_string(),
-                    "-d".to_string(),
-                ];
-                
+                // Use the session_cmd passed from main.rs (contains wayfire -c /home/user/.config/wayfire/wayfire.ini)
                 Request::StartSession {
-                    cmd: session_cmd,
+                    cmd: session_cmd.to_vec(),
                     env,
                 }
                 .write_to(&mut stream)
