@@ -1,4 +1,4 @@
-[problems-to-fix.md](things-to-do/problems-to-fix.md)
+Wayfire doesn't autostart anything when I login via the login screen. Log the areas the login screen looks at when logging in to find the problem
 
 Create a new file in the backup repo containing the commit ID of the last working commit
 
