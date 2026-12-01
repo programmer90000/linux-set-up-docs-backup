@@ -5,7 +5,7 @@ use std::fs::File;
 use std::io::{BufRead, BufReader};
 use std::path::Path;
 use std::process::Command;
-use std::sync::mpsc;
+use std::thread;
 use std::time::Duration;
 
 pub fn build(ctx: &Ctx) -> gtk::Widget {
@@ -21,36 +21,36 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
         let _ = Command::new("mkfifo").arg(fifo_path).status();
     }
 
-    // Create a thread-safe channel for communication
-    let (sender, receiver) = mpsc::channel::<bool>();
+    // Use async-channel to allow awaiting messages natively on the GLib main loop
+    let (sender, receiver) = async_channel::unbounded();
 
     // Spawn a background thread to read from the FIFO safely
-    std::thread::spawn(move || {
+    thread::spawn(move || {
         loop {
             if let Ok(file) = File::open(fifo_path) {
                 let reader = BufReader::new(file);
                 for line in reader.lines() {
                     if let Ok(status) = line {
                         let active = status.trim() == "active";
-                        if sender.send(active).is_err() {
+                        // send_blocking allows pushing data from a standard OS thread into an async channel
+                        if sender.send_blocking(active).is_err() {
                             break;
                         }
                     }
                 }
             } else {
-                std::thread::sleep(Duration::from_secs(1));
+                thread::sleep(Duration::from_secs(1));
             }
         }
     });
 
     let label_clone = label.clone();
     
-    // Poll the channel receiver on the main GTK thread non-blockingly
-    glib::timeout_add_local(Duration::from_millis(100), move || {
-        while let Ok(active) = receiver.try_recv() {
+    // Await messages on the GLib event loop asynchronously (event-driven, zero polling)
+    glib::spawn_future_local(async move {
+        while let Ok(active) = receiver.recv().await {
             label_clone.set_visible(active);
         }
-        glib::ControlFlow::Continue
     });
 
     label.upcast()
