@@ -6,7 +6,7 @@ Test if the options in the power menu work. Add an option for hibernate
 
 Note: I installed evtest using sudo apt install evtest
 
-Rename the login screen command. It is currently `wayfire-greetd-ui`. Set it to enable straight away but not to run
+Update the login screen to enable straight away but not to run
 
 Update the order of items and where they appear
 
