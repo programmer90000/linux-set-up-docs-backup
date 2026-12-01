@@ -4,7 +4,7 @@ Note: I installed evtest using sudo apt install evtest
 
 Update the order of items and where they appear
 
-Remove the wheeltani widget. It should appear on the dash when wheeltani is running
+Update the wheeltani widget. Currently, it uses polling to check if wheeltani is running
 
 Remove the bluetooth widget. It should appear on the dash when bluetooth is connected
 
