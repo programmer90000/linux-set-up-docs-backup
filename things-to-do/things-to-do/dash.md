@@ -2,8 +2,6 @@ Test if the options in the power menu work
 
 Note: I installed evtest using sudo apt install evtest
 
-Update the login screen to enable straight away but not to run
-
 Update the order of items and where they appear
 
 Remove the wheeltani widget. It should appear on the dash when wheeltani is running
