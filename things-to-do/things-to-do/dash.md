@@ -1,4 +1,4 @@
-Test if the options in the power menu work
+Test if the options in the power menu work. Add a hibernate option. Write docs for the swap space and how to increase it
 
 Update the order of items and where they appear
 
