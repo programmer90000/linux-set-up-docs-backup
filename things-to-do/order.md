@@ -2,8 +2,6 @@ Wayfire doesn't autostart anything when I login via the login screen. Log the ar
 
 Create a new file in the backup repo containing the commit ID of the last working commit
 
-Reword commit d04436262b996ce0e006d221011f87c460e409a8 in the main repo. It should be in the main repo but the commit message is TEMP
-
 Setup Wayfire
 
 Setup all of the apps. To setup Brave, run the [/compare-brave-config-files.sh](../compare-brave-config-files.sh) file in the root of this repo. First update the file to also copy the Preferences file
