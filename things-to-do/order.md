@@ -1,6 +1,6 @@
 Create a new file in the backup repo containing the commit ID of the last working commit
 
-Test commit c09c4f522f57ab4b232ad8e52922f7bec65c2e10. If it works, write it as the last working commit
+Test commit c89f9d414a22c026f6aca90e2d3f51f2bc630962. If it works, write it as the last working commit
 
 Setup Wayfire
 
