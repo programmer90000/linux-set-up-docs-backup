@@ -1,8 +1,6 @@
-Wayfire doesn't autostart anything when I login via the login screen. Log the areas the login screen looks at when logging in to find the problem
+After installing everything else using the main repo, the login screen in this backup repo works at commit 2169c3ae92563aad1710c475efbfc506ad8d55f1. In the main repo, wayfire doesn't autostart anything when I login via the login screen
 
 Create a new file in the backup repo containing the commit ID of the last working commit
-
-Test commit 25b13fd489287439dca08d5967e76d8a3653a119. If it works, write it as the last working commit. I am currently testing it.
 
 Setup Wayfire
 
