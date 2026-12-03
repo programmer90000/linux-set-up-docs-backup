@@ -2,6 +2,8 @@ Setup Neovim and its plugins. I have completed installing them. I need to set th
 
 Setup Tmux and its plugins. I have completed installing them. I need to set them up
 
+Setup all of the apps. To setup Brave, run the [/compare-brave-config-files.sh](../compare-brave-config-files.sh) file in the root of this repo. First update the file to also copy the Preferences file
+
 | Feature | Supported |
 |---------|-----------|
 | KeePassXc | ✅ |
