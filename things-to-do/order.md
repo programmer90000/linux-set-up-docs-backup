@@ -1,8 +1,6 @@
 1. [login-screen.md](things-to-do/login-screen.md)
-2. [wayfire.md](things-to-do/wayfire.md)
-
-Setup Wayfire
-
+4. [wayfire.md](things-to-do/wayfire.md)
+
 Setup all of the apps. To setup Brave, run the [/compare-brave-config-files.sh](../compare-brave-config-files.sh) file in the root of this repo. First update the file to also copy the Preferences file
 
 1. [dash.md](things-to-do/dash.md)
