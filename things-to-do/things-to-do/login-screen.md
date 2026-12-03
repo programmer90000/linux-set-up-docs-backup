@@ -1,4 +1,4 @@
-Try using Claude to fix it
+Try using Claude to fix it. On the Claude account in main Outlook account, I have asked Claude
 
 I have installed everything else using the main repo. The login screen in this backup repo works at commit 2169c3ae92563aad1710c475efbfc506ad8d55f1.
 
