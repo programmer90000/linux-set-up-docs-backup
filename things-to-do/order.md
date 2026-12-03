@@ -1,4 +1,5 @@
 1. [login-screen.md](things-to-do/login-screen.md)
+2. [wayfire.md](things-to-do/wayfire.md)
 
 Setup Wayfire
 
