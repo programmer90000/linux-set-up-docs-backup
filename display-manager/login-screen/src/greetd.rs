@@ -1,29 +1,12 @@
 use greetd_ipc::codec::SyncCodec;
 use greetd_ipc::{AuthMessageType, ErrorType, Request, Response};
 use std::env;
-use std::fs::OpenOptions;
-use std::io::Write;
 use std::os::unix::net::UnixStream;
 use std::process::Command;
-
-fn log_debug(content: &str) {
-    if let Ok(mut file) = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open("/tmp/login-debug.log") 
-    {
-        let _ = writeln!(file, "{}", content);
-    }
-}
 
 pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[String]) -> Result<(), String> {
     let sock_path = env::var("GREETD_SOCK")
         .map_err(|_| "GREETD_SOCK environment variable is not set".to_string())?;
-    
-    log_debug(&format!("Attempting login for username: {}", username));
-    log_debug(&format!("GREETD_SOCK: {}", sock_path));
-    log_debug(&format!("Session command: {:?}", session_cmd));
-    log_debug(&format!("Password length: {}", password.len()));
     
     let mut stream = UnixStream::connect(&sock_path)
         .map_err(|e| format!("Failed to connect to greetd socket: {e}"))?;
@@ -55,12 +38,10 @@ pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[Str
 
                 if matches!(auth_message_type, AuthMessageType::Error) {
                     let _ = cancel_session(&mut stream);
-                    log_debug(&format!("Auth error message received: {}", auth_message));
                     return Err(auth_message);
                 }
             }
             Response::Success => {
-                log_debug("Authentication successful! Starting session...");
                 let env = vec![
                     format!("HOME=/home/{}", username),
                     format!("USER={}", username),
@@ -79,19 +60,15 @@ pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[Str
                 
                 match Response::read_from(&mut stream) {
                     Ok(Response::Success) => {
-                        log_debug("Session started successfully.");
                         return Ok(());
                     }
                     Ok(Response::Error { description, .. }) => {
-                        log_debug(&format!("Error starting session: {}", description));
                         return Err(description);
                     }
                     Ok(_) => {
-                        log_debug("Unexpected response starting session");
                         return Err("Unexpected response starting session".to_string());
                     }
                     Err(e) => {
-                        log_debug(&format!("Socket error starting session: {e}"));
                         return Err(format!("Socket error starting session: {e}"));
                     }
                 }
@@ -101,7 +78,6 @@ pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[Str
                 description,
             } => {
                 let _ = cancel_session(&mut stream);
-                log_debug(&format!("Response error: {:?} - {}", error_type, description));
                 return match error_type {
                     ErrorType::AuthError => Err("Authentication failed".to_string()),
                     ErrorType::Error => Err(description),
@@ -118,6 +94,5 @@ fn cancel_session(stream: &mut UnixStream) -> Result<(), ()> {
 }
 
 pub fn system_power_action(action: &str) {
-    log_debug(&format!("Executing power action: {}", action));
     let _ = Command::new("loginctl").arg(action).spawn();
 }
