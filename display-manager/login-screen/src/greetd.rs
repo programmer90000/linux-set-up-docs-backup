@@ -1,8 +1,25 @@
 use greetd_ipc::codec::SyncCodec;
 use greetd_ipc::{AuthMessageType, ErrorType, Request, Response};
 use std::env;
+use std::fs;
 use std::os::unix::net::UnixStream;
 use std::process::Command;
+
+fn get_user_uid(username: &str) -> u32 {
+    fs::read_to_string("/etc/passwd")
+        .ok()
+        .and_then(|content| {
+            content.lines().find_map(|line| {
+                let parts: Vec<&str> = line.split(':').collect();
+                if parts.len() >= 3 && parts[0] == username {
+                    parts[2].parse::<u32>().ok()
+                } else {
+                    None
+                }
+            })
+        })
+        .unwrap_or(1000)
+}
 
 pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[String]) -> Result<(), String> {
     let sock_path = env::var("GREETD_SOCK")
@@ -42,9 +59,12 @@ pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[Str
                 }
             }
             Response::Success => {
+                let uid = get_user_uid(username);
                 let env = vec![
                     format!("HOME=/home/{}", username),
                     format!("USER={}", username),
+                    format!("UID={}", uid),
+                    format!("XDG_RUNTIME_DIR=/run/user/{}", uid),
                     format!("WAYFIRE_CONFIG_FILE=/home/{}/.config/wayfire/wayfire.ini", username),
                     "XDG_SESSION_TYPE=wayland".to_string(),
                     "XDG_CURRENT_DESKTOP=wayfire".to_string(),
