@@ -1,5 +1,5 @@
 1. [login-screen.md](things-to-do/login-screen.md)
-2. [wayfire.md](things-to-do/wayfire.md)
+2. [wayfire.md](things-to-do/wayfire.md)
 3. [dash.md](things-to-do/dash.md)
 4. [window-switcher.md](things-to-do/window-switcher.md)
 5. [features-to-add.md](things-to-do/features-to-add.md)
