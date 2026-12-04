@@ -1,3 +1,7 @@
+Test the login screen once in the main repo. Inside the backup repo, the login screen correctly opens Wayfire with the config file loaded. It then opens the TTY
+
+# Answer Claude Gave
+
 Nothing in these files obviously causes it, so the next step is a log. The greeter-to-session handoff clearly works, since your Wayfire starts. Most likely that session then crashes or exits a few seconds in, and greetd drops you back to the TTY.
 
 **Suspects, most likely first:**
