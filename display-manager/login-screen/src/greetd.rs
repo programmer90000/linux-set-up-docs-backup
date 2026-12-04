@@ -43,12 +43,9 @@ pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[Str
             }
             Response::Success => {
                 let env = vec![
-                    format!("HOME=/home/{}", username),
-                    format!("USER={}", username),
-                    format!("WAYFIRE_CONFIG_FILE=/home/{}/.config/wayfire/wayfire.ini", username),
-                    "XDG_SESSION_TYPE=wayland".to_string(),
-                    "XDG_CURRENT_DESKTOP=wayfire".to_string(),
-                    "PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/usr/sbin".to_string(),
+                    "wayfire".to_string(),
+                    "-c".to_string(),
+                    format!("/home/{}/.config/wayfire/wayfire.ini", username),
                 ];
                 
                 Request::StartSession {
