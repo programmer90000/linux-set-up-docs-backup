@@ -43,7 +43,7 @@ pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[Str
             }
             Response::Success => {
                 let env = vec!["sh".into(), "-c".into(),
-               "exec wayfire -c ~/.config/wayfire/wayfire.ini > /tmp/wayfire-session.log 2>&1".into()]
+               "exec wayfire -c ~/.config/wayfire/wayfire.ini > /tmp/wayfire-session.log 2>&1".into()];
                 
                 Request::StartSession {
                     cmd: session_cmd.to_vec(),
