@@ -62,7 +62,7 @@ pub fn authenticate_and_start(username: &str, password: &str, session_cmd: &[Str
                 let uid = get_user_uid(username);
                 let runtime_dir = format!("/run/user/{}", uid);
                 let _ = fs::create_dir_all(&runtime_dir);
-
+                
                 let env = vec![
                     format!("HOME=/home/{}", username),
                     format!("USER={}", username),
