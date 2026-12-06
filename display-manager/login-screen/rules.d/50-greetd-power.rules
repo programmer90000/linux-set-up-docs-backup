@@ -1,5 +1,5 @@
 polkit.addRule(function(action, subject) {
-    if (subject.user == "greetd" &&
+    if (subject.user == "_greetd" &&
         (action.id == "org.freedesktop.login1.power-off" ||
          action.id == "org.freedesktop.login1.power-off-multiple-sessions" ||
          action.id == "org.freedesktop.login1.reboot" ||
