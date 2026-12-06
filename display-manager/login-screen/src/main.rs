@@ -519,12 +519,7 @@ fn build_ui(app: &Application) {
             pw_entry.set_sensitive(false);
             err_lbl.set_visible(false);
 
-let session_cmd = vec![
-    "dbus-run-session".to_string(),
-    "wayfire".to_string(),
-    "-c".to_string(),
-    format!("/home/{}/.config/wayfire/wayfire.ini", username),
-];
+            let session_cmd = vec!["dbus-run-session".to_string(), "wayfire".to_string(), "-c".to_string(), format!("/home/{}/.config/wayfire/wayfire.ini", username)];
             match greetd::authenticate_and_start(&username, &password, &session_cmd) {
                 Ok(()) => {
                     app_clone.quit();
