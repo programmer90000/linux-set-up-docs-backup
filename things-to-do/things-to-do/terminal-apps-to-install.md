@@ -23,6 +23,6 @@ note: I have downloaded some of these apps to a previous commit before I removed
 | repgrep - Clone and install it. This is the interactive grep | ❌ |
 | igrep - Clone and install it | ❌ |
 | serpl - Clone and install it | ❌ |
-| riff | ❌ |
+| riff - Clone and install it | ❌ |
 | pkgtop | ❌ |
 | swpui https://github.com/beeb/swpui/tree/main | ❌ |
