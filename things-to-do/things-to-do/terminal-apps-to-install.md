@@ -18,7 +18,7 @@ note: I have downloaded some of these apps to a previous commit before I removed
 | ftdv | ❌ |
 | nnn | ❌ |
 | superfile | ❌ |
-| tig | ❌ |
+| tig | ✅ |
 | ast-grep | ❌ |
 | serpl | ❌ |
 | igrep | ❌ |
