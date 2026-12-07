@@ -1,1 +1,1 @@
-Setup Sway
+Setup Sway. Learn how to use the tiling features. Write docs on how to use it. Don't add Close, maximise, minimise buttons to each window
