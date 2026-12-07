@@ -17,7 +17,7 @@ note: I have downloaded some of these apps to a previous commit before I removed
 | Curl | ✅ |
 | lf | ✅ |
 | tig | ✅ |
-| ast-grep | ❌ |
+| ast-grep | ✅ |
 | igrep | ❌ |
 | pik | ❌ |
 | lnav | ✅ |
