@@ -18,10 +18,10 @@ note: I have downloaded some of these apps to a previous commit before I removed
 | lf | ✅ |
 | tig | ✅ |
 | ast-grep | ✅ |
-| igrep | ❌ |
 | pik | ❌ |
 | lnav | ✅ |
 | repgrep - Clone and install it. This is the interactive grep | ❌ |
+| igrep - Clone and install it | ❌ |
 | serpl - Clone and install it | ❌ |
 | riff | ❌ |
 | pkgtop | ❌ |
