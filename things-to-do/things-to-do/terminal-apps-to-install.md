@@ -16,7 +16,6 @@ note: I have downloaded some of these apps to a previous commit before I removed
 | Rust | ✅ |
 | Curl | ✅ |
 | lf | ✅ |
-| superfile | ❌ |
 | tig | ✅ |
 | ast-grep | ❌ |
 | serpl | ❌ |
