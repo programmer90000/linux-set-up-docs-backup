@@ -15,7 +15,6 @@ note: I have downloaded some of these apps to a previous commit before I removed
 | Gemini CLI | ❌ |
 | Rust | ✅ |
 | Curl | ✅ |
-| ftdv | ❌ |
 | lf | ✅ |
 | superfile | ❌ |
 | tig | ✅ |
