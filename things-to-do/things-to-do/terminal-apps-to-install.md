@@ -25,4 +25,4 @@ note: I have downloaded some of these apps to a previous commit before I removed
 | riff - Clone and install it | ❌ |
 | pkgtop - Clone and install it | ❌ |
 | pik - Clone and install it | ❌ |
-| swpui https://github.com/beeb/swpui/tree/main | ❌ |
+| swpui https://github.com/beeb/swpui/tree/main - Clone and install it | ❌ |
