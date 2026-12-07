@@ -1,4 +1,4 @@
-Add a hibernate option. Write docs for the swap space and how to increase it
+Write docs for the swap space and how to increase it
 
 Update the order of items and where they appear
 
