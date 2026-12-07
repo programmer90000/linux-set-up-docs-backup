@@ -24,5 +24,5 @@ note: I have downloaded some of these apps to a previous commit before I removed
 | igrep - Clone and install it | ❌ |
 | serpl - Clone and install it | ❌ |
 | riff - Clone and install it | ❌ |
-| pkgtop | ❌ |
+| pkgtop - Clone and install it | ❌ |
 | swpui https://github.com/beeb/swpui/tree/main | ❌ |
