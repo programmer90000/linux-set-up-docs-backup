@@ -18,6 +18,7 @@
 | Write docs for grep | ❌ |
 | Write docs for sed | ❌ |
 | Write docs for tar | ❌ |
+| Write docs for sftp | ❌ |
 | Write docs for user management | ❌ |
 | Write docs for git | ❌ |
 | Write docs on redirecting terminal output | ❌ |
