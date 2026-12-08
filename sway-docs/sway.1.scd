@@ -25,12 +25,6 @@ The following environment variables have an effect on sway:
 _SWAYSOCK_
 	Specifies the path to the sway IPC socket.
 
-_XKB\_DEFAULT\_RULES_, _XKB\_DEFAULT\_MODEL_, _XKB\_DEFAULT\_LAYOUT_,
-_XKB\_DEFAULT\_VARIANT_, _XKB\_DEFAULT\_OPTIONS_
-	Configures the xkb keyboard settings. See *xkeyboard-config*(7). The
-	preferred way to configure the keyboard is via the configuration file, see
-	*sway-input*(5).
-
 The following environment variables are set by sway:
 
 _DISPLAY_
