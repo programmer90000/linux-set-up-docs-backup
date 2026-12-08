@@ -1,10 +1,3 @@
-To install pkgtop:
-```
-sudo apt install golang
-go build -o pkgtop ./cmd
-./pkgtop
-```
-
 Repgrep requires a newer Rust version. I need to test installing it on a VM
 
 Serpl requires a newer Rust version. I need to test installing it on a VM
