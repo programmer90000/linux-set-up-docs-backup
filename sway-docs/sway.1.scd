@@ -12,6 +12,8 @@
 # CONFIGURATION
 .config/sway/config (suggested location)
 
+# NOTE: I SHOULD WRITE DOCS FOR THESE 6 ENVIRONMENT VARIABLES. THEY DO NOT NEED TO BE ADDED TO A CONFIG FILE
+
 The following environment variables are set by sway:
 
 _DISPLAY_
