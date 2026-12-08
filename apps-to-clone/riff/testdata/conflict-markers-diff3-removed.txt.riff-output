@@ -1,0 +1,8 @@
+This is an example of git conflict markers.
+
+[7m<<<<<<< HEAD
+[7m[0mThis line is [7m[32mchanged[0m on the main branch.
+[7m||||||| 07ffb9b
+[7m[0mThis line is [7m[31mfrom the initial commit[0m on the main branch.
+[7m=======
+[7m>>>>>>> branch

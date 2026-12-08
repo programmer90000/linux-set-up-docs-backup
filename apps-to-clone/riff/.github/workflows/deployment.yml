@@ -1,0 +1,21 @@
+name: Continuous Delivery
+
+on:
+  release:
+    types: [released]
+
+jobs:
+  homebrew:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bump Homebrew formula
+        uses: dawidd6/action-homebrew-bump-formula@v3
+        with:
+          token: ${{secrets.JOHAN_GITHUB_API_TOKEN}}
+          formula: riff
+  publish-to-cargo:
+    name: Publishing to Cargo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo publish --token ${{ secrets.CARGO_API_TOKEN }}

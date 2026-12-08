@@ -1,0 +1,7 @@
+[2mdiff --git apa bepa[0m
+[2mindex cea129d..2a6c2a2 100622[0m
+[1m--- [7m[22m[31mapa[0m
+[1m+++ [7m[22m[32mbepa[0m
+[36m@@ -1,1 +1,1 @@[0m
+[31m-[7m<br/>[27m`            s.remove(i ‑ 1);[0m
+[32m+`            s.remove(i ‑ 1);[0m
