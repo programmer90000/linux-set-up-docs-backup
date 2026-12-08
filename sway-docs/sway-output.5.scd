@@ -1,9 +1,3 @@
-sway-output(5)
-
-# NAME
-
-sway-output - output configuration commands for sway
-
 # DESCRIPTION
 
 You may combine output commands into one, like so:
