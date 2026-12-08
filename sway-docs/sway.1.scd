@@ -12,12 +12,6 @@
 # CONFIGURATION
 .config/sway/config (suggested location)
 
-# IPC COMMANDS
-
-Though *swaymsg*(1) is generally preferred, you may run *sway* _command_ to
-send _command_ to the running instance of sway. You can also issue commands
-with *i3-msg*(1) or even with *i3*(1).
-
 The following environment variables are set by sway:
 
 _DISPLAY_
