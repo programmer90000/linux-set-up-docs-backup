@@ -1,1 +1,6 @@
+To import files. Files are imported relative to the directory the file importing is:
+```
+include file-name.conf
+```
+
 default_orientation - Set it to auto
