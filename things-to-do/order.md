@@ -1,4 +1,3 @@
-1. [login-screen.md](things-to-do/login-screen.md)
 2. [sway.md](things-to-do/sway.md)
 3. [dash.md](things-to-do/dash.md)
 4. [window-switcher.md](things-to-do/window-switcher.md)
