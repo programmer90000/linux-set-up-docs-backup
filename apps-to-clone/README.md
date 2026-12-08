@@ -16,3 +16,5 @@ Repgrep requires a newer Rust version. I need to test installing it on a VM
 Serpl requires a newer Rust version. I need to test installing it on a VM
 
 Pik requires a newer Rust version. I need to test installing it on a VM
+
+Swpui requires a newer Rust version. I need to test installing it on a VM
