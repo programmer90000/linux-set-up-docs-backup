@@ -1,0 +1,14 @@
+---
+source: src/ui/line/item.rs
+expression: item.to_span_lines(&ctx)
+---
+[
+    Line::from_iter([
+        Span::from("197:").dim(),
+        Span::from("    "),
+        Span::from("Item"),
+        Span::from("::new("),
+        Span::from("foobar").green(),
+        Span::from(")"),
+    ]),
+]

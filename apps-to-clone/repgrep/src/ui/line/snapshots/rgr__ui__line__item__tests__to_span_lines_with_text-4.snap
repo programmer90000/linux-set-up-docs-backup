@@ -1,0 +1,7 @@
+---
+source: src/ui/line/item.rs
+expression: new_item(RG_JSON_END).to_span_lines(&ctx)
+---
+[
+    Line::from(""),
+]

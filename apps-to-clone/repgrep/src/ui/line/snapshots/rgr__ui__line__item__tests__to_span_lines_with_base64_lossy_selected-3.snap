@@ -1,0 +1,14 @@
+---
+source: src/ui/line/item.rs
+expression: new_item(RG_B64_JSON_MATCH).to_span_lines(&ctx)
+---
+[
+    Line::from_iter([
+        Span::from("197:").reversed(),
+        Span::from("    �").reversed(),
+        Span::from("Item").red().bold().underlined().reversed(),
+        Span::from("::�new(").reversed(),
+        Span::from("rg_msg").red().bold().reversed(),
+        Span::from(")").reversed(),
+    ]),
+]
