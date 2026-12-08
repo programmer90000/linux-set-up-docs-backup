@@ -60,15 +60,6 @@ to *sway-input*(5) and *sway-output*(5).
 ## Config only commands
 The following commands may only be used in the configuration file.
 
-*default_orientation* horizontal|vertical|auto
-	Sets the default container layout for tiled containers.
-
-*include* <path>
-	Includes another file from _path_. _path_ can be either a full path or a
-	path relative to the parent config, and expands shell syntax (see
-	*wordexp*(3) for details). The same include file can only be included once;
-	subsequent attempts will be ignored.
-
 *swaybg_command* <command>
 	Executes custom background _command_. Default is _swaybg_. Refer to
 	*sway-output*(5) for more information.
@@ -88,13 +79,6 @@ The following commands may only be used in the configuration file.
 
 *workspace_layout* default|stacking|tabbed
 	Specifies the initial layout for new containers in an empty workspace.
-
-*xwayland* enable|disable|force
-	Enables or disables Xwayland support, which allows X11 applications to be
-	used. _enable_ will lazily load Xwayland so Xwayland will not be launched
-	until the first client attempts to connect. In some cases, such as slower
-	machines, it may be desirable to have Xwayland started immediately by
-	using _force_ instead of _enable_.
 
 ## Runtime only commands
 The following commands cannot be used directly in the configuration file.
