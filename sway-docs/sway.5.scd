@@ -60,12 +60,6 @@ to *sway-input*(5) and *sway-output*(5).
 ## Config only commands
 The following commands may only be used in the configuration file.
 
-*swaybg_command* <command>
-	Executes custom background _command_. Default is _swaybg_. Refer to
-	*sway-output*(5) for more information.
-
-	It can be disabled by setting the command to a single dash:
-	_swaybg\_command -_
 
 *swaynag_command* <command>
 	Executes custom command for _swaynag_. Default is _swaynag_. Additional
