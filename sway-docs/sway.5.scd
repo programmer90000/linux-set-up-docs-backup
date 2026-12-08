@@ -60,9 +60,6 @@ to *sway-input*(5) and *sway-output*(5).
 ## Config only commands
 The following commands may only be used in the configuration file.
 
-*bar* [<bar-id>] <bar-subcommands...>
-	For details on bar subcommands, see *sway-bar*(5).
-
 *default_orientation* horizontal|vertical|auto
 	Sets the default container layout for tiled containers.
 

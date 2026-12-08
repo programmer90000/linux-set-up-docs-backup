@@ -1,0 +1,1 @@
+default_orientation - Set it to auto
