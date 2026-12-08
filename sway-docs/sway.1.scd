@@ -18,13 +18,6 @@ Though *swaymsg*(1) is generally preferred, you may run *sway* _command_ to
 send _command_ to the running instance of sway. You can also issue commands
 with *i3-msg*(1) or even with *i3*(1).
 
-# ENVIRONMENT
-
-The following environment variables have an effect on sway:
-
-_SWAYSOCK_
-	Specifies the path to the sway IPC socket.
-
 The following environment variables are set by sway:
 
 _DISPLAY_
