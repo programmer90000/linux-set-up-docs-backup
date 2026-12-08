@@ -4,6 +4,12 @@ cargo build --release
 ./target/release/igrep
 ```
 
+To install riff:
+```
+cargo build --release
+./target/release/riff
+```
+
 To install pkgtop:
 ```
 sudo apt install golang
