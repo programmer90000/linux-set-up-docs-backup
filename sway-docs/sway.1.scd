@@ -1,20 +1,4 @@
-sway(1)
-
-# NAME
-
-sway - An i3-compatible Wayland compositor
-
-# SYNOPSIS
-
-*sway* [options...] [command]
-
 # OPTIONS
-
-*-h, --help*
-	Show help message and quit.
-
-*-c, --config* <config>
-	Specifies a config file.
 
 *-C, --validate*
 	Check the validity of the config file, then exit.
@@ -22,44 +6,11 @@ sway - An i3-compatible Wayland compositor
 *-d, --debug*
 	Enables full logging, including debug information.
 
-*-v, --version*
-	Show the version number and quit.
-
 *-V, --verbose*
 	Enables more verbose logging.
 
-*--get-socketpath*
-	Gets the IPC socket path and prints it, then exits.
-
-# DESCRIPTION
-
-sway was created to fill the need of an i3-like window manager for Wayland. The
-upstream i3 developers have no intention of porting i3 to Wayland, and projects
-proposed by others ended up as vaporware. Many thanks to the i3 folks for
-providing such a great piece of software, so good that your users would rather
-write an entirely new window manager from scratch that behaved _exactly_ like i3
-rather than switch to something else.
-
-You can run sway directly from a tty, or via a Wayland-compatible login manager.
-
 # CONFIGURATION
-
-sway searches for a config file in the following locations, in this order:
-
-. ~/.sway/config
-. $XDG_CONFIG_HOME/sway/config (suggested location)
-. ~/.i3/config
-. $XDG_CONFIG_HOME/i3/config
-. /etc/sway/config
-. /etc/i3/config
-
-If unset, $XDG_CONFIG_HOME defaults to *~/.config*.
-
-An error is raised when no config file is found. The recommended default
-configuration is usually installed to */etc/sway/config*; you are encouraged to
-copy this to *~/.config/sway/config* and edit it from there.
-
-For information on the config file format, see *sway*(5).
+.config/sway/config (suggested location)
 
 # IPC COMMANDS
 
@@ -100,14 +51,3 @@ _XCURSOR_SIZE_
 
 _XCURSOR_THEME_
 	Specifies the configured cursor theme.
-
-# AUTHORS
-
-Maintained by Simon Ser <contact@emersion.fr>, who is assisted by other open
-source contributors. For more information about sway development, see
-<https://github.com/swaywm/sway>.
-
-# SEE ALSO
-
-*sway*(5) *swaymsg*(1) *sway-input*(5) *sway-output*(5) *sway-bar*(5)
-*sway-ipc*(7)
