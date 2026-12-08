@@ -1,0 +1,34 @@
+[package]
+name = "pik"
+version = "1.0.1"
+edition = "2024"
+authors = ["Jacek Kurlit"]
+keywords = ["terminal", "process", "linux", "system", "kill"]
+categories = ["command-line-utilities"]
+license-file = "LICENSE"
+description = "pik - process interactive kill"
+repository = "https://github.com/jacek-kurlit/pik"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+ratatui = { version = "0.30", features = ["serde"] }
+tui-input = "0.15"
+anyhow = "1.0.79"
+sysinfo = "0.39.4"
+listeners = "0.6.0"
+chrono = "0.4"
+clap = { version = "4.5", features = ["derive"] }
+directories = "6.0"
+toml = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_regex = "1.1"
+fuzzy-matcher = "0.3.7"
+itertools = "0.15"
+regex = "1.11"
+unicode-width = "0.2"
+arboard = { version = "3.6", features = ["wayland-data-control"] }
+
+[dev-dependencies]
+http-test-server = "2.1.1"
+faux = "0.1"
