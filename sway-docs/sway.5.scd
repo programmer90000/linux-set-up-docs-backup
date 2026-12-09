@@ -60,17 +60,6 @@ to *sway-input*(5) and *sway-output*(5).
 ## Config only commands
 The following commands may only be used in the configuration file.
 
-
-*swaynag_command* <command>
-	Executes custom command for _swaynag_. Default is _swaynag_. Additional
-	arguments may be appended to the end. This should only be used to either
-	direct sway to call swaynag from a custom path or to provide additional
-	arguments. This should be placed at the top of the config for the best
-	results.
-
-	It can be disabled by setting the command to a single dash:
-	_swaynag\_command -_
-
 *workspace_layout* default|stacking|tabbed
 	Specifies the initial layout for new containers in an empty workspace.
 
