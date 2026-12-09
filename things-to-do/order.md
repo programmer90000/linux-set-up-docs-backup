@@ -1,14 +1,16 @@
-2. [sway.md](things-to-do/sway.md)
+Move the dash to the top of the screen. Make it smaller
+
+1. [sway.md](things-to-do/sway.md)
 3. [dash.md](things-to-do/dash.md)
-4. [window-switcher.md](things-to-do/window-switcher.md)
-5. [features-to-add.md](things-to-do/features-to-add.md)
-6. [terminal-apps-to-install.md](things-to-do/terminal-apps-to-install.md)
-7. [apps-to-setup.md](things-to-do/apps-to-setup.md)
-8. [apps-to-install.md](things-to-do/apps-to-install.md)
-9. [apps-to-look-at.md](things-to-do/apps-to-look-at.md)
-10. [apps-to-find.md](things-to-do/apps-to-find.md)
-11. [refactor.md](things-to-do/refactor.md)
-12. [docs.md](things-to-do/docs.md)
+3. [window-switcher.md](things-to-do/window-switcher.md)
+4. [features-to-add.md](things-to-do/features-to-add.md)
+5. [terminal-apps-to-install.md](things-to-do/terminal-apps-to-install.md)
+6. [apps-to-setup.md](things-to-do/apps-to-setup.md)
+7. [apps-to-install.md](things-to-do/apps-to-install.md)
+8. [apps-to-look-at.md](things-to-do/apps-to-look-at.md)
+9. [apps-to-find.md](things-to-do/apps-to-find.md)
+10. [refactor.md](things-to-do/refactor.md)
+11. [docs.md](things-to-do/docs.md)
 
 After this, go through the Rust book
 
