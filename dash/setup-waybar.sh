@@ -43,144 +43,20 @@ EOF
 
 cat <<'EOF' > "$SCRIPTS_DIR/notifications.sh"
 #!/usr/bin/env bash
-set -u
-
-WAYBAR_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/waybar"
-MENU_XML="$WAYBAR_DIR/notifications_menu.xml"
-
-xml_escape() {
-  printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g' -e "s/'/\&apos;/g"
-}
-
-generate_menu_and_status() {
-  local raw count items_xml
-  raw=$(dunstctl history 2>/dev/null || echo "")
-
-  items_xml=$(printf '%s' "$raw" | jq -r '
-    def unwrap($x): if ($x | type) == "object" and ($x | has("data")) then $x.data else $x end;
-    (unwrap(.)) as $root |
-    (if ($root | type) == "array" and (($root[0] // null) | type) == "array" then $root[0]
-     elif ($root | type) == "array" then $root
-     else [] end) as $items |
-    ($items | length) as $len |
-    if $len == 0 then
-      ""
-    else
-      [range(0; (if $len > 15 then 15 else $len end)) | . as $i |
-        ($items[$i]) as $it |
-        (unwrap($it.appname // "") | tostring) as $app |
-        (unwrap($it.summary // "") | tostring) as $sum |
-        (unwrap($it.body // unwrap($it.message // "")) | tostring) as $body |
-        ([ $app, $sum, $body ] | map(gsub("[\r\n]+"; " ") | gsub("^\\s+|\\s+$"; "")) | map(select(length > 0)) | join(" — ")) as $line |
-        if ($line | length) > 0 then
-          "notif_\($i)\t\($line)"
-        else
-          empty
-        end
-      ] | join("\n")
-    end
-  ' 2>/dev/null || true)
-
-  count=$(dunstctl count history 2>/dev/null | tr -dc '0-9')
-  count=${count:-0}
-
-  {
-    echo '<?xml version="1.0" encoding="UTF-8"?>'
-    echo '<interface>'
-    echo '  <object class="GtkMenu" id="menu">'
-    if [ -z "$items_xml" ]; then
-      echo '    <child><object class="GtkMenuItem" id="empty"><property name="label">No notifications</property><property name="sensitive">False</property></object></child>'
-    else
-      while IFS=$'\t' read -r action_id line_text; do
-        [ -z "$action_id" ] && continue
-        trimmed=$(printf '%s' "$line_text" | cut -c1-75)
-        escaped=$(xml_escape "$trimmed")
-        printf '    <child><object class="GtkMenuItem" id="%s"><property name="label">%s</property></object></child>\n' "$action_id" "$escaped"
-      done <<< "$items_xml"
-      echo '    <child><object class="GtkSeparatorMenuItem"/></child>'
-      echo '    <child><object class="GtkMenuItem" id="clear_all"><property name="label">Clear All</property></object></child>'
-    fi
-    echo '  </object>'
-    echo '</interface>'
-  } > "$MENU_XML.tmp" && mv "$MENU_XML.tmp" "$MENU_XML"
-
-  if [ "$count" -gt 0 ]; then
-    printf '{"text": " %s", "class": "has-notifications"}\n' "$count"
+print_count() {
+  c=$(dunstctl count history 2>/dev/null || echo 0)
+  if [ "$c" -gt 0 ]; then
+    printf '{"text": " %s", "class": "has-notifications"}\n' "$c"
   else
     printf '{"text": "", "class": ""}\n'
   fi
 }
-
-generate_menu_and_status
-
-dbus-monitor "interface='org.freedesktop.Notifications'" 2>/dev/null | while read -r line; do
-  case "$line" in
-    *"member=Notify"*|*"member=NotificationClosed"*|*"member=CloseNotification"*)
-      sleep 0.2
-      generate_menu_and_status
-      ;;
-  esac
-done
-EOF
-
-cat <<'EOF' > "$SCRIPTS_DIR/copyq_menu.sh"
-#!/usr/bin/env bash
-set -u
-
-WAYBAR_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/waybar"
-MENU_XML="$WAYBAR_DIR/copyq_menu.xml"
-
-xml_escape() {
-  printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g' -e "s/'/\&apos;/g"
-}
-
-generate_menu() {
-  local count i raw single pinned prefix label escaped
-  count=$(copyq count 2>/dev/null | tr -dc '0-9')
-  count=${count:-0}
-  [ "$count" -gt 15 ] && count=15
-
-  {
-    echo '<?xml version="1.0" encoding="UTF-8"?>'
-    echo '<interface>'
-    echo '  <object class="GtkMenu" id="menu">'
-
-    local added=0
-    for ((i=0; i<count; i++)); do
-      raw=$(copyq read "$i" 2>/dev/null || true)
-      single=$(printf '%s' "$raw" | tr '\r\n' '  ' | sed -e 's/[[:space:]]\+/ /g' -e 's/^ //; s/ $//')
-      [ -z "$single" ] && continue
-
-      pinned=$(copyq eval "plugins.itempinned.isPinned($i)" 2>/dev/null | tr -d '[:space:]')
-      if [ "$pinned" = "true" ]; then
-        prefix="📌 "
-      else
-        prefix=""
-      fi
-
-      label=$(printf '%s%s' "$prefix" "$single" | cut -c1-65)
-      escaped=$(xml_escape "$label")
-      printf '    <child><object class="GtkMenuItem" id="item_%d"><property name="label">%s</property></object></child>\n' "$i" "$escaped"
-      added=$((added + 1))
-    done
-
-    if [ "$added" -eq 0 ]; then
-      echo '    <child><object class="GtkMenuItem" id="empty"><property name="label">No clipboard items</property><property name="sensitive">False</property></object></child>'
-    fi
-
-    echo '    <child><object class="GtkSeparatorMenuItem"/></child>'
-    echo '    <child><object class="GtkMenuItem" id="open_gui"><property name="label">Open Full CopyQ...</property></object></child>'
-    echo '  </object>'
-    echo '</interface>'
-  } > "$MENU_XML.tmp" && mv "$MENU_XML.tmp" "$MENU_XML"
-}
-
-generate_menu
-echo '{"text": "📋"}'
-
-while wl-paste --watch echo changed 2>/dev/null; do
-  sleep 0.1
-  generate_menu
+print_count
+dbus-monitor "interface='org.freedesktop.Notifications'" | while read -r line; do
+  if [[ "$line" == *"member=Notify"* || "$line" == *"member=NotificationClosed"* ]]; then
+    sleep 0.2
+    print_count
+  fi
 done
 EOF
 
@@ -214,17 +90,6 @@ EOF
 
 chmod +x "$SCRIPTS_DIR"/*.sh
 
-# Seed initial XML files so Waybar finds them immediately on first launch
-"$SCRIPTS_DIR/copyq_menu.sh" >/dev/null 2>&1 &
-COPYQ_SEED_PID=$!
-sleep 0.3
-kill "$COPYQ_SEED_PID" 2>/dev/null || true
-
-"$SCRIPTS_DIR/notifications.sh" >/dev/null 2>&1 &
-NOTIF_SEED_PID=$!
-sleep 0.3
-kill "$NOTIF_SEED_PID" 2>/dev/null || true
-
 # 3. Write power popup menu XML
 cat <<'EOF' > "$WAYBAR_DIR/power_menu.xml"
 <?xml version="1.0" encoding="UTF-8"?>
@@ -241,7 +106,7 @@ cat <<'EOF' > "$WAYBAR_DIR/power_menu.xml"
 EOF
 
 # 4. Write Waybar configuration (config.jsonc)
-cat <<EOF > "$WAYBAR_DIR/config.jsonc"
+cat <<'EOF' > "${XDG_CONFIG_HOME:-$HOME/.config}/waybar/config.jsonc"
 {
   "layer": "top",
   "position": "top",
@@ -283,13 +148,13 @@ cat <<EOF > "$WAYBAR_DIR/config.jsonc"
 
   "custom/workspaces": {
     "return-type": "json",
-    "exec": "$SCRIPTS_DIR/workspaces.sh"
+    "exec": "~/.config/waybar/scripts/workspaces.sh"
   },
   "custom/notifications": {
     "return-type": "json",
-    "exec": "$SCRIPTS_DIR/notifications.sh",
+    "exec": "~/.config/waybar/scripts/notifications.sh",
     "menu": "on-click",
-    "menu-file": "$WAYBAR_DIR/notifications_menu.xml",
+    "menu-file": "~/.config/waybar/notifications_menu.xml",
     "menu-actions": {
       "notif_0": "dunstctl history-pop",
       "notif_1": "dunstctl history-pop",
@@ -311,19 +176,19 @@ cat <<EOF > "$WAYBAR_DIR/config.jsonc"
   },
   "custom/pipewire": {
     "return-type": "json",
-    "exec": "$SCRIPTS_DIR/pipewire.sh",
+    "exec": "~/.config/waybar/scripts/pipewire.sh",
     "on-click": "qpwgraph"
   },
   "custom/wheeltani": {
     "return-type": "json",
-    "exec": "$SCRIPTS_DIR/wheeltani.sh"
+    "exec": "~/.config/waybar/scripts/wheeltani.sh"
   },
 
   "custom/copyq": {
     "return-type": "json",
-    "exec": "$SCRIPTS_DIR/copyq_menu.sh",
+    "exec": "~/.config/waybar/scripts/copyq_menu.sh",
     "menu": "on-click",
-    "menu-file": "$WAYBAR_DIR/copyq_menu.xml",
+    "menu-file": "~/.config/waybar/copyq_menu.xml",
     "menu-actions": {
       "item_0": "copyq select 0",
       "item_1": "copyq select 1",
@@ -418,7 +283,7 @@ cat <<EOF > "$WAYBAR_DIR/config.jsonc"
     "format": "⏻",
     "tooltip": false,
     "menu": "on-click",
-    "menu-file": "$WAYBAR_DIR/power_menu.xml",
+    "menu-file": "~/.config/waybar/power_menu.xml",
     "menu-actions": {
       "lock": "lock-screen",
       "suspend": "systemctl suspend",
