@@ -492,4 +492,9 @@ menuitem:hover {
 }
 EOF
 
+cat << 'EOF' >> ~/.config/sway/config
+
+for_window [title="copyq-popup"] floating enable, move position cursor
+EOF
+
 echo "Waybar installation and configuration complete in $WAYBAR_DIR."
