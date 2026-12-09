@@ -263,7 +263,7 @@ class Popup(Gtk.Window):
         elif self._was_active:
             Gtk.main_quit()  # lost focus -> close like a popover
 
-    def do_add(self):
+    def do_add(self, *_args):
         text = self.new_entry.get_text()
         if not text.strip():
             return
