@@ -8,3 +8,5 @@ default_orientation - Set it to auto
 xwayland - Set it to enable
 
 swaynag_command - Set it to swaynag
+
+workspace_layout - Set it to default
