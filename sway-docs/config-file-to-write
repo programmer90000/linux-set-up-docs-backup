@@ -1,15 +1,6 @@
 # Notification / error prompt command
 swaynag_command swaynag
 
-# Default container split orientation (auto | horizontal | vertical)
-default_orientation auto
-
-# Enable X11 compatibility layer via Xwayland (enable | disable)
-xwayland enable
-
-# Default layout for new workspaces (default | stacking | tabbed)
-workspace_layout default
-
 # Float all newly created Wayland and Xwayland windows
 for_window [app_id=".*"] floating enable
 for_window [class=".*"] floating enable
