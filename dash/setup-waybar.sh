@@ -227,8 +227,8 @@ class Popup(Gtk.Window):
         top.pack_start(self.new_entry, True, True, 0)
         top.pack_start(add_btn, False, False, 0)
         vbox.pack_start(top, False, False, 0)
-        add_btn.connect("clicked", lambda *_: self.do_add())
-        self.new_entry.connect("activate", lambda *_: self.do_add())
+        add_btn.connect("clicked", self.do_add)
+        self.new_entry.connect("activate", self.do_add)
 
         self.list_box = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
         self.list_box.connect("row-activated", self.on_row_activated)
