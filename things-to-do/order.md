@@ -1,4 +1,4 @@
-Move the dash to the top of the screen. Make it smaller
+Make the dash smaller
 
 1. [sway.md](things-to-do/sway.md)
 3. [dash.md](things-to-do/dash.md)
