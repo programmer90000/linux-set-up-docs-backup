@@ -241,8 +241,6 @@ class Popup(Gtk.Window):
         vbox.pack_start(scrolled, True, True, 0)
 
         self.connect("key-press-event", self.on_key)
-        self.connect("notify::is-active", self.on_active)
-        self._was_active = False
         self.populate()
 
     # --- behaviour ---
@@ -251,12 +249,6 @@ class Popup(Gtk.Window):
             Gtk.main_quit()
             return True
         return False
-
-    def on_active(self, *_):
-        if self.is_active():
-            self._was_active = True
-        elif self._was_active:
-            Gtk.main_quit()  # lost focus -> close like a popover
 
     def add_item(self):
         text = self.new_entry.get_text()
