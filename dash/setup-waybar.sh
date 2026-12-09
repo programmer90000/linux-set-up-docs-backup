@@ -30,81 +30,6 @@ if id -nG "$USER" | grep -qvE '\binput\b'; then
 fi
 
 # 2. Write custom widget scripts
-cat <<'EOF' > "$SCRIPTS_DIR/app_carousel.sh"
-#!/usr/bin/env bash
-set -euo pipefail
-
-STATE_FILE="${XDG_RUNTIME_DIR:-/tmp}/waybar-app-carousel.idx"
-
-# Format: "ICON|LABEL|COMMAND"
-APPS=(
-  "💻|Terminal|foot"
-  "🌐|Browser|firefox"
-  "📁|Files|thunar"
-  "📝|Editor|code"
-  "🚀|Launcher|wofi --show drun"
-  "✉️|Mail|thunderbird"
-  "💬|Chat|discord"
-  "📞|Calls|element-desktop"
-  "📅|Calendar|gnome-calendar"
-  "🗒️|Notes|obsidian"
-  "🎵|Music|spotify"
-  "🎬|Video|vlc"
-  "🎥|Recorder|obs"
-  "📷|Camera|cheese"
-  "🎨|Image Editor|gimp"
-  "📐|Vector|inkscape"
-  "📊|Sheets|libreoffice --calc"
-  "📄|Docs|libreoffice --writer"
-  "📑|PDF|zathura"
-  "🧮|Calculator|gnome-calculator"
-  "⚙️|Settings|gnome-control-center"
-  "🖥️|Monitor|foot -e btop"
-  "🔐|Passwords|keepassxc"
-  "☁️|Cloud|nextcloud"
-  "📦|Software|gnome-software"
-  "🗄️|Archives|file-roller"
-  "🕹️|Games|steam"
-  "🗺️|Maps|gnome-maps"
-  "📰|RSS|newsboat"
-  "🧪|API Client|postman"
-)
-
-TOTAL=${#APPS[@]}
-IDX=0
-if [[ -f "$STATE_FILE" ]]; then
-  RAW_IDX=$(<"$STATE_FILE")
-  if [[ "$RAW_IDX" =~ ^-?[0-9]+$ ]]; then
-    IDX=$RAW_IDX
-  fi
-fi
-(( IDX = (IDX % TOTAL + TOTAL) % TOTAL ))
-
-case "${1:-}" in
-  next)
-    IDX=$(( (IDX + 1) % TOTAL ))
-    printf '%s\n' "$IDX" > "$STATE_FILE"
-    pkill -RTMIN+10 waybar || true
-    exit 0
-    ;;
-  prev)
-    IDX=$(( (IDX - 1 + TOTAL) % TOTAL ))
-    printf '%s\n' "$IDX" > "$STATE_FILE"
-    pkill -RTMIN+10 waybar || true
-    exit 0
-    ;;
-  launch)
-    IFS='|' read -r _ _ CMD <<< "${APPS[$IDX]}"
-    setsid -f sh -c "$CMD" >/dev/null 2>&1 || true
-    exit 0
-    ;;
-esac
-
-IFS='|' read -r ICON NAME CMD <<< "${APPS[$IDX]}"
-printf '{"text": "%s %s", "tooltip": "%s (%s) — scroll to cycle, click to launch"}\n' \
-  "$ICON" "$NAME" "$NAME" "$CMD"
-EOF
-
 cat <<'EOF' > "$SCRIPTS_DIR/workspaces.sh"
 #!/usr/bin/env bash
 print_ws() {
@@ -510,7 +435,36 @@ cat <<EOF > "$WAYBAR_DIR/config.jsonc"
   "spacing": 4,
 
   "modules-left": [
-    "custom/app-carousel",
+    "custom/app-01",
+    "custom/app-02",
+    "custom/app-03",
+    "custom/app-04",
+    "custom/app-05",
+    "custom/app-06",
+    "custom/app-07",
+    "custom/app-08",
+    "custom/app-09",
+    "custom/app-10",
+    "custom/app-11",
+    "custom/app-12",
+    "custom/app-13",
+    "custom/app-14",
+    "custom/app-15",
+    "custom/app-16",
+    "custom/app-17",
+    "custom/app-18",
+    "custom/app-19",
+    "custom/app-20",
+    "custom/app-21",
+    "custom/app-22",
+    "custom/app-23",
+    "custom/app-24",
+    "custom/app-25",
+    "custom/app-26",
+    "custom/app-27",
+    "custom/app-28",
+    "custom/app-29",
+    "custom/app-30",
     "custom/workspaces",
     "custom/notifications"
   ],
@@ -530,14 +484,36 @@ cat <<EOF > "$WAYBAR_DIR/config.jsonc"
     "custom/power"
   ],
 
-  "custom/app-carousel": {
-    "return-type": "json",
-    "exec": "$SCRIPTS_DIR/app_carousel.sh",
-    "signal": 10,
-    "on-click": "$SCRIPTS_DIR/app_carousel.sh launch",
-    "on-scroll-up": "$SCRIPTS_DIR/app_carousel.sh prev",
-    "on-scroll-down": "$SCRIPTS_DIR/app_carousel.sh next"
-  },
+  "custom/app-01": { "format": "💻", "tooltip-format": "Terminal", "on-click": "foot" },
+  "custom/app-02": { "format": "🌐", "tooltip-format": "Browser", "on-click": "firefox" },
+  "custom/app-03": { "format": "📁", "tooltip-format": "Files", "on-click": "thunar" },
+  "custom/app-04": { "format": "📝", "tooltip-format": "Editor", "on-click": "code" },
+  "custom/app-05": { "format": "🚀", "tooltip-format": "App Launcher", "on-click": "wofi --show drun" },
+  "custom/app-06": { "format": "✉️", "tooltip-format": "Mail", "on-click": "thunderbird" },
+  "custom/app-07": { "format": "💬", "tooltip-format": "Chat", "on-click": "discord" },
+  "custom/app-08": { "format": "📞", "tooltip-format": "Calls", "on-click": "element-desktop" },
+  "custom/app-09": { "format": "📅", "tooltip-format": "Calendar", "on-click": "gnome-calendar" },
+  "custom/app-10": { "format": "🗒️", "tooltip-format": "Notes", "on-click": "obsidian" },
+  "custom/app-11": { "format": "🎵", "tooltip-format": "Music", "on-click": "spotify" },
+  "custom/app-12": { "format": "🎬", "tooltip-format": "Video Player", "on-click": "vlc" },
+  "custom/app-13": { "format": "🎥", "tooltip-format": "Screen Recorder", "on-click": "obs" },
+  "custom/app-14": { "format": "📷", "tooltip-format": "Camera", "on-click": "cheese" },
+  "custom/app-15": { "format": "🎨", "tooltip-format": "Image Editor", "on-click": "gimp" },
+  "custom/app-16": { "format": "📐", "tooltip-format": "Vector Graphics", "on-click": "inkscape" },
+  "custom/app-17": { "format": "📊", "tooltip-format": "Spreadsheets", "on-click": "libreoffice --calc" },
+  "custom/app-18": { "format": "📄", "tooltip-format": "Documents", "on-click": "libreoffice --writer" },
+  "custom/app-19": { "format": "📑", "tooltip-format": "PDF Reader", "on-click": "zathura" },
+  "custom/app-20": { "format": "🧮", "tooltip-format": "Calculator", "on-click": "gnome-calculator" },
+  "custom/app-21": { "format": "⚙️", "tooltip-format": "Settings", "on-click": "gnome-control-center" },
+  "custom/app-22": { "format": "🖥️", "tooltip-format": "System Monitor", "on-click": "foot -e btop" },
+  "custom/app-23": { "format": "🔐", "tooltip-format": "Password Manager", "on-click": "keepassxc" },
+  "custom/app-24": { "format": "☁️", "tooltip-format": "Cloud Drive", "on-click": "nextcloud" },
+  "custom/app-25": { "format": "📦", "tooltip-format": "Software Center", "on-click": "gnome-software" },
+  "custom/app-26": { "format": "🗄️", "tooltip-format": "Archive Manager", "on-click": "file-roller" },
+  "custom/app-27": { "format": "🕹️", "tooltip-format": "Game Launcher", "on-click": "steam" },
+  "custom/app-28": { "format": "🗺️", "tooltip-format": "Maps", "on-click": "gnome-maps" },
+  "custom/app-29": { "format": "📰", "tooltip-format": "RSS Reader", "on-click": "newsboat" },
+  "custom/app-30": { "format": "🧪", "tooltip-format": "API Client", "on-click": "postman" },
 
   "custom/workspaces": {
     "return-type": "json",
@@ -693,7 +669,36 @@ window#waybar {
 #mpris,
 #custom-pipewire,
 #custom-wheeltani,
-#custom-app-carousel,
+#custom-app-01,
+#custom-app-02,
+#custom-app-03,
+#custom-app-04,
+#custom-app-05,
+#custom-app-06,
+#custom-app-07,
+#custom-app-08,
+#custom-app-09,
+#custom-app-10,
+#custom-app-11,
+#custom-app-12,
+#custom-app-13,
+#custom-app-14,
+#custom-app-15,
+#custom-app-16,
+#custom-app-17,
+#custom-app-18,
+#custom-app-19,
+#custom-app-20,
+#custom-app-21,
+#custom-app-22,
+#custom-app-23,
+#custom-app-24,
+#custom-app-25,
+#custom-app-26,
+#custom-app-27,
+#custom-app-28,
+#custom-app-29,
+#custom-app-30,
 #tray {
   padding: 2px 8px;
 }
