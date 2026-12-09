@@ -57,12 +57,6 @@ which you may only select one. *[...]* is used for optional arguments, and
 This section only lists general commands. For input and output commands, refer
 to *sway-input*(5) and *sway-output*(5).
 
-## Config only commands
-The following commands may only be used in the configuration file.
-
-*workspace_layout* default|stacking|tabbed
-	Specifies the initial layout for new containers in an empty workspace.
-
 ## Runtime only commands
 The following commands cannot be used directly in the configuration file.
 They are expected to be used with *bindsym* or at runtime through *swaymsg*(1).
