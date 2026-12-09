@@ -17,7 +17,9 @@ sudo apt install -y \
   pavucontrol \
   network-manager-gnome \
   blueman \
-  jq
+  jq \
+  yad \
+  libnotify-bin \
 
 # Ensure user is in the input group for keyboard LED / input device access
 if id -nG "$USER" | grep -qvE '\binput\b'; then
@@ -123,70 +125,90 @@ dbus-monitor "interface='org.freedesktop.Notifications'" 2>/dev/null | while rea
 done
 EOF
 
-cat <<'EOF' > "$SCRIPTS_DIR/copyq_menu.sh"
+cat <<'EOF' > "$SCRIPTS_DIR/copyq_popup.sh"
 #!/usr/bin/env bash
 set -u
 
-trap 'pkill -P $$ 2>/dev/null; exit' EXIT TERM INT
+TITLE="copyq-popup"
+CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/waybar-copyq"
+MAX_ITEMS=50
+mkdir -p "$CACHE"
 
-WAYBAR_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/waybar"
-MENU_XML="$WAYBAR_DIR/copyq_menu.xml"
+# Toggle: clicking the bar button again closes an open popup
+if pkill -f -- "yad.*--title=$TITLE" 2>/dev/null; then
+  exit 0
+fi
 
-xml_escape() {
-  printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g' -e "s/'/\&apos;/g"
-}
+while true; do
+  rm -f "$CACHE"/*.png
 
-generate_menu() {
-  local count i raw single pinned prefix label escaped
   count=$(copyq count 2>/dev/null | tr -dc '0-9')
   count=${count:-0}
-  [ "$count" -gt 15 ] && count=15
+  [ "$count" -gt "$MAX_ITEMS" ] && count=$MAX_ITEMS
 
-  {
-    echo '<?xml version="1.0" encoding="UTF-8"?>'
-    echo '<interface>'
-    echo '  <object class="GtkMenu" id="menu">'
+  # Pinned flags, one per line
+  mapfile -t flags < <(copyq eval "for (var i=0;i<$count;i++) print(plugins.itempinned.isPinned(i)+'\n')" 2>/dev/null | tr -d '[:blank:]')
 
-    local added=0
-    for ((i=0; i<count; i++)); do
-      raw=$(copyq read "$i" 2>/dev/null || true)
-      single=$(printf '%s' "$raw" | tr '\r\n' '  ' | sed -e 's/[[:space:]]\+/ /g' -e 's/^ //; s/ $//')
-      [ -z "$single" ] && continue
-
-      pinned=$(copyq eval "plugins.itempinned.isPinned($i)" 2>/dev/null | tr -d '[:space:]')
-      if [ "$pinned" = "true" ]; then
-        prefix="📌 "
-      else
-        prefix=""
-      fi
-
-      label=$(printf '%s%s' "$prefix" "$single" | cut -c1-65)
-      escaped=$(xml_escape "$label")
-      printf '    <child><object class="GtkMenuItem" id="item_%d"><property name="label">%s</property></object></child>\n' "$i" "$escaped"
-      added=$((added + 1))
-    done
-
-    if [ "$added" -eq 0 ]; then
-      echo '    <child><object class="GtkMenuItem" id="empty"><property name="label">No clipboard items</property><property name="sensitive">False</property></object></child>'
+  rows=()
+  for ((i=0; i<count; i++)); do
+    img="$CACHE/$i.png"
+    if copyq read image/png "$i" > "$img" 2>/dev/null && [ -s "$img" ]; then
+      text="[image]"
+      icon="$img"
+    else
+      rm -f "$img"
+      icon="text-x-generic"
+      text=$(copyq read "$i" 2>/dev/null | tr '\r\n' '  ' | sed -e 's/[[:space:]]\+/ /g' -e 's/^ //; s/ $//' | cut -c1-120)
+      [ -z "$text" ] && continue
     fi
-
-    echo '    <child><object class="GtkSeparatorMenuItem"/></child>'
-    echo '    <child><object class="GtkMenuItem" id="open_gui"><property name="label">Open Full CopyQ...</property></object></child>'
-    echo '  </object>'
-    echo '</interface>'
-  } > "$MENU_XML.tmp" && mv "$MENU_XML.tmp" "$MENU_XML"
-}
-
-generate_menu
-echo '{"text": "📋"}'
-
-# Regenerate the menu on every clipboard change; keep watcher output off stdout
-while true; do
-  wl-paste --watch echo changed 2>/dev/null | while read -r _; do
-    sleep 0.3
-    generate_menu
+    pin=""
+    [ "${flags[i]:-false}" = "true" ] && pin="📌"
+    rows+=("$pin" "$icon" "$text" "$i")
   done
-  sleep 2   # wl-paste exited (e.g. compositor restart); retry
+
+  if [ "${#rows[@]}" -eq 0 ]; then
+    rows=("" "text-x-generic" "No clipboard items" "-1")
+  fi
+
+  out=$(printf '%s\n' "${rows[@]}" | yad --list \
+    --title="$TITLE" --class="$TITLE" \
+    --width=480 --height=400 --no-headers \
+    --column="P" --column="Img:IMG" --column="Text" --column="Idx" \
+    --hide-column=4 --print-column=4 --separator= --search-column=3 \
+    --button="＋ Add:13" \
+    --button="📌 Pin/Unpin:11" \
+    --button="✎ Edit:12" \
+    --button="🗑 Delete:14" \
+    --button="Paste:0")
+  rc=$?
+
+  idx=${out//[^0-9]/}
+
+  case "$rc" in
+    0)  # Enter / double-click / Paste
+        [ -n "$idx" ] && copyq select "$idx"
+        exit 0 ;;
+    11) [ -n "$idx" ] || continue
+        if [ "${flags[idx]:-false}" = "true" ]; then
+          copyq eval "plugins.itempinned.unpin($idx)" >/dev/null 2>&1
+        else
+          copyq eval "plugins.itempinned.pin($idx)" >/dev/null 2>&1
+        fi ;;
+    12) [ -n "$idx" ] || continue
+        [ -f "$CACHE/$idx.png" ] && continue   # images can't be edited
+        current=$(copyq read "$idx" 2>/dev/null)
+        new=$(yad --entry --title="Edit item" --width=480 --entry-text="$current") || continue
+        [ -n "${new// /}" ] && copyq write "$idx" text/plain "$new" >/dev/null 2>&1 ;;
+    13) new=$(yad --entry --title="New item" --width=480 --text="New item:") || continue
+        [ -n "${new// /}" ] && copyq add "$new" >/dev/null 2>&1 ;;
+    14) [ -n "$idx" ] || continue
+        if [ "${flags[idx]:-false}" = "true" ]; then
+          notify-send "CopyQ" "Unpin before deleting" 2>/dev/null || true
+        else
+          copyq remove "$idx" >/dev/null 2>&1
+        fi ;;
+    *)  exit 0 ;;   # Escape / window closed / killed
+  esac
 done
 EOF
 
@@ -221,10 +243,7 @@ EOF
 chmod +x "$SCRIPTS_DIR"/*.sh
 
 # Seed initial XML files so Waybar finds them immediately on first launch
-"$SCRIPTS_DIR/copyq_menu.sh" >/dev/null 2>&1 &
-COPYQ_SEED_PID=$!
 sleep 0.3
-kill "$COPYQ_SEED_PID" 2>/dev/null || true
 
 "$SCRIPTS_DIR/notifications.sh" >/dev/null 2>&1 &
 NOTIF_SEED_PID=$!
@@ -326,28 +345,9 @@ cat <<EOF > "$WAYBAR_DIR/config.jsonc"
   },
 
   "custom/copyq": {
-    "return-type": "json",
-    "exec": "$SCRIPTS_DIR/copyq_menu.sh",
-    "menu": "on-click",
-    "menu-file": "$WAYBAR_DIR/copyq_menu.xml",
-    "menu-actions": {
-      "item_0": "copyq select 0",
-      "item_1": "copyq select 1",
-      "item_2": "copyq select 2",
-      "item_3": "copyq select 3",
-      "item_4": "copyq select 4",
-      "item_5": "copyq select 5",
-      "item_6": "copyq select 6",
-      "item_7": "copyq select 7",
-      "item_8": "copyq select 8",
-      "item_9": "copyq select 9",
-      "item_10": "copyq select 10",
-      "item_11": "copyq select 11",
-      "item_12": "copyq select 12",
-      "item_13": "copyq select 13",
-      "item_14": "copyq select 14",
-      "open_gui": "copyq toggle"
-    }
+    "exec": "echo 📋",
+    "tooltip-format": "Clipboard history",
+    "on-click": "$SCRIPTS_DIR/copyq_popup.sh"
   },
 
   "pulseaudio": {
