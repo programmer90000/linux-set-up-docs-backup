@@ -1,6 +1,3 @@
-# Notification / error prompt command
-swaynag_command swaynag
-
 # Float all newly created Wayland and Xwayland windows
 for_window [app_id=".*"] floating enable
 for_window [class=".*"] floating enable
