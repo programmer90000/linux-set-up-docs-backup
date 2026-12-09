@@ -127,6 +127,8 @@ cat <<'EOF' > "$SCRIPTS_DIR/copyq_menu.sh"
 #!/usr/bin/env bash
 set -u
 
+trap 'pkill -P $$ 2>/dev/null; exit' EXIT TERM INT
+
 WAYBAR_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/waybar"
 MENU_XML="$WAYBAR_DIR/copyq_menu.xml"
 
@@ -178,9 +180,13 @@ generate_menu() {
 generate_menu
 echo '{"text": "📋"}'
 
-while wl-paste --watch echo changed 2>/dev/null; do
-  sleep 0.1
-  generate_menu
+# Regenerate the menu on every clipboard change; keep watcher output off stdout
+while true; do
+  wl-paste --watch echo changed 2>/dev/null | while read -r _; do
+    sleep 0.3
+    generate_menu
+  done
+  sleep 2   # wl-paste exited (e.g. compositor restart); retry
 done
 EOF
 
