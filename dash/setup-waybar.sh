@@ -227,8 +227,8 @@ class Popup(Gtk.Window):
         top.pack_start(self.new_entry, True, True, 0)
         top.pack_start(add_btn, False, False, 0)
         vbox.pack_start(top, False, False, 0)
-        add_btn.connect("clicked", lambda *_: self.do_add())
-        self.new_entry.connect("activate", lambda *_: self.do_add())
+        add_btn.connect("clicked", lambda *_: self.add_item())
+        self.new_entry.connect("activate", lambda *_: self.add_item())
 
         self.list_box = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
         self.list_box.connect("row-activated", self.on_row_activated)
@@ -258,7 +258,7 @@ class Popup(Gtk.Window):
         elif self._was_active:
             Gtk.main_quit()  # lost focus -> close like a popover
 
-    def do_add(self):
+    def add_item(self):
         text = self.new_entry.get_text()
         if not text.strip():
             return
