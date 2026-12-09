@@ -1,4 +1,4 @@
-Make the dash smaller
+Make the dash smaller vertically
 
 1. [sway.md](things-to-do/sway.md)
 3. [dash.md](things-to-do/dash.md)
