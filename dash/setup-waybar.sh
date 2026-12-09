@@ -227,8 +227,8 @@ class Popup(Gtk.Window):
         top.pack_start(self.new_entry, True, True, 0)
         top.pack_start(add_btn, False, False, 0)
         vbox.pack_start(top, False, False, 0)
-        add_btn.connect("clicked", self.do_add)
-        self.new_entry.connect("activate", self.do_add)
+        add_btn.connect("clicked", lambda *_: self.do_add())
+        self.new_entry.connect("activate", lambda *_: self.do_add())
 
         self.list_box = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
         self.list_box.connect("row-activated", self.on_row_activated)
@@ -258,15 +258,12 @@ class Popup(Gtk.Window):
         elif self._was_active:
             Gtk.main_quit()  # lost focus -> close like a popover
 
-    def do_add(self, *_args):
-        entry = getattr(self, "new_entry", None)
-        if entry is None:
-            return
-        text = entry.get_text()
+    def do_add(self):
+        text = self.new_entry.get_text()
         if not text.strip():
             return
         cq("add", text)
-        entry.set_text("")
+        self.new_entry.set_text("")
         self.populate()
 
     def on_row_activated(self, _lb, row):
@@ -663,18 +660,6 @@ menuitem:hover {
   background: rgba(255, 255, 255, 0.10);
 }
 EOF
-
-# 6. Append Sway rule if not already present
-SWAY_CFG="${XDG_CONFIG_HOME:-$HOME/.config}/sway/config"
-SWAY_RULE='for_window [title="copyq-popup"] floating enable, move position cursor'
-if [ -f "$SWAY_CFG" ] && ! grep -qF "$SWAY_RULE" "$SWAY_CFG"; then
-  printf '\n%s\n' "$SWAY_RULE" >> "$SWAY_CFG"
-fi
-
-# 7. Reload Waybar if running
-if pgrep -x waybar >/dev/null 2>&1; then
-  pkill -SIGUSR2 waybar || true
-fi
 
 echo "Waybar installation and configuration complete in $WAYBAR_DIR."
 echo "Reload with: pkill -SIGUSR2 waybar"
