@@ -134,31 +134,9 @@ xml_escape() {
   printf '%s' "$1" | sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g' -e 's/"/\&quot;/g' -e "s/'/\&apos;/g"
 }
 
-item_is_image() {
-  local idx="$1"
-  local png_len jpg_len
-  png_len=$(copyq read image/png "$idx" 2>/dev/null | wc -c | tr -d '[:space:]')
-  [ "${png_len:-0}" -gt 0 ] && return 0
-  jpg_len=$(copyq read image/jpeg "$idx" 2>/dev/null | wc -c | tr -d '[:space:]')
-  [ "${jpg_len:-0}" -gt 0 ] && return 0
-  return 1
-}
-
 generate_menu() {
-  local out count i pinned prefix label escaped single
-  if ! out=$(copyq count 2>/dev/null); then
-    {
-      echo '<?xml version="1.0" encoding="UTF-8"?>'
-      echo '<interface><object class="GtkMenu" id="menu">'
-      echo '  <child><object class="GtkMenuItem" id="copyq_down"><property name="label">CopyQ server unavailable</property><property name="sensitive">False</property></object></child>'
-      echo '  <child><object class="GtkSeparatorMenuItem"/></child>'
-      echo '  <child><object class="GtkMenuItem" id="open_gui"><property name="label">Open Full CopyQ...</property></object></child>'
-      echo '</object></interface>'
-    } > "$MENU_XML.tmp" && mv "$MENU_XML.tmp" "$MENU_XML"
-    return 1
-  fi
-
-  count=$(printf '%s' "$out" | tr -dc '0-9')
+  local count i raw single pinned prefix label escaped
+  count=$(copyq count 2>/dev/null | tr -dc '0-9')
   count=${count:-0}
   [ "$count" -gt 15 ] && count=15
 
@@ -169,6 +147,10 @@ generate_menu() {
 
     local added=0
     for ((i=0; i<count; i++)); do
+      raw=$(copyq read "$i" 2>/dev/null || true)
+      single=$(printf '%s' "$raw" | tr '\r\n' '  ' | sed -e 's/[[:space:]]\+/ /g' -e 's/^ //; s/ $//')
+      [ -z "$single" ] && continue
+
       pinned=$(copyq eval "plugins.itempinned.isPinned($i)" 2>/dev/null | tr -d '[:space:]')
       if [ "$pinned" = "true" ]; then
         prefix="📌 "
@@ -176,22 +158,14 @@ generate_menu() {
         prefix=""
       fi
 
-      if item_is_image "$i"; then
-        label="${prefix}[Image #$i]"
-      else
-        single=$(copyq read "$i" 2>/dev/null | tr '\r\n' '  ' | sed -e 's/[[:space:]]\+/ /g' -e 's/^ //; s/ $//')
-        [ -z "$single" ] && continue
-        label="${prefix}${single}"
-      fi
-
-      label=$(printf '%s' "$label" | cut -c1-65)
+      label=$(printf '%s%s' "$prefix" "$single" | cut -c1-65)
       escaped=$(xml_escape "$label")
       printf '    <child><object class="GtkMenuItem" id="item_%d"><property name="label">%s</property></object></child>\n' "$i" "$escaped"
       added=$((added + 1))
     done
 
     if [ "$added" -eq 0 ]; then
-      echo '    <child><object class="GtkMenuItem" id="empty"><property name="label">No clipboard items found.</property><property name="sensitive">False</property></object></child>'
+      echo '    <child><object class="GtkMenuItem" id="empty"><property name="label">No clipboard items</property><property name="sensitive">False</property></object></child>'
     fi
 
     echo '    <child><object class="GtkSeparatorMenuItem"/></child>'
@@ -199,17 +173,14 @@ generate_menu() {
     echo '  </object>'
     echo '</interface>'
   } > "$MENU_XML.tmp" && mv "$MENU_XML.tmp" "$MENU_XML"
-  return 0
 }
 
+generate_menu
 echo '{"text": "📋"}'
 
-while true; do
-  if ! generate_menu; then
-    sleep 2
-  fi
-  wl-paste --watch echo changed 2>/dev/null || sleep 2
+while wl-paste --watch echo changed 2>/dev/null; do
   sleep 0.1
+  generate_menu
 done
 EOF
 
@@ -269,8 +240,8 @@ cat <<'EOF' > "$WAYBAR_DIR/power_menu.xml"
 </interface>
 EOF
 
-# 4. Write Waybar configuration (config.jsonc) using single-quoted heredoc to avoid bash expansion
-cat <<'EOF' > "$WAYBAR_DIR/config.jsonc"
+# 4. Write Waybar configuration (config.jsonc)
+cat <<EOF > "$WAYBAR_DIR/config.jsonc"
 {
   "layer": "top",
   "position": "top",
@@ -312,13 +283,13 @@ cat <<'EOF' > "$WAYBAR_DIR/config.jsonc"
 
   "custom/workspaces": {
     "return-type": "json",
-    "exec": "~/.config/waybar/scripts/workspaces.sh"
+    "exec": "$SCRIPTS_DIR/workspaces.sh"
   },
   "custom/notifications": {
     "return-type": "json",
-    "exec": "~/.config/waybar/scripts/notifications.sh",
+    "exec": "$SCRIPTS_DIR/notifications.sh",
     "menu": "on-click",
-    "menu-file": "~/.config/waybar/notifications_menu.xml",
+    "menu-file": "$WAYBAR_DIR/notifications_menu.xml",
     "menu-actions": {
       "notif_0": "dunstctl history-pop",
       "notif_1": "dunstctl history-pop",
@@ -340,19 +311,19 @@ cat <<'EOF' > "$WAYBAR_DIR/config.jsonc"
   },
   "custom/pipewire": {
     "return-type": "json",
-    "exec": "~/.config/waybar/scripts/pipewire.sh",
+    "exec": "$SCRIPTS_DIR/pipewire.sh",
     "on-click": "qpwgraph"
   },
   "custom/wheeltani": {
     "return-type": "json",
-    "exec": "~/.config/waybar/scripts/wheeltani.sh"
+    "exec": "$SCRIPTS_DIR/wheeltani.sh"
   },
 
   "custom/copyq": {
     "return-type": "json",
-    "exec": "~/.config/waybar/scripts/copyq_menu.sh",
+    "exec": "$SCRIPTS_DIR/copyq_menu.sh",
     "menu": "on-click",
-    "menu-file": "~/.config/waybar/copyq_menu.xml",
+    "menu-file": "$WAYBAR_DIR/copyq_menu.xml",
     "menu-actions": {
       "item_0": "copyq select 0",
       "item_1": "copyq select 1",
@@ -447,7 +418,7 @@ cat <<'EOF' > "$WAYBAR_DIR/config.jsonc"
     "format": "⏻",
     "tooltip": false,
     "menu": "on-click",
-    "menu-file": "~/.config/waybar/power_menu.xml",
+    "menu-file": "$WAYBAR_DIR/power_menu.xml",
     "menu-actions": {
       "lock": "lock-screen",
       "suspend": "systemctl suspend",
