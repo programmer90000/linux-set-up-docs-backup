@@ -6,6 +6,9 @@ SCRIPTS_DIR="$WAYBAR_DIR/scripts"
 
 mkdir -p "$SCRIPTS_DIR"
 
+# Remove obsolete clipboard popup script and XML menu if present
+rm -f "$SCRIPTS_DIR/copyq_popup.sh" "$SCRIPTS_DIR/copyq_menu.sh" "$WAYBAR_DIR/copyq_menu.xml"
+
 # 1. Install Waybar and runtime dependencies via apt
 sudo apt update
 sudo apt install -y \
@@ -20,6 +23,10 @@ sudo apt install -y \
   jq \
   yad \
   libnotify-bin \
+  python3-gi \
+  gir1.2-gtk-3.0 \
+  gir1.2-gdkpixbuf-2.0 \
+  gir1.2-gtklayershell-0.1
 
 # Ensure user is in the input group for keyboard LED / input device access
 if id -nG "$USER" | grep -qvE '\binput\b'; then
@@ -125,91 +132,256 @@ dbus-monitor "interface='org.freedesktop.Notifications'" 2>/dev/null | while rea
 done
 EOF
 
-cat <<'EOF' > "$SCRIPTS_DIR/copyq_popup.sh"
-#!/usr/bin/env bash
-set -u
+cat <<'EOF' > "$SCRIPTS_DIR/copyq_popup.py"
+#!/usr/bin/env python3
+import os, signal, subprocess, sys, atexit
+import gi
+gi.require_version("Gtk", "3.0")
+gi.require_version("Gdk", "3.0")
+gi.require_version("GtkLayerShell", "0.1")
+from gi.repository import Gtk, Gdk, GdkPixbuf, GLib, GtkLayerShell
 
-TITLE="copyq-popup"
-CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/waybar-copyq"
-MAX_ITEMS=50
-mkdir -p "$CACHE"
+PIDFILE = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "waybar-copyq-popup.pid")
+MAX_ITEMS = 50
 
-# Toggle: clicking the bar button again closes an open popup
-if pkill -f -- "yad.*--title=$TITLE" 2>/dev/null; then
-  exit 0
-fi
+# Toggle: a second click on the bar button closes the open popup
+try:
+    old = int(open(PIDFILE).read())
+    os.kill(old, 0)
+    os.kill(old, signal.SIGTERM)
+    sys.exit(0)
+except (OSError, ValueError):
+    pass
+with open(PIDFILE, "w") as f:
+    f.write(str(os.getpid()))
+atexit.register(lambda: os.path.exists(PIDFILE) and os.remove(PIDFILE))
+GLib.unix_signal_add(GLib.PRIORITY_HIGH, signal.SIGTERM, lambda: (Gtk.main_quit(), False)[1])
 
-while true; do
-  rm -f "$CACHE"/*.png
 
-  count=$(copyq count 2>/dev/null | tr -dc '0-9')
-  count=${count:-0}
-  [ "$count" -gt "$MAX_ITEMS" ] && count=$MAX_ITEMS
+def cq(*args):
+    return subprocess.run(["copyq", *map(str, args)], capture_output=True)
 
-  # Pinned flags, one per line
-  mapfile -t flags < <(copyq eval "for (var i=0;i<$count;i++) print(plugins.itempinned.isPinned(i)+'\n')" 2>/dev/null | tr -d '[:blank:]')
 
-  rows=()
-  for ((i=0; i<count; i++)); do
-    img="$CACHE/$i.png"
-    if copyq read image/png "$i" > "$img" 2>/dev/null && [ -s "$img" ]; then
-      text="[image]"
-      icon="$img"
-    else
-      rm -f "$img"
-      icon="text-x-generic"
-      text=$(copyq read "$i" 2>/dev/null | tr '\r\n' '  ' | sed -e 's/[[:space:]]\+/ /g' -e 's/^ //; s/ $//' | cut -c1-120)
-      [ -z "$text" ] && continue
-    fi
-    pin=""
-    [ "${flags[i]:-false}" = "true" ] && pin="📌"
-    rows+=("$pin" "$icon" "$text" "$i")
-  done
+def read_content(idx):
+    for mime in ("image/png", "image/jpeg"):
+        r = cq("read", mime, idx)
+        if r.returncode == 0 and r.stdout:
+            return ("image", r.stdout)
+    r = cq("read", idx)
+    return ("text", r.stdout.decode("utf-8", "replace"))
 
-  if [ "${#rows[@]}" -eq 0 ]; then
-    rows=("" "text-x-generic" "No clipboard items" "-1")
-  fi
 
-  out=$(printf '%s\n' "${rows[@]}" | yad --list \
-    --title="$TITLE" --class="$TITLE" \
-    --width=480 --height=400 --no-headers \
-    --column="P" --column="Img:IMG" --column="Text" --column="Idx" \
-    --hide-column=4 --print-column=4 --separator= --search-column=3 \
-    --button="＋ Add:13" \
-    --button="📌 Pin/Unpin:11" \
-    --button="✎ Edit:12" \
-    --button="🗑 Delete:14" \
-    --button="Paste:0")
-  rc=$?
+def pinned_flags(count):
+    script = ('var r=[];for(var i=0;i<size();i++)'
+              'r.push(plugins.itempinned.isPinned(i));r.join(",")')
+    r = cq("eval", script)
+    flags = r.stdout.decode().strip().split(",") if r.returncode == 0 else []
+    flags = [f.strip() == "true" for f in flags]
+    return (flags + [False] * count)[:count]
 
-  idx=${out//[^0-9]/}
 
-  case "$rc" in
-    0)  # Enter / double-click / Paste
-        [ -n "$idx" ] && copyq select "$idx"
-        exit 0 ;;
-    11) [ -n "$idx" ] || continue
-        if [ "${flags[idx]:-false}" = "true" ]; then
-          copyq eval "plugins.itempinned.unpin($idx)" >/dev/null 2>&1
-        else
-          copyq eval "plugins.itempinned.pin($idx)" >/dev/null 2>&1
-        fi ;;
-    12) [ -n "$idx" ] || continue
-        [ -f "$CACHE/$idx.png" ] && continue   # images can't be edited
-        current=$(copyq read "$idx" 2>/dev/null)
-        new=$(yad --entry --title="Edit item" --width=480 --entry-text="$current") || continue
-        [ -n "${new// /}" ] && copyq write "$idx" text/plain "$new" >/dev/null 2>&1 ;;
-    13) new=$(yad --entry --title="New item" --width=480 --text="New item:") || continue
-        [ -n "${new// /}" ] && copyq add "$new" >/dev/null 2>&1 ;;
-    14) [ -n "$idx" ] || continue
-        if [ "${flags[idx]:-false}" = "true" ]; then
-          notify-send "CopyQ" "Unpin before deleting" 2>/dev/null || true
-        else
-          copyq remove "$idx" >/dev/null 2>&1
-        fi ;;
-    *)  exit 0 ;;   # Escape / window closed / killed
-  esac
-done
+def fetch_items():
+    r = cq("count")
+    if r.returncode != 0:
+        raise RuntimeError("CopyQ error: " + r.stderr.decode().strip())
+    try:
+        count = min(int(r.stdout.decode().strip() or 0), MAX_ITEMS)
+    except ValueError:
+        count = 0
+    flags = pinned_flags(count)
+    items = []
+    for i in range(count):
+        kind, data = read_content(i)
+        if kind == "text" and not data.strip():
+            continue
+        items.append((i, kind, data, flags[i]))
+    return items
+
+
+class Popup(Gtk.Window):
+    def __init__(self):
+        super().__init__(title="copyq-popup")
+        GtkLayerShell.init_for_window(self)
+        GtkLayerShell.set_layer(self, GtkLayerShell.Layer.TOP)
+        GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.TOP, True)
+        GtkLayerShell.set_anchor(self, GtkLayerShell.Edge.RIGHT, True)
+        GtkLayerShell.set_margin(self, GtkLayerShell.Edge.TOP, 4)
+        GtkLayerShell.set_margin(self, GtkLayerShell.Edge.RIGHT, 4)
+        GtkLayerShell.set_keyboard_mode(self, GtkLayerShell.KeyboardMode.ON_DEMAND)
+
+        css = Gtk.CssProvider()
+        css.load_from_data(b"""
+            window { background: #1b1d23; color: #e6e6e6; }
+            entry { background: #262932; color: #e6e6e6; }
+            list, row { background: transparent; }
+            row:hover { background: rgba(255,255,255,0.10); }
+            button { background: transparent; border: none; box-shadow: none; padding: 2px 6px; }
+            button:hover { background: rgba(255,255,255,0.15); }
+        """)
+        Gtk.StyleContext.add_provider_for_screen(
+            Gdk.Screen.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+        vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+        for m in ("top", "bottom", "start", "end"):
+            getattr(vbox, f"set_margin_{m}")(6)
+        self.add(vbox)
+
+        top = Gtk.Box(spacing=6)
+        self.new_entry = Gtk.Entry(placeholder_text="New item…", hexpand=True)
+        add_btn = Gtk.Button(label="＋", tooltip_text="Add new item")
+        top.pack_start(self.new_entry, True, True, 0)
+        top.pack_start(add_btn, False, False, 0)
+        vbox.pack_start(top, False, False, 0)
+        add_btn.connect("clicked", lambda *_: self.do_add())
+        self.new_entry.connect("activate", lambda *_: self.do_add())
+
+        self.list_box = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
+        self.list_box.connect("row-activated", self.on_row_activated)
+        scrolled = Gtk.ScrolledWindow()
+        scrolled.set_min_content_width(420)
+        scrolled.set_min_content_height(300)
+        scrolled.set_max_content_height(520)
+        scrolled.set_propagate_natural_height(True)
+        scrolled.add(self.list_box)
+        vbox.pack_start(scrolled, True, True, 0)
+
+        self.connect("key-press-event", self.on_key)
+        self.connect("notify::is-active", self.on_active)
+        self._was_active = False
+        self.populate()
+
+    # --- behaviour ---
+    def on_key(self, _w, ev):
+        if ev.keyval == Gdk.KEY_Escape:
+            Gtk.main_quit()
+            return True
+        return False
+
+    def on_active(self, *_):
+        if self.is_active():
+            self._was_active = True
+        elif self._was_active:
+            Gtk.main_quit()  # lost focus -> close like a popover
+
+    def do_add(self):
+        text = self.new_entry.get_text()
+        if not text.strip():
+            return
+        cq("add", text)
+        self.new_entry.set_text("")
+        self.populate()
+
+    def on_row_activated(self, _lb, row):
+        cq("select", row.get_name())
+        Gtk.main_quit()
+
+    # --- list ---
+    def populate(self):
+        for child in self.list_box.get_children():
+            self.list_box.remove(child)
+        try:
+            items = fetch_items()
+        except Exception as e:
+            self.list_box.add(Gtk.Label(label=str(e)))
+        else:
+            if not items:
+                self.list_box.add(Gtk.Label(label="No clipboard items found."))
+            for idx, kind, data, pinned in items:
+                self.list_box.add(self.build_row(idx, kind, data, pinned))
+        self.list_box.show_all()
+
+    def build_row(self, idx, kind, data, pinned):
+        row = Gtk.ListBoxRow()
+        row.set_name(str(idx))
+        stack = Gtk.Stack(hexpand=True)
+        edit_btn = Gtk.Button(label="✎", tooltip_text="Edit")
+
+        if kind == "text":
+            label = Gtk.Label(label=" ".join(data.splitlines()), xalign=0.0)
+            label.set_line_wrap(True)
+            label.set_lines(3)
+            label.set_ellipsize(3)  # Pango.EllipsizeMode.END
+            label.set_max_width_chars(48)
+            entry = Gtk.Entry(hexpand=True)
+            stack.add_named(label, "view")
+            stack.add_named(entry, "edit")
+
+            def start_edit(_b):
+                k, t = read_content(idx)
+                if k == "text":
+                    entry.set_text(t.rstrip("\n"))
+                stack.set_visible_child_name("edit")
+                entry.grab_focus()
+
+            def commit(e):
+                new = e.get_text()
+                if new.strip():
+                    cq("write", idx, "text/plain", new)
+                self.populate()
+
+            def entry_key(_e, ev):
+                if ev.keyval == Gdk.KEY_Escape:
+                    stack.set_visible_child_name("view")
+                    return True  # don't close the popup
+                return False
+
+            edit_btn.connect("clicked", start_edit)
+            entry.connect("activate", commit)
+            entry.connect("key-press-event", entry_key)
+        else:
+            try:
+                loader = GdkPixbuf.PixbufLoader()
+                loader.write(data)
+                loader.close()
+                pb = loader.get_pixbuf()
+                h = min(80, pb.get_height())
+                w = int(pb.get_width() * h / pb.get_height())
+                pb = pb.scale_simple(w, h, GdkPixbuf.InterpType.BILINEAR)
+                pic = Gtk.Image.new_from_pixbuf(pb)
+                pic.set_halign(Gtk.Align.START)
+            except Exception:
+                pic = Gtk.Label(label="[image]", xalign=0.0)
+            stack.add_named(pic, "view")
+            edit_btn.set_sensitive(False)
+        stack.set_visible_child_name("view")
+
+        pin_btn = Gtk.Button(label="📌" if pinned else "📍",
+                             tooltip_text="Unpin" if pinned else "Pin")
+        if not pinned:
+            pin_btn.set_opacity(0.45)
+        del_btn = Gtk.Button(label="🗑",
+                             tooltip_text="Unpin before deleting" if pinned else "Delete")
+        del_btn.set_sensitive(not pinned)
+
+        def toggle_pin(_b):
+            fn = "unpin" if pinned else "pin"
+            cq("eval", f"plugins.itempinned.{fn}({idx})")
+            self.populate()
+
+        def delete(_b):
+            cq("remove", idx)
+            self.populate()
+
+        pin_btn.connect("clicked", toggle_pin)
+        del_btn.connect("clicked", delete)
+
+        hbox = Gtk.Box(spacing=4)
+        for m in ("top", "bottom"):
+            getattr(hbox, f"set_margin_{m}")(4)
+        for m in ("start", "end"):
+            getattr(hbox, f"set_margin_{m}")(6)
+        hbox.pack_start(stack, True, True, 0)
+        for b in (pin_btn, edit_btn, del_btn):
+            hbox.pack_start(b, False, False, 0)
+        row.add(hbox)
+        return row
+
+
+win = Popup()
+win.connect("destroy", Gtk.main_quit)
+win.show_all()
+win.new_entry.grab_focus()
+Gtk.main()
 EOF
 
 cat <<'EOF' > "$SCRIPTS_DIR/pipewire.sh"
@@ -241,8 +413,9 @@ done
 EOF
 
 chmod +x "$SCRIPTS_DIR"/*.sh
+chmod +x "$SCRIPTS_DIR/copyq_popup.py"
 
-# Seed initial XML files so Waybar finds them immediately on first launch
+# Seed initial notifications XML file so Waybar finds it immediately on first launch
 sleep 0.3
 
 "$SCRIPTS_DIR/notifications.sh" >/dev/null 2>&1 &
@@ -347,7 +520,7 @@ cat <<EOF > "$WAYBAR_DIR/config.jsonc"
   "custom/copyq": {
     "exec": "echo 📋",
     "tooltip-format": "Clipboard history",
-    "on-click": "$SCRIPTS_DIR/copyq_popup.sh"
+    "on-click": "$SCRIPTS_DIR/copyq_popup.py"
   },
 
   "pulseaudio": {
@@ -492,9 +665,16 @@ menuitem:hover {
 }
 EOF
 
-cat << 'EOF' >> ~/.config/sway/config
+# 6. Append Sway rule if not already present
+SWAY_CFG="${XDG_CONFIG_HOME:-$HOME/.config}/sway/config"
+SWAY_RULE='for_window [title="copyq-popup"] floating enable, move position cursor'
+if [ -f "$SWAY_CFG" ] && ! grep -qF "$SWAY_RULE" "$SWAY_CFG"; then
+  printf '\n%s\n' "$SWAY_RULE" >> "$SWAY_CFG"
+fi
 
-for_window [title="copyq-popup"] floating enable, move position cursor
-EOF
+# 7. Reload Waybar if running
+if pgrep -x waybar >/dev/null 2>&1; then
+  pkill -SIGUSR2 waybar || true
+fi
 
 echo "Waybar installation and configuration complete in $WAYBAR_DIR."
