@@ -6,9 +6,6 @@ SCRIPTS_DIR="$WAYBAR_DIR/scripts"
 
 mkdir -p "$SCRIPTS_DIR"
 
-# Remove obsolete clipboard popup script and XML menu if present
-rm -f "$SCRIPTS_DIR/copyq_popup.sh" "$SCRIPTS_DIR/copyq_menu.sh" "$WAYBAR_DIR/copyq_menu.xml"
-
 # 1. Install Waybar and runtime dependencies via apt
 sudo apt update
 sudo apt install -y \
@@ -21,8 +18,6 @@ sudo apt install -y \
   network-manager-gnome \
   blueman \
   jq \
-  yad \
-  libnotify-bin \
   python3-gi \
   gir1.2-gtk-3.0 \
   gir1.2-gdkpixbuf-2.0 \
@@ -114,9 +109,9 @@ generate_menu_and_status() {
   } > "$MENU_XML.tmp" && mv "$MENU_XML.tmp" "$MENU_XML"
 
   if [ "$count" -gt 0 ]; then
-    printf '{"text": " %s", "class": "has-notifications"}\n' "$count"
+    printf '{"text": " %s", "class": "has-notifications"}\n' "$count"
   else
-    printf '{"text": "", "class": ""}\n'
+    printf '{"text": "", "class": ""}\n'
   fi
 }
 
@@ -232,8 +227,8 @@ class Popup(Gtk.Window):
         top.pack_start(self.new_entry, True, True, 0)
         top.pack_start(add_btn, False, False, 0)
         vbox.pack_start(top, False, False, 0)
-        add_btn.connect("clicked", self.do_add)
-        self.new_entry.connect("activate", self.do_add)
+        add_btn.connect("clicked", lambda *_: self.do_add())
+        self.new_entry.connect("activate", lambda *_: self.do_add())
 
         self.list_box = Gtk.ListBox(selection_mode=Gtk.SelectionMode.SINGLE)
         self.list_box.connect("row-activated", self.on_row_activated)
@@ -263,7 +258,7 @@ class Popup(Gtk.Window):
         elif self._was_active:
             Gtk.main_quit()  # lost focus -> close like a popover
 
-    def do_add(self, *_args):
+    def do_add(self):
         text = self.new_entry.get_text()
         if not text.strip():
             return
@@ -415,9 +410,10 @@ EOF
 chmod +x "$SCRIPTS_DIR"/*.sh
 chmod +x "$SCRIPTS_DIR/copyq_popup.py"
 
-# Seed initial notifications XML file so Waybar finds it immediately on first launch
-sleep 0.3
+# Remove leftovers from the old CopyQ menu implementation
+rm -f "$SCRIPTS_DIR/copyq_menu.sh" "$WAYBAR_DIR/copyq_menu.xml"
 
+# Seed initial XML file so Waybar finds it immediately on first launch
 "$SCRIPTS_DIR/notifications.sh" >/dev/null 2>&1 &
 NOTIF_SEED_PID=$!
 sleep 0.3
@@ -469,12 +465,12 @@ cat <<EOF > "$WAYBAR_DIR/config.jsonc"
   ],
 
   "custom/app-term": {
-    "format": "",
+    "format": "",
     "tooltip-format": "Terminal",
     "on-click": "foot"
   },
   "custom/app-browser": {
-    "format": "",
+    "format": "",
     "tooltip-format": "Browser",
     "on-click": "firefox"
   },
@@ -678,3 +674,4 @@ if pgrep -x waybar >/dev/null 2>&1; then
 fi
 
 echo "Waybar installation and configuration complete in $WAYBAR_DIR."
+echo "Reload with: pkill -SIGUSR2 waybar"
