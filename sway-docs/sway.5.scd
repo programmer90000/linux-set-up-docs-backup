@@ -2,28 +2,6 @@
 The following commands cannot be used directly in the configuration file.
 They are expected to be used with *bindsym* or at runtime through *swaymsg*(1).
 
-*border* none|normal|csd|pixel [<n>]
-	Set border style for focused window. _normal_ includes a border of
-	thickness _n_ and a title bar. _pixel_ is a border without title bar _n_
-	pixels thick. The title bar always shows in stacking or tabbed layouts.
-	_csd_ is short for client-side-decorations, which allows the client to draw
-	its own decorations. Default is _normal_ with border thickness 2.
-
-*border* toggle
-	Cycles through the available border styles.
-
-*exit*
-	Exit sway and end your Wayland session.
-
-*floating* enable|disable|toggle
-	Make focused view floating, non-floating, or the opposite of what it is now.
-
-<criteria> *focus*
-	Moves focus to the container that matches the specified criteria.
-
-*focus* up|right|down|left
-	Moves focus to the next container in the specified direction.
-
 *focus* prev|next [sibling]
 	Moves focus to the previous or next container in the current layout. By default,
 	the last active child of the newly focused container will be focused. The _sibling_
@@ -49,18 +27,6 @@ They are expected to be used with *bindsym* or at runtime through *swaymsg*(1).
 
 *focus* mode_toggle
 	Moves focus between the floating and tiled layers.
-
-*fullscreen* [enable|disable|toggle] [global]
-	Makes focused view fullscreen, non-fullscreen, or the opposite of what it
-	is now. If no argument is given, it does the same as _toggle_. If _global_
-	is specified, the view will be fullscreen across all outputs.
-
-*gaps* inner|outer|horizontal|vertical|top|right|bottom|left all|current
-set|plus|minus|toggle <amount>
-	Changes the _inner_ or _outer_ gaps for either _all_ workspaces or the
-	_current_ workspace. _outer_ gaps can be altered per side with _top_,
-	_right_, _bottom_, and _left_ or per direction with _horizontal_ and
-	_vertical_.
 
 *inhibit_idle* focus|fullscreen|open|none|visible
 	Set/unset an idle inhibitor for the view. _focus_ will inhibit idle when
