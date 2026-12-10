@@ -70,10 +70,6 @@ They are expected to be used with *bindsym* or at runtime through *swaymsg*(1).
 	A no operation command that can be used to override default behaviour. The
 	optional comment argument is ignored, but logged for debugging purposes.
 
-*scratchpad* show
-	Shows a window from the scratchpad. Repeatedly using this command will
-	cycle through the windows in the scratchpad.
-
 
 ## Config or runtime commands
 The following commands may be used either in the configuration file or at

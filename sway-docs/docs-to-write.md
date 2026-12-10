@@ -83,4 +83,6 @@ Swap the location of the current window with a different window - `swaymsg swap 
 
 Specify how to split windows before opening a window - `swaymsg split vertical|horizontal|none|toggle`
 
-Enable/ Disable windows capturing keyboard shortcuts instead of Sway `swaymsg shortcuts_inhibitor enable|disable` - This is commonly used for VMs and Remote Desktop
+Enable/ Disable windows capturing keyboard shortcuts instead of Sway - `swaymsg shortcuts_inhibitor enable|disable` - This is commonly used for VMs and Remote Desktop
+
+Show windows from the scratchpad - `scratchpad` show
