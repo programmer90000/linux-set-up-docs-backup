@@ -60,43 +60,6 @@ runtime.
 		for_window <criteria> move container to output <output>
 
 
-*floating_maximum_size* <width> x <height>
-	Specifies the maximum size of floating windows. -1 x -1 removes the upper
-	limit. The default is 0 x 0, which will use the width and height of the
-	entire output layout as the maximums
-
-*floating_minimum_size* <width> x <height>
-	Specifies the minimum size of floating windows. The default is 75 x 50.
-
-*floating_modifier* <modifier> [normal|inverse]
-	When the _modifier_ key is held down, you may hold left click to move
-	windows, and right click to resize them. Setting _modifier_ to _none_
-	disables this feature. If _inverse_ is specified, left click is used for
-	resizing and right click for moving.
-
-*focus_follows_mouse* yes|no|always
-	If set to _yes_, moving your mouse over a window will focus that window. If
-	set to _always_, the window under the cursor will always be focused, even
-	after switching between workspaces.
-
-*focus_on_window_activation* smart|urgent|focus|none
-	This option determines what to do when a client requests window activation.
-	If set to _urgent_, the urgent state will be set for that window. If set to
-	_focus_, the window will become focused. If set to _smart_, the window will
-	become focused only if it is already visible, otherwise the urgent state
-	will be set. Default is _urgent_.
-
-*focus_wrapping* yes|no|force|workspace
-	This option determines what to do when attempting to focus over the edge
-	of a container. If set to _no_, the focused container will retain focus,
-	if there are no other containers in the direction. If set to _yes_, focus
-	will be wrapped to the opposite edge of the container, if there are no
-	other containers in the direction. If set to _force_, focus will be wrapped
-	to the opposite edge of the container, even if there are other containers
-	in the direction. If set to _workspace_, focus will wrap like in the _yes_
-	case and additionally wrap when moving outside of workspaces boundaries.
-	Default is _yes_.
-
 *font* [pango:]<font>
 	Sets font to use for the title bars. To enable support for pango markup,
 	preface the font name with _pango:_. For example, _monospace 10_ is the
