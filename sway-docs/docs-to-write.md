@@ -78,3 +78,9 @@ Set the title format of a window - `swaymsg title_format <format>` - The followi
 - %class - The X11 classname (applicable to xwayland windows only)
 - %instance - The X11 instance (applicable to xwayland windows only)
 - %shell - The protocol the window is using (typically xwayland or xdg_shell)
+
+Swap the location of the current window with a different window - `swaymsg swap container with id|con_id|mark <arg>`
+
+Specify how to split windows before opening a window - `swaymsg split vertical|horizontal|none|toggle`
+
+Enable/ Disable windows capturing keyboard shortcuts instead of Sway `swaymsg shortcuts_inhibitor enable|disable` - This is commonly used for VMs and Remote Desktop

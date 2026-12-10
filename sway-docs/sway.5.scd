@@ -74,32 +74,6 @@ They are expected to be used with *bindsym* or at runtime through *swaymsg*(1).
 	Shows a window from the scratchpad. Repeatedly using this command will
 	cycle through the windows in the scratchpad.
 
-*shortcuts_inhibitor* enable|disable
-	Enables or disables the ability of clients to inhibit keyboard
-	shortcuts for a view. This is primarily useful for virtualization and
-	remote desktop software. It affects either the currently focused view
-	or a set of views selected by criteria. Subcommand _disable_
-	additionally deactivates any active inhibitors for the given view(s).
-	Criteria are particularly useful with the *for_window* command to
-	configure a class of views differently from the per-seat defaults
-	established by the *seat* subcommand of the same name. See
-	*sway-input*(5) for more ways to affect inhibitors.
-
-*split* vertical|v|horizontal|h|none|n|toggle|t
-	Splits the current container, vertically or horizontally. When _none_ is
-	specified, the effect of a previous split is undone if the current
-	container is the only child of a split parent. When _toggle_ is
-	specified, the current container is split opposite to the parent
-	container's layout.
-
-*swap* container with id|con_id|mark <arg>
-	Swaps the position, geometry, and fullscreen status of two containers. The
-	first container can be selected either by criteria or focus. The second
-	container can be selected by _id_, _con_id_, or _mark_. _id_ can only be
-	used with xwayland views. If the first container has focus, it will retain
-	focus unless it is moved to a different workspace or the second container
-	becomes fullscreen on the same workspace as the first container. In either
-	of those cases, the second container will gain focus.
 
 ## Config or runtime commands
 The following commands may be used either in the configuration file or at
