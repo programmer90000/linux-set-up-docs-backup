@@ -45,14 +45,6 @@ They are expected to be used with *bindsym* or at runtime through *swaymsg*(1).
 The following commands may be used either in the configuration file or at
 runtime.
 
-*mode* <mode>
-	Switches to the specified mode. The default mode is _default_.
-
-*mode* [--pango_markup] <mode> <mode-subcommands...>
-	The only valid _mode-subcommands..._ are *bindsym*, *bindcode*,
-	*bindswitch*, and *set*. If _--pango_markup_ is given, then _mode_ will be
-	interpreted as pango markup.
-
 *mouse_warping* output|container|none
 	If _output_ is specified, the mouse will be moved to new outputs as you
 	move focus between them. If _container_ is specified, the mouse will be
