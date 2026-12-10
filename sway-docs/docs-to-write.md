@@ -6,3 +6,6 @@ Determines what to do when a fullscreen view opens a dialog. If smart, the dialo
 
 *primary_selection* enabled|disabled
 Enable or disable the primary selection clipboard. May only be configured at launch. Default is _enabled_. Disable it in the config file
+
+*tiling_drag_threshold* <threshold>
+Sets the threshold that must be exceeded for a container to be dragged by its titlebar. Try different values before setting it in the config file
