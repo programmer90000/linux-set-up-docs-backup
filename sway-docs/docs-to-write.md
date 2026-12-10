@@ -101,3 +101,30 @@ Enable/ Disable windows capturing keyboard shortcuts instead of Sway - `swaymsg 
 Show windows from the scratchpad - `scratchpad` show
 
 Disable a shortcut - `nop`
+
+Create a shortcut - `bindsym [--whole-window] [--border] [--exclude-titlebar] [--release] [--locked] [--to-code] [--input-device=<device>] [--no-warn] [--no-repeat] [--inhibited] [Group<1-4>+]<key combo> <command>`
+
+`--release` runs the command when you let go of the key or mouse button instead of when you first press it down
+
+`--no-repeat` stops the command from firing over and over while you hold a key down (overriding your keyboard repeat settings)
+
+`--locked` lets the shortcut run even while your screen is locked. If you define two bindings for the same key, one with `--locked` and one without it, Sway prefers the `--locked` one while locked and the non-`--locked` one while unlocked
+
+`--inhibited` lets the shortcut run on host even if an app requests a keyboard shortcuts inhibitor to capture keys directly. It takes priority when inhibition is active, while a matching non-`--inhibited` binding applies when not inhibited
+
+`--to-code` converts the key name into the physical keycode from your first configured keyboard layout. This keeps a shortcut tied to the same physical key even if you switch to another keyboard layout.
+
+`--input-device=<device>` Restricts the binding to one specific input device. Device-specific bindings take priority over general bindings that apply to all devices.
+
+`--no-warn` hides `swaynag` warnings if your `bindsym` line overwrites an existing binding.
+
+By default, mouse button bindings only trigger when your cursor is over a window's **titlebar**. These flags change which areas count:
+
+`--border` also allows the shortcut to trigger on the window's border
+
+`--whole-window` allows the shortcut to trigger anywhere on the window (titlebar, border, and main content area), as well as over empty workspace space. (It still does not trigger over a layer surface's exclusive area.)
+`--exclude-titlebar` excludes the titlebar from the clickable area
+
+Before the key combo, you can put `Group1+`, `Group2+`, `Group3+`, or `Group4+` to make the shortcut active only on a specific XKB layout group
+
+Create a shortcut by the Raw numeric key codes or button codes - 
