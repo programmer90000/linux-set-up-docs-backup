@@ -69,69 +69,6 @@ runtime.
 	information on pango font descriptions, see
 	https://docs.gtk.org/Pango/type_func.FontDescription.from_string.html#description
 
-*force_display_urgency_hint* <timeout> [ms]
-	If an application on another workspace sets an urgency hint, switching to this
-	workspace may lead to immediate focus of the application, which also means the
-	window decoration color would be immediately reset to *client.focused*. This
-	may make it unnecessarily hard to tell which window originally raised the
-	event. This option allows one to set a _timeout_ in ms to delay the urgency hint reset.
-
-*titlebar_border_thickness* <thickness>
-	Thickness of the titlebar border in pixels
-
-*titlebar_padding* <horizontal> [<vertical>]
-	Padding of the text in the titlebar. _horizontal_ value affects horizontal
-	padding of the text while _vertical_ value affects vertical padding (space
-	above and below text). Padding includes titlebar borders so their value
-	should be greater than titlebar_border_thickness. If _vertical_ value is
-	not specified it is set to the _horizontal_ value.
-
-*for_window* <criteria> <command>
-	Whenever a window that matches _criteria_ appears, run list of commands.
-	See *CRITERIA* for more details.
-
-*gaps* inner|outer|horizontal|vertical|top|right|bottom|left <amount>
-	Sets default _amount_ pixels of _inner_ or _outer_ gap, where the inner
-	affects spacing around each view and outer affects the spacing around each
-	workspace. Outer gaps are in addition to inner gaps. To reduce or remove
-	outer gaps, outer gaps can be set to a negative value. _outer_ gaps can
-	also be specified per side with _top_, _right_, _bottom_, and _left_ or
-	per direction with _horizontal_ and _vertical_.
-
-	This affects new workspaces only, and is used when the workspace doesn't
-	have its own gaps settings (see: workspace <ws> gaps ...).
-
-*hide_edge_borders* [--i3] none|vertical|horizontal|both|smart|smart_no_gaps
-	Hides window borders adjacent to the screen edges. Default is _none_. The
-	_--i3_ option enables i3-compatible behavior to hide the title bar on
-	tabbed and stacked containers with one child. The _smart_|_smart_no_gaps_
-	options are equivalent to setting _smart_borders_ smart|no_gaps and
-	_hide_edge_borders_ none.
-
-*input* <input_device> <input-subcommands...>
-	For details on input subcommands, see *sway-input*(5).
-
-	\* may be used in lieu of a specific device name to configure all input
-	devices. A list of input device names may be obtained via *swaymsg -t
-	get_inputs*.
-
-*seat* <seat> <seat-subcommands...>
-	For details on seat subcommands, see *sway-input*(5).
-
-*kill*
-	Kills (closes) the currently focused container and all of its children.
-
-*smart_borders* on|no_gaps|off
-	If smart_borders are _on_, borders will only be enabled if the workspace
-	has more than one visible child. If smart_borders is set to _no_gaps_,
-	borders will only be enabled if the workspace has more than one visible
-	child and gaps equal to zero.
-
-*smart_gaps* on|off|toggle|inverse_outer
-	If smart_gaps are _on_ gaps will only be enabled if a workspace has more
-	than one child. If smart_gaps are _inverse_outer_ outer gaps will only
-	be enabled if a workspace has exactly one child.
-
 *mark* --add|--replace [--toggle] <identifier>
 	Marks are arbitrary labels that can be used to identify certain windows and
 	then jump to them at a later time. Each _identifier_ can only be set on a
@@ -181,15 +118,6 @@ runtime.
 	sense for the variable to be replaced at run time since some arguments do
 	need to be known at config time.
 
-*show_marks* yes|no
-	If *show_marks* is yes, marks will be displayed in the window borders.
-	Any mark that starts with an underscore will not be drawn even if
-	*show_marks* is yes. The default is _yes_.
-
-*opacity* [set|plus|minus] <value>
-	Adjusts the opacity of the window between 0 (completely transparent) and
-	1 (completely opaque). If the operation is omitted, _set_ will be used.
-
 *tiling_drag*  enable|disable|toggle
 	Sets whether or not tiling containers can be dragged with the mouse. If
 	_enabled_ (default), the _floating_mod_ can be used to drag tiling, as well
@@ -204,11 +132,6 @@ runtime.
 	once, the drag starts and the cursor can come back inside the threshold
 	without stopping the drag.  _threshold_ is multiplied by the scale of the
 	output that the cursor on.  The default is 9.
-
-*title_align* left|center|right
-	Sets the title alignment. If _right_ is selected and _show_marks_ is set
-	to _yes_, the marks will be shown on the _left_ side instead of the
-	_right_ side.
 
 *unbindswitch* <switch>:<state>
 	Removes a binding for when <switch> changes to <state>.
