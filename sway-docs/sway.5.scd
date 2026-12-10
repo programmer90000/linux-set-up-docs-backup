@@ -2,32 +2,6 @@
 The following commands cannot be used directly in the configuration file.
 They are expected to be used with *bindsym* or at runtime through *swaymsg*(1).
 
-*focus* prev|next [sibling]
-	Moves focus to the previous or next container in the current layout. By default,
-	the last active child of the newly focused container will be focused. The _sibling_
-	option indicates not to immediately focus a child of the container.
-
-*focus* child
-	Moves focus to the last-focused child of the focused container.
-
-*focus* parent
-	Moves focus to the parent of the focused container.
-
-*focus* output up|right|down|left
-	Moves focus to the next output in the specified direction.
-
-*focus* output <name>
-	Moves focus to the named output.
-
-*focus* tiling
-	Sets focus to the last focused tiling container.
-
-*focus* floating
-	Sets focus to the last focused floating container.
-
-*focus* mode_toggle
-	Moves focus between the floating and tiled layers.
-
 *max_render_time* off|<msec>
 	Controls when the relevant application is told to render this window, as a
 	positive number of milliseconds before the next time sway composites the

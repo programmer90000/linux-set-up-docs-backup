@@ -13,8 +13,21 @@ swaymsg '[con_mark="notes"] focus'
 
 Focus a window - `swaymsg focus up|right|down|left`
 
+Focus a window `swaymsg focus prev|next [sibling]`
 
+Focus the last-focused child of the focused container `swaymsg focus child`
 
+Focus the parent container - `swaymsg focus parent`
+
+Focus a window `swaymsg focus output up|right|down|left`
+
+Focus a monitor - `swaymsg focus output <name>`
+
+Focus the last focused tiling container `swaymsg focus tiling`
+
+Focust the last focused floating container `swaymsg focus floating`
+
+Move focus between floating and tiling windows - `swaymsg focus mode_toggle`
 
 Make window fullscreen - `swaymsg fullscreen [enable|disable|toggle] [global]` global means the window will take up all monitors
 
