@@ -41,56 +41,6 @@ They are expected to be used with *bindsym* or at runtime through *swaymsg*(1).
 	for further details.
 
 
-## Config or runtime commands
-The following commands may be used either in the configuration file or at
-runtime.
-
-*mouse_warping* output|container|none
-	If _output_ is specified, the mouse will be moved to new outputs as you
-	move focus between them. If _container_ is specified, the mouse will be
-	moved to the middle of the container on switch. Default is _output_.
-
-*set* $<name> <value>
-	Sets variable $_name_ to _value_. You can use the new variable in the
-	arguments of future commands. When the variable is used, it can be escaped
-	with an additional $ (ie $$_name_) to have the replacement happen at run
-	time instead of when reading the config. However, it does not always make
-	sense for the variable to be replaced at run time since some arguments do
-	need to be known at config time.
-
-*tiling_drag*  enable|disable|toggle
-	Sets whether or not tiling containers can be dragged with the mouse. If
-	_enabled_ (default), the _floating_mod_ can be used to drag tiling, as well
-	as floating, containers. Using the left mouse button on title bars without
-	the _floating_mod_ will also allow the container to be dragged. _toggle_
-	should not be used in the config file.
-*unbindswitch* <switch>:<state>
-	Removes a binding for when <switch> changes to <state>.
-
-*unbindgesture* [--exact] [--input-device=<device>] \
-<gesture>[:<fingers>][:directions]
-	Removes a binding for the specified _gesture_, _fingers_
-	and _directions_ combination.
-
-*unbindsym* [--whole-window] [--border] [--exclude-titlebar] [--release] [--locked] \
-[--to-code] [--input-device=<device>] <key combo>
-	Removes the binding for _key combo_ that was previously bound with the
-	given flags.  If _input-device_ is given, only the binding for that
-	input device will be unbound.
-
-	*unbindcode* [--whole-window] [--border] [--exclude-titlebar] [--release] \
-[--locked] [--input-device=<device>] <code>
-	is also available for unbinding with key/button codes instead of key/button names.
-
-*unmark* [<identifier>]
-	*unmark* will remove _identifier_ from the list of current marks on a
-	window. If _identifier_ is omitted, all marks are removed.
-
-*urgent* enable|disable|allow|deny
-	Using _enable_ or _disable_ manually sets or unsets the window's urgent
-	state. Using _allow_ or _deny_ controls the window's ability to set itself
-	as urgent. By default, windows are allowed to set their own urgency.
-
 # CRITERIA
 
 A criteria is a string in the form of, for example:
