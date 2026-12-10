@@ -59,24 +59,6 @@ runtime.
 
 		for_window <criteria> move container to output <output>
 
-
-*font* [pango:]<font>
-	Sets font to use for the title bars. To enable support for pango markup,
-	preface the font name with _pango:_. For example, _monospace 10_ is the
-	default font. To enable support for pango markup, _pango:monospace 10_
-	should be used instead. Regardless of whether pango markup is enabled,
-	_font_ should be specified as a pango font description. For more
-	information on pango font descriptions, see
-	https://docs.gtk.org/Pango/type_func.FontDescription.from_string.html#description
-
-*mark* --add|--replace [--toggle] <identifier>
-	Marks are arbitrary labels that can be used to identify certain windows and
-	then jump to them at a later time. Each _identifier_ can only be set on a
-	single window at a time since they act as a unique identifier. By default,
-	*mark* sets _identifier_ as the only mark on a window. _--add_ will instead
-	add _identifier_ to the list of current marks for that window. If _--toggle_
-	is specified mark will remove _identifier_ if it is already marked.
-
 *mode* <mode>
 	Switches to the specified mode. The default mode is _default_.
 
