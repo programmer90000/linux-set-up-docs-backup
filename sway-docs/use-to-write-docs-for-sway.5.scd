@@ -50,12 +50,6 @@ runtime.
 	move focus between them. If _container_ is specified, the mouse will be
 	moved to the middle of the container on switch. Default is _output_.
 
-*output* <output_name> <output-subcommands...>
-	For details on output subcommands, see *sway-output*(5).
-
-	\* may be used in lieu of a specific output name to configure all outputs.
-	A list of output names may be obtained via *swaymsg -t get_outputs*.
-
 *set* $<name> <value>
 	Sets variable $_name_ to _value_. You can use the new variable in the
 	arguments of future commands. When the variable is used, it can be escaped
