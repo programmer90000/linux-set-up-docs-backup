@@ -71,3 +71,10 @@ Set width of window - `swaymsg resize set [width] <width> [px|ppt]`
 Set height and width of window - `swaymsg resize set [width] <width> [px|ppt] [height] <height> [px|ppt]`
 
 Stick a floating window to the current output so that it shows up on all workspaces - `sticky enable|disable|toggle`
+
+Set the title format of a window - `swaymsg title_format <format>` - The following placeholders may be used:
+- %title - The title supplied by the window
+- %app_id - The wayland app ID (applicable to wayland windows only)
+- %class - The X11 classname (applicable to xwayland windows only)
+- %instance - The X11 instance (applicable to xwayland windows only)
+- %shell - The protocol the window is using (typically xwayland or xdg_shell)
