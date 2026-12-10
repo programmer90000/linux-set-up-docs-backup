@@ -92,19 +92,6 @@ They are expected to be used with *bindsym* or at runtime through *swaymsg*(1).
 	specified, the current container is split opposite to the parent
 	container's layout.
 
-*splith*
-	Equivalent to *split horizontal*
-
-*splitv*
-	Equivalent to *split vertical*
-
-*splitt*
-	Equivalent to *split toggle*
-
-*sticky* enable|disable|toggle
-	"Sticks" a floating window to the current output so that it shows up on all
-	workspaces.
-
 *swap* container with id|con_id|mark <arg>
 	Swaps the position, geometry, and fullscreen status of two containers. The
 	first container can be selected either by criteria or focus. The second

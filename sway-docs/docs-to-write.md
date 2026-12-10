@@ -69,3 +69,5 @@ Set height of window - `swaymsg resize set height <height> [px|ppt]`
 Set width of window - `swaymsg resize set [width] <width> [px|ppt]`
 
 Set height and width of window - `swaymsg resize set [width] <width> [px|ppt] [height] <height> [px|ppt]`
+
+Stick a floating window to the current output so that it shows up on all workspaces - `sticky enable|disable|toggle`
