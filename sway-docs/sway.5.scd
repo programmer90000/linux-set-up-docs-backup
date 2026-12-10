@@ -28,24 +28,6 @@ They are expected to be used with *bindsym* or at runtime through *swaymsg*(1).
 *focus* mode_toggle
 	Moves focus between the floating and tiled layers.
 
-*layout* default|splith|splitv|stacking|tabbed
-	Sets the layout mode of the focused container.
-
-	When using the _stacking_ layout, only the focused window in the container is
-	displayed, with the opened windows' list on the top of the container.
-
-	The _tabbed_ layout is similar to _stacking_, but the windows’ list is vertically
-	split.
-
-*layout* toggle [split|all]
-	Cycles the layout mode of the focused container though a preset list of
-	layouts. If no argument is given, then it cycles through stacking, tabbed
-	and the last split layout. If _split_ is given, then it cycles through
-	splith and splitv. If _all_ is given, then it cycles through every layout.
-
-*layout* toggle [split|tabbed|stacking|splitv|splith] [split|tabbed|stacking|splitv|splith]...
-	Cycles the layout mode of the focused container through a list of layouts.
-
 *max_render_time* off|<msec>
 	Controls when the relevant application is told to render this window, as a
 	positive number of milliseconds before the next time sway composites the
@@ -83,65 +65,6 @@ They are expected to be used with *bindsym* or at runtime through *swaymsg*(1).
 	This setting only has an effect if tearing is allowed on the output through
 	the per-output *allow_tearing* setting. See *sway-output*(5) 
 	for further details.
-
-*move* left|right|up|down [<px> px]
-	Moves the focused container in the direction specified. The optional _px_
-	argument specifies how many pixels to move the container. If unspecified,
-	the default is 10 pixels. Pixels are ignored when moving tiled containers.
-
-*move* [absolute] position <pos_x> [px|ppt] <pos_y> [px|ppt]
-	Moves the focused container to the specified position in the workspace.
-	The position can be specified in pixels or percentage points, omitting
-	the unit defaults to pixels. If _absolute_ is used, the position is
-	relative to all outputs. _absolute_ can not be used with percentage points.
-
-*move* [absolute] position center
-	Moves the focused container to be centered on the workspace. If _absolute_
-	is used, it is moved to the center of all outputs.
-
-*move* position cursor|mouse|pointer
-	Moves the focused container to be centered on the cursor.
-
-*move* [container|window] [to] mark <mark>
-	Moves the focused container to the specified mark.
-
-*move* [--no-auto-back-and-forth] [container|window] [to] workspace [number] <name>
-	Moves the focused container to the specified workspace. The string _number_
-	is optional and is used to match a workspace with the same number, even if
-	it has a different name.
-
-*move* [container|window] [to] workspace prev|next|current
-	Moves the focused container to the previous, next or current workspace on
-	this output, or if no workspaces remain, the previous or next output.
-
-*move* [container|window] [to] workspace prev_on_output|next_on_output
-	Moves the focused container to the previous or next workspace on this
-	output, wrapping around if already at the first or last workspace.
-
-*move* [container|window] [to] workspace back_and_forth
-	Moves the focused container to previously focused workspace.
-
-*move* [container|window] [to] output <name-or-id>|current
-	Moves the focused container to the specified output.
-
-*move* [container|window] [to] output up|right|down|left
-	Moves the focused container to next output in the specified
-	direction.
-
-*move* [container|window] [to] scratchpad
-	Moves the focused container to the scratchpad.
-
-*move* workspace [to] output <name-or-id>|current
-	Moves the focused workspace to the specified output.
-
-*move* workspace to [output] <name-or-id>|current
-	Moves the focused workspace to the specified output.
-
-*move* workspace [to] output up|right|down|left
-	Moves the focused workspace to next output in the specified direction.
-
-*move* workspace to [output] up|right|down|left
-	Moves the focused workspace to next output in the specified direction.
 
 *nop* <comment>
 	A no operation command that can be used to override default behaviour. The
