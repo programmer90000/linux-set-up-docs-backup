@@ -72,25 +72,11 @@ runtime.
 	move focus between them. If _container_ is specified, the mouse will be
 	moved to the middle of the container on switch. Default is _output_.
 
-*no_focus* <criteria>
-	Prevents windows matching <criteria> from being focused automatically when
-	they're created. This has no effect on the first window in a workspace.
-
 *output* <output_name> <output-subcommands...>
 	For details on output subcommands, see *sway-output*(5).
 
 	\* may be used in lieu of a specific output name to configure all outputs.
 	A list of output names may be obtained via *swaymsg -t get_outputs*.
-
-*popup_during_fullscreen* smart|ignore|leave_fullscreen
-	Determines what to do when a fullscreen view opens a dialog.
-	If _smart_ (the default), the dialog will be displayed. If _ignore_, the
-	dialog will not be rendered. If _leave_fullscreen_, the view will exit
-	fullscreen mode and the dialog will be rendered.
-
-*primary_selection* enabled|disabled
-	Enable or disable the primary selection clipboard. May only be configured
-	at launch. Default is _enabled_.
 
 *set* $<name> <value>
 	Sets variable $_name_ to _value_. You can use the new variable in the
@@ -106,15 +92,6 @@ runtime.
 	as floating, containers. Using the left mouse button on title bars without
 	the _floating_mod_ will also allow the container to be dragged. _toggle_
 	should not be used in the config file.
-
-*tiling_drag_threshold* <threshold>
-	Sets the threshold that must be exceeded for a container to be dragged by
-	its titlebar. This has no effect if _floating_mod_ is used or if
-	_tiling_drag_ is set to _disable_.  Once the threshold has been exceeded
-	once, the drag starts and the cursor can come back inside the threshold
-	without stopping the drag.  _threshold_ is multiplied by the scale of the
-	output that the cursor on.  The default is 9.
-
 *unbindswitch* <switch>:<state>
 	Removes a binding for when <switch> changes to <state>.
 
@@ -155,42 +132,6 @@ runtime.
 	already exists, then the workspace with the number will be used. If a
 	workspace with the number does not exist, a new workspace will be created
 	with the name _name_.
-
-*workspace* prev|next
-	Switches to the next workspace on the current output or on the next output
-	if currently on the last workspace.
-
-*workspace* prev_on_output|next_on_output
-	Switches to the next workspace on the current output.
-
-*workspace* back_and_forth
-	Switches to the previously focused workspace.
-
-*workspace* <name> gaps inner|outer|horizontal|vertical|top|right|bottom|left
-<amount>
-	Specifies that workspace _name_ should have the given gaps settings when it
-	is created.
-
-	This command does not affect existing workspaces. To alter the gaps of an
-	existing workspace, use the _gaps_ command.
-
-*workspace* <name> output <outputs...>
-	Specifies that workspace _name_ should be shown on the specified _outputs_.
-	Multiple outputs can be listed and the first available will be used. If the
-	workspace gets placed on an output further down the list and an output that
-	is higher on the list becomes available, the workspace will be moved to the
-	higher priority output.
-
-	This command does not affect existing workspaces. To move an existing
-	workspace, use the _move_ command in combination with the _workspace_
-	criteria (non-empty workspaces only) or _workspace_ command (to switch
-	to the workspace before moving).
-
-*workspace_auto_back_and_forth* yes|no
-	When _yes_, repeating a workspace switch command will switch back to the
-	prior workspace. For example, if you are currently on workspace 1,
-	switch to workspace 2, then invoke the *workspace 2* command again, you
-	will be returned to workspace 1. Default is _no_.
 
 # CRITERIA
 
