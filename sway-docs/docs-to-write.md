@@ -127,4 +127,26 @@ By default, mouse button bindings only trigger when your cursor is over a window
 
 Before the key combo, you can put `Group1+`, `Group2+`, `Group3+`, or `Group4+` to make the shortcut active only on a specific XKB layout group
 
-Create a shortcut by the Raw numeric key codes or button codes - 
+Create a shortcut by the Raw numeric key codes or button codes - `bindcode [--whole-window] [--border] [--exclude-titlebar] [--release] [--locked] [--input-device=<device>] [--no-warn] [--no-repeat] [--inhibited] [Group<1-4>+]<code> <command>`
+
+`--release` runs the command when you let go of the key or mouse button instead of when you first press it down
+
+`--no-repeat` stops the command from firing over and over while you hold a key down (overriding your keyboard repeat settings)
+
+`--locked` lets the shortcut run even while your screen is locked. If you define two bindings for the same code, one with `--locked` and one without it, Sway prefers the `--locked` one while locked and the non-`--locked` one while unlocked
+
+`--inhibited` lets the shortcut run on host even if an app requests a keyboard shortcuts inhibitor to capture keys directly. It takes priority when inhibition is active, while a matching non-`--inhibited` binding applies when not inhibited
+
+`--input-device=<device>` restricts the binding to one specific input device. Device-specific bindings take priority over general bindings that apply to all devices
+
+`--no-warn` hides `swaynag` warnings if your `bindcode` line overwrites an existing binding
+
+By default, mouse button bindings only trigger when your cursor is over a window's **titlebar**. These flags change which areas count:
+
+`--border` also allows the shortcut to trigger on the window's border
+
+`--whole-window` allows the shortcut to trigger anywhere on the window (titlebar, border, and main content area), as well as over empty workspace space. (It still does not trigger over a layer surface's exclusive area.)
+
+`--exclude-titlebar` excludes the titlebar from the clickable area
+
+Before the code (or modifier+code combo), you can put `Group1+`, `Group2+`, `Group3+`, or `Group4+` to make the shortcut active only on a specific XKB layout group

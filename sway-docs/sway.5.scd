@@ -59,10 +59,6 @@ runtime.
 
 		for_window <criteria> move container to output <output>
 
-	*bindcode* [--whole-window] [--border] [--exclude-titlebar] [--release] \
-[--locked] [--input-device=<device>] [--no-warn] [--no-repeat] [--inhibited] \
-[Group<1-4>+]<code> <command>
-	is also available for binding with key/button codes instead of key/button names.
 
 *bindswitch* [--locked] [--no-warn] [--reload] <switch>:<state> <command>
 	Binds <switch> to execute the sway command _command_ on state changes.
