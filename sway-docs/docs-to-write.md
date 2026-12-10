@@ -57,3 +57,7 @@ Move a window to the scratchpad - `swaymsg move [container|window] [to] scratchp
 Move the active workspace to the specified monitor - `swaymsg move workspace to [output] <name-or-id>|current`
 
 Move the active workspace to the specified monitor - `swaymsg move workspace to [output] up|right|down|left`
+
+Reload Sway config files - `swaymsg reload`
+
+Rename the current or specified workspace `swaymsg rename workspace [<old_name>] to <new_name>`

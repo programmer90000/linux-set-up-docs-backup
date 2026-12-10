@@ -70,14 +70,6 @@ They are expected to be used with *bindsym* or at runtime through *swaymsg*(1).
 	A no operation command that can be used to override default behaviour. The
 	optional comment argument is ignored, but logged for debugging purposes.
 
-*reload*
-	Reloads the sway config file and applies any changes. The config file is
-	located at path specified by the command line arguments when started,
-	otherwise according to the priority stated in *sway*(1).
-
-*rename* workspace [<old_name>] to <new_name>
-	Rename either <old_name> or the focused workspace to the <new_name>
-
 *resize* shrink|grow width|height [<amount> [px|ppt]]
 	Resizes the currently focused container by _amount_, specified in pixels or
 	percentage points. If the units are omitted, floating containers are resized
