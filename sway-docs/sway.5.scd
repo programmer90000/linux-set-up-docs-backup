@@ -60,12 +60,6 @@ runtime.
 		for_window <criteria> move container to output <output>
 
 
-*exec* <shell command>
-	Executes _shell command_ with sh.
-
-*exec_always* <shell command>
-	Like *exec*, but the shell command will be executed _again_ after *reload*.
-
 *floating_maximum_size* <width> x <height>
 	Specifies the maximum size of floating windows. -1 x -1 removes the upper
 	limit. The default is 0 x 0, which will use the width and height of the

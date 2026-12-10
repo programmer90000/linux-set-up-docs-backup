@@ -150,3 +150,7 @@ By default, mouse button bindings only trigger when your cursor is over a window
 `--exclude-titlebar` excludes the titlebar from the clickable area
 
 Before the code (or modifier+code combo), you can put `Group1+`, `Group2+`, `Group3+`, or `Group4+` to make the shortcut active only on a specific XKB layout group
+
+Autostart command `exec <command>`
+
+Autostart command which is run again after reload `exec_always <command>`
