@@ -61,3 +61,11 @@ Move the active workspace to the specified monitor - `swaymsg move workspace to 
 Reload Sway config files - `swaymsg reload`
 
 Rename the current or specified workspace `swaymsg rename workspace [<old_name>] to <new_name>`
+
+Resize window - `swaymsg resize shrink|grow width|height [<amount> [px|ppt]]`
+
+Set height of window - `swaymsg resize set height <height> [px|ppt]`
+
+Set width of window - `swaymsg resize set [width] <width> [px|ppt]`
+
+Set height and width of window - `swaymsg resize set [width] <width> [px|ppt] [height] <height> [px|ppt]`
