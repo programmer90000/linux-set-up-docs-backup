@@ -1,1 +1,7 @@
-Setup Sway. Learn how to use the tiling features. Write docs on how to use it. Don't add Close, maximise, minimise buttons to each window
+First, setup the keyboard shortcuts for tiling. Then setup the rest of the keyboard shortcuts
+
+After this, setup the IPC
+
+After this, finish the settings for Sway
+
+Don't add Close, maximise, minimise buttons to each window
