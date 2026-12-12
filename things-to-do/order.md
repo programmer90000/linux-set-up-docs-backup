@@ -1,7 +1,6 @@
-Make the dash smaller vertically. To do this, try modifying both the size and font size in the config file
 
 1. [sway.md](things-to-do/sway.md)
-3. [dash.md](things-to-do/dash.md)
+2. [dash.md](things-to-do/dash.md)
 3. [window-switcher.md](things-to-do/window-switcher.md)
 4. [features-to-add.md](things-to-do/features-to-add.md)
 5. [terminal-apps-to-install.md](things-to-do/terminal-apps-to-install.md)
