@@ -1,0 +1,530 @@
+Build started at 2026-11-04T10:16:07.293606
+Main binary: /usr/bin/python3
+Build Options: 
+Python system: Linux
+The Meson build system
+Version: 1.7.0
+Source dir: /home/abdul/linux-set-up-docs-backup/lambdock
+Build dir: /home/abdul/linux-set-up-docs-backup/lambdock/build
+Build type: native build
+Project name: lambdock
+Project version: 0.21.0
+-----------
+Detecting compiler via: `cc --version` -> 0
+stdout:
+cc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+-----------
+Running command: -cpp -x c -E -dM -
+-----
+-----------
+Detecting linker via: `cc -Wl,--version` -> 0
+stdout:
+GNU ld (GNU Binutils for Debian) 2.44
+Copyright (C) 2025 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) a later version.
+This program has absolutely no warranty.
+-----------
+stderr:
+collect2 version 14.2.0
+/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/14/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/14/lto-wrapper -plugin-opt=-fresolution=/tmp/cccIXpYv.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/14/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/14 -L/usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/14/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/14/../../.. --version -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/14/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/crtn.o
+-----------
+Sanity testing C compiler: cc
+Is cross compiler: False.
+Sanity check compiler command line: cc sanitycheckc.c -o sanitycheckc.exe -D_FILE_OFFSET_BITS=64
+Sanity check compile stdout:
+
+-----
+Sanity check compile stderr:
+
+-----
+Running test binary command:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/sanitycheckc.exe
+C compiler for the host machine: cc (gcc 14.2.0 "cc (Debian 14.2.0-19) 14.2.0")
+C linker for the host machine: cc ld.bfd 2.44
+-----------
+Detecting archiver via: `gcc-ar --version` -> 0
+stdout:
+GNU ar (GNU Binutils for Debian) 2.44
+Copyright (C) 2025 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) any later version.
+This program has absolutely no warranty.
+-----------
+-----------
+Detecting compiler via: `cc --version` -> 0
+stdout:
+cc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+-----------
+Running command: -cpp -x c -E -dM -
+-----
+-----------
+Detecting linker via: `cc -Wl,--version` -> 0
+stdout:
+GNU ld (GNU Binutils for Debian) 2.44
+Copyright (C) 2025 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) a later version.
+This program has absolutely no warranty.
+-----------
+stderr:
+collect2 version 14.2.0
+/usr/bin/ld -plugin /usr/libexec/gcc/x86_64-linux-gnu/14/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/x86_64-linux-gnu/14/lto-wrapper -plugin-opt=-fresolution=/tmp/ccoFUFRf.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr -m elf_x86_64 --hash-style=gnu --as-needed -dynamic-linker /lib64/ld-linux-x86-64.so.2 -pie /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/Scrt1.o /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/crti.o /usr/lib/gcc/x86_64-linux-gnu/14/crtbeginS.o -L/usr/lib/gcc/x86_64-linux-gnu/14 -L/usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu -L/usr/lib/gcc/x86_64-linux-gnu/14/../../../../lib -L/lib/x86_64-linux-gnu -L/lib/../lib -L/usr/lib/x86_64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/x86_64-linux-gnu/14/../../.. --version -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/x86_64-linux-gnu/14/crtendS.o /usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/crtn.o
+-----------
+Sanity testing C compiler: cc
+Is cross compiler: False.
+Sanity check compiler command line: cc sanitycheckc.c -o sanitycheckc.exe -D_FILE_OFFSET_BITS=64
+Sanity check compile stdout:
+
+-----
+Sanity check compile stderr:
+
+-----
+Running test binary command:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/sanitycheckc.exe
+C compiler for the build machine: cc (gcc 14.2.0 "cc (Debian 14.2.0-19) 14.2.0")
+C linker for the build machine: cc ld.bfd 2.44
+-----------
+Detecting archiver via: `gcc-ar --version` -> 0
+stdout:
+GNU ar (GNU Binutils for Debian) 2.44
+Copyright (C) 2025 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) any later version.
+This program has absolutely no warranty.
+-----------
+Build machine cpu family: x86_64
+Build machine cpu: x86_64
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Target machine cpu family: x86_64
+Target machine cpu: x86_64
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpcftsriim
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpcftsriim/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpcftsriim/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Wpedantic` -> 0
+Compiler for C supports arguments -Wpedantic: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmphge8hyjg
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmphge8hyjg/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmphge8hyjg/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Wshadow` -> 0
+Compiler for C supports arguments -Wshadow: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpytia7q55
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpytia7q55/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpytia7q55/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Wstrict-prototypes` -> 0
+Compiler for C supports arguments -Wstrict-prototypes: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpdqb0rp92
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpdqb0rp92/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpdqb0rp92/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Wmissing-prototypes` -> 0
+Compiler for C supports arguments -Wmissing-prototypes: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmp_vinwdtw
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmp_vinwdtw/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmp_vinwdtw/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Wredundant-decls` -> 0
+Compiler for C supports arguments -Wredundant-decls: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpxwugfj0p
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpxwugfj0p/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpxwugfj0p/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Wimplicit-fallthrough` -> 0
+Compiler for C supports arguments -Wimplicit-fallthrough: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmppqj07nhu
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmppqj07nhu/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmppqj07nhu/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Wvla` -> 0
+Compiler for C supports arguments -Wvla: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpybz14zsh
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpybz14zsh/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpybz14zsh/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Wundef` -> 0
+Compiler for C supports arguments -Wundef: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpjen8et82
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpjen8et82/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpjen8et82/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Wformat=2` -> 0
+Compiler for C supports arguments -Wformat=2: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpeh6guswf
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpeh6guswf/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpeh6guswf/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Wformat-security` -> 0
+stderr:
+cc1: warning: '-Wformat-security' ignored without '-Wformat' [-Wformat-security]
+-----------
+Compiler for C supports arguments -Wformat-security: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpv11el780
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpv11el780/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpv11el780/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Werror=implicit-function-declaration` -> 0
+Compiler for C supports arguments -Werror=implicit-function-declaration: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpcttnd6ld
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpcttnd6ld/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpcttnd6ld/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Werror=incompatible-pointer-types` -> 0
+Compiler for C supports arguments -Werror=incompatible-pointer-types: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpcgefo8_p
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpcgefo8_p/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpcgefo8_p/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Werror=int-conversion` -> 0
+Compiler for C supports arguments -Werror=int-conversion: YES 
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmplr98p171
+Code:
+extern int i;
+int i;
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmplr98p171/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmplr98p171/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 -Woverlength-strings -Wno-overlength-strings` -> 0
+Compiler for C supports arguments -Wno-overlength-strings: YES 
+Pkg-config binary missing from cross or native file, or env var undefined.
+Trying a default Pkg-config fallback at pkg-config
+Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+Determining dependency 'gtk4' with pkg-config executable '/usr/bin/pkg-config'
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --modversion gtk4` -> 0
+stdout:
+4.18.6
+-----------
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --cflags gtk4` -> 0
+stdout:
+-I/usr/include/gtk-4.0 -I/usr/include/pango-1.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/fribidi -I/usr/include/cairo -I/usr/include/pixman-1 -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/x86_64-linux-gnu -I/usr/include/webp -I/usr/include/graphene-1.0 -I/usr/lib/x86_64-linux-gnu/graphene-1.0/include -mfpmath=sse -msse -msse2 -pthread
+-----------
+env[PKG_CONFIG_ALLOW_SYSTEM_LIBS]: 1
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --libs gtk4` -> 0
+stdout:
+-L/usr/lib/x86_64-linux-gnu -lgtk-4 -lpangocairo-1.0 -lpango-1.0 -lharfbuzz -lgdk_pixbuf-2.0 -lcairo-gobject -lcairo -lvulkan -lgraphene-1.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0
+-----------
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --libs gtk4` -> 0
+stdout:
+-lgtk-4 -lpangocairo-1.0 -lpango-1.0 -lharfbuzz -lgdk_pixbuf-2.0 -lcairo-gobject -lcairo -lvulkan -lgraphene-1.0 -lgio-2.0 -lgobject-2.0 -lglib-2.0
+-----------
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpxt69p46k
+Code:
+
+        #include<stddef.h>
+        #include<stdio.h>
+        int main(void) {
+            printf("%ld\n", (long)(sizeof(void *)));
+            return 0;
+        }
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpxt69p46k/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpxt69p46k/output.exe -D_FILE_OFFSET_BITS=64 -O0` -> 0
+Program stdout:
+
+8
+
+Program stderr:
+
+
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpm1usjw57
+Code:
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpm1usjw57/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpm1usjw57/output.obj -c -D_FILE_OFFSET_BITS=64 -O0 --print-search-dirs` -> 0
+stdout:
+install: /usr/lib/gcc/x86_64-linux-gnu/14/
+programs: =/usr/libexec/gcc/x86_64-linux-gnu/14/:/usr/libexec/gcc/x86_64-linux-gnu/14/:/usr/libexec/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/14/:/usr/lib/gcc/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/14/../../../../x86_64-linux-gnu/bin/x86_64-linux-gnu/14/:/usr/lib/gcc/x86_64-linux-gnu/14/../../../../x86_64-linux-gnu/bin/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/14/../../../../x86_64-linux-gnu/bin/
+libraries: =/usr/lib/gcc/x86_64-linux-gnu/14/:/usr/lib/gcc/x86_64-linux-gnu/14/../../../../x86_64-linux-gnu/lib/x86_64-linux-gnu/14/:/usr/lib/gcc/x86_64-linux-gnu/14/../../../../x86_64-linux-gnu/lib/x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/14/../../../../x86_64-linux-gnu/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/14/:/usr/lib/gcc/x86_64-linux-gnu/14/../../../x86_64-linux-gnu/:/usr/lib/gcc/x86_64-linux-gnu/14/../../../../lib/:/lib/x86_64-linux-gnu/14/:/lib/x86_64-linux-gnu/:/lib/../lib/:/usr/lib/x86_64-linux-gnu/14/:/usr/lib/x86_64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/x86_64-linux-gnu/14/../../../../x86_64-linux-gnu/lib/:/usr/lib/gcc/x86_64-linux-gnu/14/../../../:/lib/:/usr/lib/
+-----------
+Run-time dependency gtk4 found: YES 4.18.6
+Determining dependency 'guile-3.0' with pkg-config executable '/usr/bin/pkg-config'
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --modversion guile-3.0` -> 0
+stdout:
+3.0.10
+-----------
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --cflags guile-3.0` -> 0
+stdout:
+-I/usr/include/guile/3.0
+-----------
+env[PKG_CONFIG_ALLOW_SYSTEM_LIBS]: 1
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --libs guile-3.0` -> 0
+stdout:
+-L/usr/lib/x86_64-linux-gnu -lguile-3.0 -lgc -lpthread -ldl
+-----------
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --libs guile-3.0` -> 0
+stdout:
+-lguile-3.0 -lgc -lpthread -ldl
+-----------
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpcal8ft0z
+Code:
+int main(void) { return 0; }
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpcal8ft0z/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmpcal8ft0z/output.exe -D_FILE_OFFSET_BITS=64 -O0 -lpthread -Wl,--allow-shlib-undefined` -> 0
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmp2noatd02
+Code:
+int main(void) { return 0; }
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmp2noatd02/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmp2noatd02/output.exe -D_FILE_OFFSET_BITS=64 -O0 -ldl -Wl,--allow-shlib-undefined` -> 0
+Run-time dependency guile-3.0 found: YES 3.0.10
+Determining dependency 'gtk4-layer-shell-0' with pkg-config executable '/usr/bin/pkg-config'
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --modversion gtk4-layer-shell-0` -> 0
+stdout:
+1.0.4
+-----------
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --cflags gtk4-layer-shell-0` -> 0
+stdout:
+-I/usr/include/gtk4-layer-shell -I/usr/include/gtk-4.0 -I/usr/include/pango-1.0 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -I/usr/include/harfbuzz -I/usr/include/freetype2 -I/usr/include/libpng16 -I/usr/include/libmount -I/usr/include/blkid -I/usr/include/fribidi -I/usr/include/cairo -I/usr/include/pixman-1 -I/usr/include/gdk-pixbuf-2.0 -I/usr/include/x86_64-linux-gnu -I/usr/include/webp -I/usr/include/graphene-1.0 -I/usr/lib/x86_64-linux-gnu/graphene-1.0/include -mfpmath=sse -msse -msse2 -pthread
+-----------
+env[PKG_CONFIG_ALLOW_SYSTEM_LIBS]: 1
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --libs gtk4-layer-shell-0` -> 0
+stdout:
+-L/usr/lib/x86_64-linux-gnu -lgtk4-layer-shell
+-----------
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --libs gtk4-layer-shell-0` -> 0
+stdout:
+-lgtk4-layer-shell
+-----------
+Run-time dependency gtk4-layer-shell-0 found: YES 1.0.4
+Determining dependency 'wayland-client' with pkg-config executable '/usr/bin/pkg-config'
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --modversion wayland-client` -> 0
+stdout:
+1.23.1
+-----------
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --cflags wayland-client` -> 0
+env[PKG_CONFIG_ALLOW_SYSTEM_LIBS]: 1
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --libs wayland-client` -> 0
+stdout:
+-L/usr/lib/x86_64-linux-gnu -lwayland-client
+-----------
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --libs wayland-client` -> 0
+stdout:
+-lwayland-client
+-----------
+Run-time dependency wayland-client found: YES 1.23.1
+Running compile:
+Working directory:  /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmp_y_vnpul
+Code:
+int main(void) { return 0; }
+
+-----------
+Command line: `cc /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmp_y_vnpul/testfile.c -o /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/tmp_y_vnpul/output.exe -D_FILE_OFFSET_BITS=64 -O0 -lm -Wl,--allow-shlib-undefined` -> 0
+Library m found: YES
+Determining dependency 'wlr-protocols' with pkg-config executable '/usr/bin/pkg-config'
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --modversion wlr-protocols` -> 1
+stderr:
+Package wlr-protocols was not found in the pkg-config search path.
+Perhaps you should add the directory containing `wlr-protocols.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'wlr-protocols', required by 'virtual:world', not found
+-----------
+CMake binary for host machine is not cached
+CMake binary missing from cross or native file, or env var undefined.
+Trying a default CMake fallback at cmake
+Found CMake: /usr/bin/cmake (3.31.6)
+Extracting basic cmake information
+CMake Toolchain: Calling CMake once to generate the compiler state
+Calling CMake (['/usr/bin/cmake']) in /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/__CMake_compiler_info__ with:
+  - "--trace-expand"
+  - "--trace-format=json-v1"
+  - "--no-warn-unused-cli"
+  - "--trace-redirect=cmake_trace.txt"
+  - "-G"
+  - "Ninja"
+  - "-DCMAKE_TOOLCHAIN_FILE=/home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/__CMake_compiler_info__/CMakeMesonTempToolchainFile.cmake"
+  - "."
+CMake trace warning: add_executable() non imported executables are not supported
+CMake TRACE: /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/__CMake_compiler_info__/CMakeFiles/CMakeScratch/TryCompile-iIAe0q/CMakeLists.txt:22 add_executable(['cmTC_4302f'])
+CMake trace warning: target_link_libraries() TARGET cmTC_4302f not found
+CMake TRACE: /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/__CMake_compiler_info__/CMakeFiles/CMakeScratch/TryCompile-iIAe0q/CMakeLists.txt:28 target_link_libraries(['cmTC_4302f', ''])
+Try CMake generator: auto
+Calling CMake (['/usr/bin/cmake']) in /home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/cmake_wlr-protocols with:
+  - "--trace-expand"
+  - "--trace-format=json-v1"
+  - "--no-warn-unused-cli"
+  - "--trace-redirect=cmake_trace.txt"
+  - "-DCMAKE_TOOLCHAIN_FILE=/home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/cmake_wlr-protocols/CMakeMesonToolchainFile.cmake"
+  - "."
+  -- Module search paths:    ['/', '/opt', '/usr', '/usr/local']
+  -- CMake root:             /usr/share/cmake-3.31
+  -- CMake architectures:    ['x86_64-linux-gnu']
+  -- CMake lib search paths: ['lib', 'lib32', 'lib64', 'libx32', 'share', '', 'lib/x86_64-linux-gnu']
+Preliminary CMake check failed. Aborting.
+Run-time dependency wlr-protocols found: NO (tried pkgconfig and cmake)
+Program wayland-scanner found: YES (/usr/bin/wayland-scanner)
+Determining dependency 'glib-2.0' with pkg-config executable '/usr/bin/pkg-config'
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --modversion glib-2.0` -> 0
+stdout:
+2.84.4
+-----------
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --cflags glib-2.0` -> 0
+stdout:
+-I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -pthread
+-----------
+env[PKG_CONFIG_ALLOW_SYSTEM_LIBS]: 1
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --libs glib-2.0` -> 0
+stdout:
+-L/usr/lib/x86_64-linux-gnu -lglib-2.0
+-----------
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --libs glib-2.0` -> 0
+stdout:
+-lglib-2.0
+-----------
+Determining dependency 'gio-2.0' with pkg-config executable '/usr/bin/pkg-config'
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --modversion gio-2.0` -> 0
+stdout:
+2.84.4
+-----------
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --cflags gio-2.0` -> 0
+stdout:
+-I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include -I/usr/include/sysprof-6 -I/usr/include/libmount -I/usr/include/blkid -pthread
+-----------
+env[PKG_CONFIG_ALLOW_SYSTEM_LIBS]: 1
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --libs gio-2.0` -> 0
+stdout:
+-L/usr/lib/x86_64-linux-gnu -lgio-2.0 -lgobject-2.0 -lglib-2.0
+-----------
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --libs gio-2.0` -> 0
+stdout:
+-lgio-2.0 -lgobject-2.0 -lglib-2.0
+-----------
+Build-time dependency gio-2.0 found: YES 2.84.4
+env[PKG_CONFIG_PATH]: 
+env[PKG_CONFIG]: /usr/bin/pkg-config
+-----------
+Called: `/usr/bin/pkg-config --variable=glib_compile_resources gio-2.0` -> 0
+stdout:
+/usr/bin/glib-compile-resources
+-----------
+Got pkg-config variable glib_compile_resources : /usr/bin/glib-compile-resources
+Program /usr/bin/glib-compile-resources found: YES (/usr/bin/glib-compile-resources)
+Build targets in project: 5
+
+Found ninja-1.12.1 at /usr/bin/ninja
+Failed to guess install tag for /usr/local/share/guile/site/3.0/dummy
+Failed to guess install tag for /usr/local/share/guile/site/3.0/dummy

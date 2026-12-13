@@ -1,0 +1,2 @@
+/home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/cmake_wlr-protocols/CMakeFiles/edit_cache.dir
+/home/abdul/linux-set-up-docs-backup/lambdock/build/meson-private/cmake_wlr-protocols/CMakeFiles/rebuild_cache.dir

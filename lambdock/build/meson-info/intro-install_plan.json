@@ -1,0 +1,19 @@
+{
+  "targets": {
+    "/home/abdul/linux-set-up-docs-backup/lambdock/build/lambdock": {
+      "destination": "{bindir}/lambdock",
+      "tag": "runtime",
+      "subproject": null,
+      "install_rpath": null
+    }
+  },
+  "install_subdirs": {
+    "/home/abdul/linux-set-up-docs-backup/lambdock/scheme/lambdock": {
+      "destination": "{prefix}/share/guile/site/3.0/lambdock",
+      "tag": null,
+      "subproject": null,
+      "exclude_dirs": [],
+      "exclude_files": []
+    }
+  }
+}

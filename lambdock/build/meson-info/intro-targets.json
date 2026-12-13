@@ -1,0 +1,316 @@
+[
+  {
+    "name": "wlr-foreign-toplevel-protocol-c",
+    "id": "wlr-foreign-toplevel-protocol-c@cus",
+    "type": "custom",
+    "defined_in": "/home/abdul/linux-set-up-docs-backup/lambdock/meson.build",
+    "filename": [
+      "/home/abdul/linux-set-up-docs-backup/lambdock/build/wlr-foreign-toplevel-management-unstable-v1-protocol.c"
+    ],
+    "build_by_default": false,
+    "target_sources": [
+      {
+        "language": "unknown",
+        "compiler": [
+          "/usr/bin/wayland-scanner",
+          "private-code",
+          "@INPUT@",
+          "@OUTPUT@"
+        ],
+        "parameters": [],
+        "sources": [
+          "/home/abdul/linux-set-up-docs-backup/lambdock/protocols/wlr-foreign-toplevel-management-unstable-v1.xml"
+        ],
+        "generated_sources": []
+      }
+    ],
+    "extra_files": [],
+    "subproject": null,
+    "dependencies": [],
+    "depends": [],
+    "installed": false
+  },
+  {
+    "name": "wlr-foreign-toplevel-protocol-h",
+    "id": "wlr-foreign-toplevel-protocol-h@cus",
+    "type": "custom",
+    "defined_in": "/home/abdul/linux-set-up-docs-backup/lambdock/meson.build",
+    "filename": [
+      "/home/abdul/linux-set-up-docs-backup/lambdock/build/wlr-foreign-toplevel-management-unstable-v1-protocol.h"
+    ],
+    "build_by_default": false,
+    "target_sources": [
+      {
+        "language": "unknown",
+        "compiler": [
+          "/usr/bin/wayland-scanner",
+          "client-header",
+          "@INPUT@",
+          "@OUTPUT@"
+        ],
+        "parameters": [],
+        "sources": [
+          "/home/abdul/linux-set-up-docs-backup/lambdock/protocols/wlr-foreign-toplevel-management-unstable-v1.xml"
+        ],
+        "generated_sources": []
+      }
+    ],
+    "extra_files": [],
+    "subproject": null,
+    "dependencies": [],
+    "depends": [],
+    "installed": false
+  },
+  {
+    "name": "lambdock-resources_c",
+    "id": "lambdock-resources_c@cus",
+    "type": "custom",
+    "defined_in": "/home/abdul/linux-set-up-docs-backup/lambdock/meson.build",
+    "filename": [
+      "/home/abdul/linux-set-up-docs-backup/lambdock/build/lambdock-resources.c"
+    ],
+    "build_by_default": true,
+    "target_sources": [
+      {
+        "language": "unknown",
+        "compiler": [
+          "/usr/bin/glib-compile-resources",
+          "@INPUT@",
+          "--sourcedir",
+          "../resources",
+          "--sourcedir",
+          "..",
+          "--c-name",
+          "lambdock",
+          "--internal",
+          "--generate",
+          "--target",
+          "@OUTPUT@",
+          "--dependency-file",
+          "@DEPFILE@"
+        ],
+        "parameters": [],
+        "sources": [
+          "/home/abdul/linux-set-up-docs-backup/lambdock/resources/lambdock.gresource.xml"
+        ],
+        "generated_sources": []
+      }
+    ],
+    "extra_files": [],
+    "subproject": null,
+    "dependencies": [],
+    "depends": [],
+    "installed": false
+  },
+  {
+    "name": "lambdock-resources_h",
+    "id": "lambdock-resources_h@cus",
+    "type": "custom",
+    "defined_in": "/home/abdul/linux-set-up-docs-backup/lambdock/meson.build",
+    "filename": [
+      "/home/abdul/linux-set-up-docs-backup/lambdock/build/lambdock-resources.h"
+    ],
+    "build_by_default": true,
+    "target_sources": [
+      {
+        "language": "unknown",
+        "compiler": [
+          "/usr/bin/glib-compile-resources",
+          "@INPUT@",
+          "--sourcedir",
+          "../resources",
+          "--sourcedir",
+          "..",
+          "--c-name",
+          "lambdock",
+          "--internal",
+          "--generate",
+          "--target",
+          "@OUTPUT@"
+        ],
+        "parameters": [],
+        "sources": [
+          "/home/abdul/linux-set-up-docs-backup/lambdock/resources/lambdock.gresource.xml"
+        ],
+        "generated_sources": []
+      }
+    ],
+    "extra_files": [],
+    "subproject": null,
+    "dependencies": [],
+    "depends": [],
+    "installed": false
+  },
+  {
+    "name": "lambdock",
+    "id": "lambdock@exe",
+    "type": "executable",
+    "defined_in": "/home/abdul/linux-set-up-docs-backup/lambdock/meson.build",
+    "filename": [
+      "/home/abdul/linux-set-up-docs-backup/lambdock/build/lambdock"
+    ],
+    "build_by_default": true,
+    "target_sources": [
+      {
+        "language": "c",
+        "machine": "host",
+        "compiler": [
+          "cc"
+        ],
+        "parameters": [
+          "-I/home/abdul/linux-set-up-docs-backup/lambdock/build/lambdock.p",
+          "-I/home/abdul/linux-set-up-docs-backup/lambdock/build",
+          "-I/home/abdul/linux-set-up-docs-backup/lambdock",
+          "-I/home/abdul/linux-set-up-docs-backup/lambdock/src",
+          "-fvisibility=hidden",
+          "-flto=auto",
+          "-fdiagnostics-color=always",
+          "-D_FILE_OFFSET_BITS=64",
+          "-Wall",
+          "-Winvalid-pch",
+          "-Wextra",
+          "-Wpedantic",
+          "-Werror",
+          "-std=gnu17",
+          "-O3",
+          "-Wpedantic",
+          "-Wshadow",
+          "-Wstrict-prototypes",
+          "-Wmissing-prototypes",
+          "-Wredundant-decls",
+          "-Wimplicit-fallthrough",
+          "-Wvla",
+          "-Wundef",
+          "-Wformat=2",
+          "-Wformat-security",
+          "-Werror=implicit-function-declaration",
+          "-Werror=incompatible-pointer-types",
+          "-Werror=int-conversion",
+          "-Wno-overlength-strings",
+          "-D_GNU_SOURCE",
+          "-DLAMBDOCK_SCHEME_DIR=\"/usr/local/share/guile/site/3.0\"",
+          "-DDEFAULT_GSK_RENDERER=\"gl\"",
+          "-DPACKAGE_VERSION=\"0.21.0\"",
+          "-fPIE",
+          "-isystem/usr/include/gtk4-layer-shell",
+          "-mfpmath=sse",
+          "-msse",
+          "-msse2",
+          "-pthread",
+          "-isystem/usr/include/guile/3.0",
+          "-isystem/usr/include/gtk-4.0",
+          "-isystem/usr/include/pango-1.0",
+          "-isystem/usr/include/glib-2.0",
+          "-isystem/usr/lib/x86_64-linux-gnu/glib-2.0/include",
+          "-isystem/usr/include/sysprof-6",
+          "-isystem/usr/include/harfbuzz",
+          "-isystem/usr/include/freetype2",
+          "-isystem/usr/include/libpng16",
+          "-isystem/usr/include/libmount",
+          "-isystem/usr/include/blkid",
+          "-isystem/usr/include/fribidi",
+          "-isystem/usr/include/cairo",
+          "-isystem/usr/include/pixman-1",
+          "-isystem/usr/include/gdk-pixbuf-2.0",
+          "-isystem/usr/include/webp",
+          "-isystem/usr/include/graphene-1.0",
+          "-isystem/usr/lib/x86_64-linux-gnu/graphene-1.0/include",
+          "-mfpmath=sse",
+          "-msse",
+          "-msse2"
+        ],
+        "sources": [
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/main.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/accessibility.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/app_window.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/core/config_values.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/core/dock_click.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/core/dock_dims.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/core/dock_motion.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/core/item_text.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/core/render_stats.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/core/tracker_rules.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/dock_registry.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/dock_window.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/guile_bridge.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/toplevel_tracker.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/theme_engine.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/widget_utils.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/icon_resolver.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/icon_zoom.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/popover_menu.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/dock_item.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/dock_item_windows.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/dock_dnd.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/app_actions.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/desktop_entry.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/stack.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/launchpad.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/meter.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/clock.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/core/clock_face.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/shelf.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/shelf_follow.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/preferences.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/src/ui/trash.c"
+        ],
+        "generated_sources": [
+          "/home/abdul/linux-set-up-docs-backup/lambdock/build/lambdock-resources.c",
+          "/home/abdul/linux-set-up-docs-backup/lambdock/build/wlr-foreign-toplevel-management-unstable-v1-protocol.c"
+        ],
+        "unity_sources": []
+      },
+      {
+        "linker": [
+          "cc"
+        ],
+        "parameters": [
+          "-Werror",
+          "-flto",
+          "-Wl,--as-needed",
+          "-Wl,--no-undefined",
+          "-Wl,-O1",
+          "-pie",
+          "-Wl,--start-group",
+          "-Wl,--start-group",
+          "/usr/lib/x86_64-linux-gnu/libgtk-4.so",
+          "/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so",
+          "/usr/lib/x86_64-linux-gnu/libpango-1.0.so",
+          "/usr/lib/x86_64-linux-gnu/libharfbuzz.so",
+          "/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so",
+          "/usr/lib/x86_64-linux-gnu/libcairo-gobject.so",
+          "/usr/lib/x86_64-linux-gnu/libcairo.so",
+          "/usr/lib/x86_64-linux-gnu/libvulkan.so",
+          "/usr/lib/x86_64-linux-gnu/libgraphene-1.0.so",
+          "/usr/lib/x86_64-linux-gnu/libgio-2.0.so",
+          "/usr/lib/x86_64-linux-gnu/libgobject-2.0.so",
+          "/usr/lib/x86_64-linux-gnu/libglib-2.0.so",
+          "/usr/lib/x86_64-linux-gnu/libguile-3.0.so",
+          "/usr/lib/x86_64-linux-gnu/libgc.so",
+          "-lpthread",
+          "-ldl",
+          "/usr/lib/x86_64-linux-gnu/libgtk4-layer-shell.so",
+          "/usr/lib/x86_64-linux-gnu/libwayland-client.so",
+          "-lm",
+          "-Wl,--end-group",
+          "-Wl,--end-group"
+        ]
+      }
+    ],
+    "extra_files": [],
+    "subproject": null,
+    "dependencies": [
+      "gtk4",
+      "guile-3.0",
+      "gtk4-layer-shell-0",
+      "wayland-client",
+      "m"
+    ],
+    "depends": [],
+    "win_subsystem": "console",
+    "installed": true,
+    "install_filename": [
+      "/usr/local/bin/lambdock"
+    ]
+  }
+]
