@@ -1,4 +1,4 @@
-For workspaces, use Wofi or the launcher I have installed. I can't remember which one I installed
+For workspaces, use Wofi or the launcher I have installed to manage and switch between them. I can't remember which one I installed
 
 First, setup the keyboard shortcuts for tiling. Then setup the rest of the keyboard shortcuts
 
