@@ -1,4 +1,4 @@
-
+Setup Sway, the dash and QEMU/KVM all at the same time
 1. [sway.md](things-to-do/sway.md)
 2. [dash.md](things-to-do/dash.md)
 3. [window-switcher.md](things-to-do/window-switcher.md)
