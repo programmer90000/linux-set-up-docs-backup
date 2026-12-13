@@ -1,45 +1,6 @@
 ## Config only commands
 The following commands may only be used in the configuration file.
 
-*bar* [<bar-id>] <bar-subcommands...>
-	For details on bar subcommands, see *sway-bar*(5).
-
-*default_orientation* horizontal|vertical|auto
-	Sets the default container layout for tiled containers.
-
-*include* <path>
-	Includes another file from _path_. _path_ can be either a full path or a
-	path relative to the parent config, and expands shell syntax (see
-	*wordexp*(3) for details). The same include file can only be included once;
-	subsequent attempts will be ignored.
-
-*swaybg_command* <command>
-	Executes custom background _command_. Default is _swaybg_. Refer to
-	*sway-output*(5) for more information.
-
-	It can be disabled by setting the command to a single dash:
-	_swaybg\_command -_
-
-*swaynag_command* <command>
-	Executes custom command for _swaynag_. Default is _swaynag_. Additional
-	arguments may be appended to the end. This should only be used to either
-	direct sway to call swaynag from a custom path or to provide additional
-	arguments. This should be placed at the top of the config for the best
-	results.
-
-	It can be disabled by setting the command to a single dash:
-	_swaynag\_command -_
-
-*workspace_layout* default|stacking|tabbed
-	Specifies the initial layout for new containers in an empty workspace.
-
-*xwayland* enable|disable|force
-	Enables or disables Xwayland support, which allows X11 applications to be
-	used. _enable_ will lazily load Xwayland so Xwayland will not be launched
-	until the first client attempts to connect. In some cases, such as slower
-	machines, it may be desirable to have Xwayland started immediately by
-	using _force_ instead of _enable_.
-
 ## Config or runtime commands
 The following commands may be used either in the configuration file or at
 runtime.
