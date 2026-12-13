@@ -1,3 +1,5 @@
+For workspaces, use Wofi or the launcher I have installed. I can't remember which one I installed
+
 First, setup the keyboard shortcuts for tiling. Then setup the rest of the keyboard shortcuts
 
 After this, setup the IPC
