@@ -1,6 +1,3 @@
-## Config only commands
-The following commands may only be used in the configuration file.
-
 ## Config or runtime commands
 The following commands may be used either in the configuration file or at
 runtime.
