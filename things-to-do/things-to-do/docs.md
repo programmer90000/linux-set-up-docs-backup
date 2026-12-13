@@ -21,5 +21,6 @@
 | Write docs for sftp | ❌ |
 | Write docs for user management | ❌ |
 | Write docs for git | ❌ |
+| Write docs for QEMU/KVM. Use virsh to get info about the VM | ❌ |
 | Write docs on redirecting terminal output | ❌ |
 | Write docs for what systemd is and how to use it | ❌ |
