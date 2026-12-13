@@ -8,8 +8,7 @@
 7. [apps-to-install.md](things-to-do/apps-to-install.md)
 8. [apps-to-look-at.md](things-to-do/apps-to-look-at.md)
 9. [apps-to-find.md](things-to-do/apps-to-find.md)
-10. [refactor.md](things-to-do/refactor.md)
-11. [docs.md](things-to-do/docs.md)
+10. [docs.md](things-to-do/docs.md)
 
 After this, go through the Rust book
 
