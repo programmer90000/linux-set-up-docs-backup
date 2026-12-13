@@ -1,10 +1,7 @@
 Download and build rofi from source
 ```
 sudo apt update
-sudo apt install -y git meson ninja-build pkg-config flex bison \
-  libwayland-dev wayland-protocols libpango1.0-dev libcairo2-dev \
-  libglib2.0-dev libgdk-pixbuf-2.0-dev libstartup-notification0-dev \
-  libxkbcommon-dev
+sudo apt install -y git meson ninja-build pkg-config flex bison libwayland-dev wayland-protocols libpango1.0-dev libcairo2-dev libglib2.0-dev libgdk-pixbuf-2.0-dev libstartup-notification0-dev libxkbcommon-dev
 git clone --recursive https://github.com/davatorium/rofi.git
 cd rofi
 meson setup build -Dwayland=enabled -Dxcb=disabled
