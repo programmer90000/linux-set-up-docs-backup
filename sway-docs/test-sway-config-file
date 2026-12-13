@@ -1,0 +1,105 @@
+# Define Mod4 (Super / Windows key) as the primary modifier
+set $mod Mod4
+
+# Home-row directional keys (Vim-style)
+set $left h
+set $down j
+set $up k
+set $right l
+
+# ==============================================================================
+# 1. FOCUS SWITCHING (Within the current workspace)
+# ==============================================================================
+# Switch focus between adjacent windows (Home row & Arrow keys)
+bindsym $mod+$left focus left
+bindsym $mod+$down focus down
+bindsym $mod+$up focus up
+bindsym $mod+$right focus right
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Cycle through windows in the current container/workspace (Alt+Tab style)
+bindsym $mod+Tab focus next
+bindsym $mod+Shift+Tab focus prev
+
+# Switch focus up/down the container tree (Parent container vs. Child window)
+bindsym $mod+a focus parent
+bindsym $mod+z focus child
+
+# Switch focus between Tiling layer and Floating layer
+bindsym $mod+space focus mode_toggle
+
+# ==============================================================================
+# 2. LAYOUT & SPLIT SWITCHING
+# ==============================================================================
+# Switch container layout modes (Stacking, Tabbed, Split)
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# Toggle split orientation for the next opened window (Horizontal vs. Vertical)
+bindsym $mod+v split toggle
+
+# Switch window between Fullscreen and Normal
+bindsym $mod+f fullscreen toggle
+
+# Switch window between Floating and Tiling
+bindsym $mod+Shift+space floating toggle
+
+# ==============================================================================
+# 3. WORKSPACE SWITCHING
+# ==============================================================================
+# Switch directly to workspaces 1–10
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+# Cycle sequentially through active workspaces on the current monitor
+bindsym $mod+Control+$right workspace next_on_output
+bindsym $mod+Control+$left workspace prev_on_output
+bindsym $mod+Control+Right workspace next_on_output
+bindsym $mod+Control+Left workspace prev_on_output
+
+# Toggle back and forth between the current and previously used workspace
+bindsym $mod+grave workspace back_and_forth
+
+# ==============================================================================
+# 4. MONITOR / OUTPUT SWITCHING (Multi-monitor setups)
+# ==============================================================================
+# Move focus to the monitor to the left, right, up, or down
+bindsym $mod+Mod1+$left focus output left
+bindsym $mod+Mod1+$down focus output down
+bindsym $mod+Mod1+$up focus output up
+bindsym $mod+Mod1+$right focus output right
+
+bindsym $mod+Mod1+Left focus output left
+bindsym $mod+Mod1+Down focus output down
+bindsym $mod+Mod1+Up focus output up
+bindsym $mod+Mod1+Right focus output right
+
+# ==============================================================================
+# 5. SCRATCHPAD & WINDOW MARKS (Quick-jump bookmarks)
+# ==============================================================================
+# Send focused window to scratchpad / Cycle through hidden scratchpad windows
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+# Bookmark current window as "quick" ($mod+Shift+m) and jump to it from anywhere ($mod+m)
+bindsym $mod+Shift+m mark --replace quick
+bindsym $mod+m [con_mark="quick"] focus
+
+# ==============================================================================
+# 6. KEYBOARD LAYOUT SWITCHING (If multiple XKB layouts are configured)
+# ==============================================================================
+# Cycle to the next configured keyboard layout
+bindsym $mod+backslash input type:keyboard xkb_switch_layout next
