@@ -1,3 +1,5 @@
+Reword commit aea68351ef12a49d8b0b066870d88955172fb4ac
+
 Download and build rofi from source
 ```
 sudo apt update
@@ -10,8 +12,6 @@ sudo ninja -C build install
 ```
 
 For workspaces, use Rofi to manage and switch between them
-
-Reword commit aea68351ef12a49d8b0b066870d88955172fb4ac
 
 Setup keyboard shortcuts for scratchpad and marks. Use Rofi to manage and switch between them.
 
