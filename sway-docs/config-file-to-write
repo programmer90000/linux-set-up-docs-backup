@@ -1,5 +1,0 @@
-Note that no keyboard shortcuts exist by default. I will need to write all of them
-
-# Float all newly created Wayland and Xwayland windows
-for_window [app_id=".*"] floating enable
-for_window [class=".*"] floating enable
