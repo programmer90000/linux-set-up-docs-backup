@@ -4,7 +4,7 @@ size = 36
 spacing = 4
 monitors = ["*"]
 left = ["app_list"]
-right = ["volume", "date", "clock", "power",     "workspaces", "network", "bluetooth", "caps_lock", "mpd", "pipewire", "keyboard_layout", "wheeltani", "copyq", "notifications"]
+right = ["workspaces", "network", "bluetooth", "caps_lock", "mpd", "pipewire", "keyboard_layout", "wheeltani", "copyq", "notifications", "volume", "date", "clock", "power"]
 more = [
 ]
 
