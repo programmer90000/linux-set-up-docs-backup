@@ -84,8 +84,6 @@ exec ~/.local/bin/clipsync /mnt/shared from-guest from-host
 
 Log out of Sway and back in on both.
 
-**Existing history:** to copy it over once, use CopyQ's **File → Export**, save into the shared folder, then **File → Import** on the other side. Later deletions and edits won't sync.
-
 **Notes**
 
 - This syncs text only, not images or files.
