@@ -1,5 +1,7 @@
 https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
 
+https://geminicli.com/docs/get-started/installation/
+
 | App | Installed |
 |---------|-----------|
 | FFmpeg - Replacement for Handbrake | ✅ |
