@@ -1,5 +1,7 @@
 Add a button to preview windows. Add a keyboard shortcut
 
+Update the UI to make it easier to use
+
 Features to set via the config file
 
 | Feature | Done |
