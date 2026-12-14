@@ -1,7 +1,7 @@
 Answer from Cluade for sharing clipboard and files between host and guest without network:
 
-Prompt:
-```
+# Prompt:
+
 I have installed Debian 13 without a DE. I have installed Sway WM. I have installed CopyQ.
 
 I have installed QEMU/KVM and Virt Viewer. I have made a Debian 13 VM without a DE. I have installed Sway WM on the VM. I have installed CopyQ on the VM.
@@ -12,10 +12,10 @@ I want syncing both ways
 
 Current installation comand:
 virt-install --name debian-13 --memory 2048 --vcpus 1 --disk size=20,format=qcow2 --os-variant=debian13 --location /home/abdul/Downloads/debian-13.7.0-amd64-netinst.iso --extra-args "vga=788 debian-installer/gtk=true" --network bridge=br0 --graphics spice,listen=127.0.0.1 --memorybacking access.mode=shared --filesystem /home/abdul/.local/vm-shared-dir/debian-13/,shared-data,driver.name=virtiofs --noautoconsole
-```
 
-Answer:
-```
+
+# Answer
+
 **Use the virtiofs folder you already have, plus a small script.** It syncs copied text both ways with no network. Each CopyQ then records items from both machines, so your histories build up together. SPICE's built-in clipboard sharing (`spice-vdagent`) is designed for X11 and is unreliable with Sway.
 
 **1. On both host and VM**
@@ -94,13 +94,13 @@ Log out of Sway and back in on both.
 - If you get "permission denied", check that `id -u` matches on the host and VM.
 ```
 
-Prompt:
-```
-Is this done using a shared file? Can I also share media and files by copying them to this dir?
-```
+# Prompt
 
-Answer:
-```
+Is this done using a shared file? Can I also share media and files by copying them to this dir?
+
+
+# Answer
+
 **Yes to both.** The folder is shared directly between host and VM through virtiofs, so no network is involved. The clipboard script just uses two files in it, `from-host` and `from-guest`, one for each direction.
 
 You can copy any media or files there and they appear on the other side immediately:
@@ -114,4 +114,3 @@ You can copy any media or files there and they appear on the other side immediat
 - Files are stored on the host's disk, so they don't use the VM's 20 GB unless you copy them elsewhere inside the VM.
 - File ownership follows numeric user IDs. If you can't edit a file from the other side, check that `id -u` matches on both.
 - Don't name your own files `from-host` or `from-guest`.
-```
