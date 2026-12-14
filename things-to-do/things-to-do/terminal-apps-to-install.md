@@ -1,4 +1,4 @@
-note: I have downloaded some of these apps to a previous commit before I removed all of the code
+https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
 
 | App | Installed |
 |---------|-----------|
