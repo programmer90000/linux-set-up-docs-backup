@@ -2,8 +2,6 @@ Use answer-from-claude-to-setup-shared-clipboard-and-files-between-host-and-gues
 
 Use test-dash-config-file
 
-Use window-switcher-test
-
 Setup Sway, the dash and QEMU/KVM all at the same time
 1. [sway.md](things-to-do/sway.md)
 2. [dash.md](things-to-do/dash.md)
