@@ -90,7 +90,6 @@ Log out of Sway and back in on both.
 - The latest item from each side is saved in the shared folder, including any password you copy.
 - If CopyQ doesn't record new items under Sway, start it with `QT_QPA_PLATFORM=xcb copyq` and test again.
 - If you get "permission denied", check that `id -u` matches on the host and VM.
-```
 
 # Prompt
 
