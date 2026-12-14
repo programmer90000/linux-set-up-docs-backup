@@ -13,7 +13,7 @@ https://geminicli.com/docs/get-started/installation/
 | tree | ✅ |
 | fzf | ✅ |
 | ripgrep | ✅ |
-| Gemini CLI | ❌ |
+| Google Antigravity CLI | ❌ |
 | Rust | ✅ |
 | Curl | ✅ |
 | lf | ✅ |
