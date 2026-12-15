@@ -1,6 +1,6 @@
 Use answer-from-claude-to-setup-shared-clipboard-and-files-between-host-and-guest.md
 
-I started the VM from scratch on 14th of Dec. I can test the auto scroll and find my mouse features
+I deleted the VM completely and installed it from scratch on 15th of Dec. I can test the auto scroll and find my mouse features
 
 Setup Sway, the dash and QEMU/KVM all at the same time
 1. [sway.md](things-to-do/sway.md)
