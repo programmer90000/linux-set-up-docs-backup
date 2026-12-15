@@ -7,12 +7,11 @@ Setup Sway, the dash and QEMU/KVM all at the same time
 2. [dash.md](things-to-do/dash.md)
 3. [window-switcher.md](things-to-do/window-switcher.md)
 4. [features-to-add.md](things-to-do/features-to-add.md)
-5. [terminal-apps-to-install.md](things-to-do/terminal-apps-to-install.md)
-6. [apps-to-setup.md](things-to-do/apps-to-setup.md)
-7. [apps-to-install.md](things-to-do/apps-to-install.md)
-8. [apps-to-look-at.md](things-to-do/apps-to-look-at.md)
-9. [apps-to-find.md](things-to-do/apps-to-find.md)
-10. [docs.md](things-to-do/docs.md)
+5. [apps-to-setup.md](things-to-do/apps-to-setup.md)
+6. [apps-to-install.md](things-to-do/apps-to-install.md)
+7. [apps-to-look-at.md](things-to-do/apps-to-look-at.md)
+8. [apps-to-find.md](things-to-do/apps-to-find.md)
+9. [docs.md](things-to-do/docs.md)
 
 After this, go through the Rust book
 
