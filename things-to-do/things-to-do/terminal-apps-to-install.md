@@ -9,7 +9,6 @@
 | tree | ✅ |
 | fzf | ✅ |
 | ripgrep | ✅ |
-| Google Antigravity CLI | ❌ |
 | Rust | ✅ |
 | Curl | ✅ |
 | lf | ✅ |
