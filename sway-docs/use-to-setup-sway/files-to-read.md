@@ -4,3 +4,5 @@
 input
 output
 ipc
+sway
+swaymsg
