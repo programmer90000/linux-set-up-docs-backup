@@ -2,6 +2,7 @@
 |---------|-----------|
 | Write docs for how to connect to the internet from the CLI | ❌ |
 | Write docs on how to enable apt repositories | ❌ |
+| Write docs for the swap space and how to increase it | | ❌ |
 | Write docs on how to use Neovim | ❌ |
 | Write docs on how to use Tmux | ❌ |
 | Write docs on how to quickly scroll within a Tmux pane | ❌ |
