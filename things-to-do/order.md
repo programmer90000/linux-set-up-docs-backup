@@ -4,6 +4,8 @@ I deleted the VM completely and installed it from scratch on 15th of Dec. I can 
 
 I have made an Emoji Picker. It is in `apps/apps/emoji`. It still needs installing and a keybinding made
 
+I have installed Wayland Wheeltani. It works. Write a note that before running it, a reboot is required
+
 Setup Sway, the dash and QEMU/KVM all at the same time
 1. [sway.md](things-to-do/sway.md)
 2. [dash.md](things-to-do/dash.md)
