@@ -10,7 +10,6 @@ Setup Sway, the dash and QEMU/KVM all at the same time
 1. [sway.md](things-to-do/sway.md)
 2. [dash.md](things-to-do/dash.md)
 3. [window-switcher.md](things-to-do/window-switcher.md)
-4. [features-to-add.md](things-to-do/features-to-add.md)
 5. [apps-to-setup.md](things-to-do/apps-to-setup.md)
 6. [apps-to-install.md](things-to-do/apps-to-install.md)
 7. [apps-to-look-at.md](things-to-do/apps-to-look-at.md)
