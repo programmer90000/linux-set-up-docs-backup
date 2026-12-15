@@ -2,7 +2,7 @@ I deleted the VM completely and installed it from scratch on 15th of Dec
 
 Setup clipboard sync and file sync between the host and VM
 
-Minimise Atac and then install it in the main repo
+Install Atac in the main repo. I have already minimised and tested it. I don't need to test it again. I can install it
 
 I have made an Emoji Picker. It is in `apps/apps/emoji` in the main repo. It still needs installing in the installing-apps.sh file and a keybinding made
 
