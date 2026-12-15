@@ -1,6 +1,4 @@
-Use answer-from-claude-to-setup-shared-clipboard-and-files-between-host-and-guest.md
-
-I deleted the VM completely and installed it from scratch on 15th of Dec. I can test the auto scroll and find my mouse features
+I deleted the VM completely and installed it from scratch on 15th of Dec
 
 I have made an Emoji Picker. It is in `apps/apps/emoji`. It still needs installing and a keybinding made
 
