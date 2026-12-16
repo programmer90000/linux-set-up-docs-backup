@@ -1,5 +1,7 @@
 I deleted the VM completely and installed it from scratch on 15th of Dec
 
+First, test the window switcher in the backup repo. I must have forgot to add the Sway config file to make the window floating. Then install the window switcher in the main repo.
+
 Setup clipboard sync and file sync between the host and VM
 
 The hibernate power option and suspend power options can't be used on a VM. Make a note of this in the main repo. I will need to test the button after installing Debian on my computer. Make a note that if a VM is running, don't run systemctl suspend on the host either as this can mess up the VM
