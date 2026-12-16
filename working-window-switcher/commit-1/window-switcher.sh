@@ -1,3 +1,4 @@
+#!/bin/bash
 swaymsg -t get_tree | jq -r '
   .. |
   objects |
