@@ -1,1 +1,1 @@
-Prompt
+In the first prompt, upload all of the login screen files and ask AI to explain it. In the second prompt, upload the sway config files and ask AI to explain it. In the third prompt, explain the error
