@@ -3,7 +3,7 @@
 It's a tiny C program that blocks until the X clipboard changes:
 
 ```bash
-sudo apt install build-essential git libx11-dev libxfixes-dev
+sudo apt install build-essential git libx11-dev libxfixes-dev xwayland
 git clone https://github.com/cdown/clipnotify
 cd clipnotify
 make
@@ -13,13 +13,6 @@ sudo install -m755 clipnotify /usr/local/bin/
 Then the `clip-bridge` script from my last message works unchanged.
 
 ## Guest setup
-
-Install the pieces:
-
-```bash
-sudo apt install spice-vdagent xwayland xclip wl-clipboard clipnotify
-sudo systemctl enable --now spice-vdagentd
-```
 
 Create `~/.local/bin/clip-bridge`:
 
