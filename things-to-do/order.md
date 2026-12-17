@@ -1,8 +1,8 @@
 I deleted the VM completely and installed it from scratch on 15th of Dec
 
-Rewrite the window switcher in Rust. Use Claude to do this. Ensure it is installed and in the dash config
+Don't rewrite the window switcher in Rust. The performance impact is neglible
 
-Setup clipboard sync and file sync between the host and VM
+Setup clipboard sync and file sync between the host and VM. Setup file sync. Ensure volume on the VM works
 
 The hibernate power option and suspend power options can't be used on a VM. Make a note of this in the main repo. I will need to test the button after installing Debian on my computer. Make a note that if a VM is running, don't run systemctl suspend on the host either as this can mess up the VM
 
