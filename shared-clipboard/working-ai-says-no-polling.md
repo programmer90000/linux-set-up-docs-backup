@@ -5,7 +5,7 @@ I need to test it again. I have only tested it host to guest so far. I still nee
 It's a tiny C program that blocks until the X clipboard changes:
 
 ```bash
-sudo apt install build-essential git libx11-dev libxfixes-dev xwayland wl-clipboard
+sudo apt install build-essential git libx11-dev spice-vdagent libxfixes-dev xwayland wl-clipboard
 git clone https://github.com/cdown/clipnotify
 cd clipnotify
 make
