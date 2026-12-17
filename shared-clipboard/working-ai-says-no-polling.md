@@ -1,5 +1,7 @@
-## Option 1: Build clipnotify from source (event-driven)
+# Notes
+I need to test it again. I have only tested it host to guest so far. I still need to test guest to host
 
+## Guest
 It's a tiny C program that blocks until the X clipboard changes:
 
 ```bash
@@ -9,10 +11,6 @@ cd clipnotify
 make
 sudo install -m755 clipnotify /usr/local/bin/
 ```
-
-Then the `clip-bridge` script from my last message works unchanged.
-
-## Guest setup
 
 Create `~/.local/bin/clip-bridge`:
 
@@ -45,6 +43,8 @@ exec ~/.local/bin/clip-bridge
 ```
 
 Make sure Sway's XWayland isn't disabled (`xwayland disable` would break this). Reboot the guest, or log out and back in.
+
+I need to reboot for this to work
 
 ## Limitations
 
