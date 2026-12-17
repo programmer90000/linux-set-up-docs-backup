@@ -6,7 +6,7 @@ Setup clipboard sync and file sync between the host and VM. Setup file sync. Ens
 
 The hibernate power option and suspend power options can't be used on a VM. Make a note of this in the main repo. I will need to test the button after installing Debian on my computer. Make a note that if a VM is running, don't run systemctl suspend on the host either as this can mess up the VM
 
-Setup Sway, the window switcher and QEMU/KVM all at the same time
+Setup the window switcher, QEMU/KVM and Brave all at the same time
 1. [sway.md](things-to-do/sway.md)
 2. [window-switcher.md](things-to-do/window-switcher.md)
 3. [apps-to-setup.md](things-to-do/apps-to-setup.md)
