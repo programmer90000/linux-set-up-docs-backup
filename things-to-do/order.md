@@ -6,6 +6,11 @@ Setup clipboard sync and file sync between the host and VM. Ensure volume on the
 
 The hibernate power option and suspend power options can't be used on a VM. Make a note of this in the main repo. I will need to test the button after installing Debian on my computer. Make a note that if a VM is running, don't run systemctl suspend on the host either as this can mess up the VM
 
+Update the script which copies text between the host and guest:
+- A change that happens between one `clipnotify` exiting and the next starting can be missed. This is rare in normal use.
+- Text only: images and other binary data get mangled, and `$(...)` also strips trailing newlines.
+- Cleanup: stopping the script may leave the background watcher running. Adding `trap 'kill $!' EXIT` right after the `&` line helps.
+
 Setup the window switcher, QEMU/KVM and Brave all at the same time
 1. [sway.md](things-to-do/sway.md)
 2. [window-switcher.md](things-to-do/window-switcher.md)
