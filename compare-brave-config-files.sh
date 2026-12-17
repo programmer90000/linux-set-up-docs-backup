@@ -1,7 +1,7 @@
 python3 -c '
 import json
 
-a = json.load(open("brave-original-files/Preferences"))
+a = json.load(open("~/brave-original-files/Preferences"))
 b = json.load(open(".config/BraveSoftware/Brave-Browser/Default/Preferences"))
 
 def fmt_val(v):
