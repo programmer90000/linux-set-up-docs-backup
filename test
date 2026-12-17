@@ -1,3 +1,9 @@
+sudo apt install build-essential git libx11-dev libxfixes-dev
+git clone https://github.com/cdown/clipnotify
+cd clipnotify
+make
+sudo install -m755 clipnotify /usr/local/bin/
+mkdir -p ~/.local/bin && cat <<'EOF' > ~/.local/bin/clip-bridge
 #!/bin/bash
 # Wayland -> X11: runs whenever the Wayland clipboard changes
 wl-paste --watch bash -c '
@@ -6,9 +12,14 @@ wl-paste --watch bash -c '
   [ "$new" != "$cur" ] && printf %s "$new" | xclip -selection clipboard -i
 ' &
 
-# X11 -> Wayland: block until the X11 clipboard changes
-while clipnotify -s clipboard; do
-  new=$(xclip -selection clipboard -o 2>/dev/null) || continue
+# X11 -> Wayland: poll for changes
+last=$(xclip -selection clipboard -o 2>/dev/null)
+while sleep 0.5; do
+  x=$(xclip -selection clipboard -o 2>/dev/null) || continue
+  [ "$x" = "$last" ] && continue
+  last=$x
   cur=$(wl-paste -n 2>/dev/null)
-  [ "$new" != "$cur" ] && printf %s "$new" | wl-copy
+  [ "$x" != "$cur" ] && printf %s "$x" | wl-copy
 done
+EOF
+chmod +x ~/.local/bin/clip-bridge
