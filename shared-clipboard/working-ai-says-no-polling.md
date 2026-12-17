@@ -42,6 +42,11 @@ exec spice-vdagent
 exec ~/.local/bin/clip-bridge
 ```
 
+Run:
+```
+sudo systemctl enable --now spice-vdagent
+```
+
 Make sure Sway's XWayland isn't disabled (`xwayland disable` would break this). Reboot the guest, or log out and back in.
 
 I need to reboot for this to work
