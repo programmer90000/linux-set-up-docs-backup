@@ -12,14 +12,19 @@ sudo mkdir -p /srv/share
 **2. Create the VM**
 
 ```bash
-sudo virt-install \
-  --name vm1 \
-  --memory 4096 --vcpus 2 \
+virt-install \
+  --name debian-13 \
+  --memory 2048 \
+  --vcpus 1 \
+  --disk size=20,format=qcow2 \
+  --os-variant=debian13 \
+  --location /home/abdul/Downloads/debian-13.7.0-amd64-netinst.iso \
+  --extra-args "vga=788 debian-installer/gtk=true" \
+  --network default \
+  --graphics spice,listen=127.0.0.1 \
   --memorybacking source.type=memfd,access.mode=shared \
-  --filesystem source.dir=/srv/share,target.dir=hostshare,driver.type=virtiofs \
-  --disk size=20 \
-  --cdrom /path/to/installer.iso \
-  --osinfo detect=on,require=off
+  --filesystem source.dir=/home/abdul/.local/vm-shared-dir/debian-13/,target.dir=shared-data,driver.type=virtiofs \
+  --noautoconsole
 ```
 
 The `--memorybacking` line is required. virtiofs needs shared guest memory, and without it the VM won't start.
