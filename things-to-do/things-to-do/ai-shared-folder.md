@@ -40,4 +40,3 @@ sudo mount -t virtiofs shared-data /mnt/share
 ```
 hostshare  /mnt/share  virtiofs  defaults  0  0
 ```
-Internal snapshots need a qcow2 disk, which is what `virt-install` creates by default with `--disk size=20`. Note that `--disk-only` snapshots are external, which means they create overlay files that you need to manage and eventually merge (`virsh blockcommit`). Snapshots of a shut-off VM can stay internal and are simpler to manage.
