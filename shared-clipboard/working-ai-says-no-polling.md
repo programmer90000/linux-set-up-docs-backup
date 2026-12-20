@@ -1,6 +1,3 @@
-# Notes
-I need to test it again. I have only tested it host to guest so far. I still need to test guest to host
-
 ## Guest
 It's a tiny C program that blocks until the X clipboard changes:
 
