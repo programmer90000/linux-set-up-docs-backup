@@ -1,6 +1,6 @@
 PROMPT:
 
-sh```
+```sh
 #!/bin/bash
 
 windows=$(swaymsg -t get_tree | jq -r '
