@@ -1,3 +1,4 @@
+Note: I installed `virtiofsd` only on host to test this
 PROMPT
 I have installed Debian 13, QEMU/KVM and virt-install. How can I make a VM which creates a shared folder for bidirectional file sharing using virtiofs
 
