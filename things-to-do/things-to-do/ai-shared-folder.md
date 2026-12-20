@@ -35,7 +35,7 @@ The `--memorybacking` line is required. virtiofs needs shared guest memory, and 
 
 ```bash
 sudo mkdir -p /mnt/share
-sudo mount -t virtiofs hostshare /mnt/share
+sudo mount -t virtiofs shared-data /mnt/share
 ```
 
 `hostshare` is the tag from `target.dir`. To make it permanent, add this to the guest's `/etc/fstab`:
