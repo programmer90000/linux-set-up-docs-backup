@@ -1,4 +1,4 @@
-I deleted the VM completely and installed it from scratch on 15th of Dec
+I deleted the VM completely and installed it from scratch on 21st of Dec
 
 Rewrite the window switcher in Rust before doing anything else to it. Install it and add it to the dash
 
