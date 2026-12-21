@@ -1,5 +1,7 @@
 I deleted the VM completely and installed it from scratch on 21st of Dec
 
+I have madea file in the home of the VM with the output of the installing apps. Copy it to the jost and commit it. Go through it and fix the errors
+
 First, log the output of all of the files and fix any errors. The Rofi app isn't built which means the window switcher won't load
 
 Remove any duplicate commands from the installing-apps.sh file
