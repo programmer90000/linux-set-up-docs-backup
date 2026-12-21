@@ -25,3 +25,4 @@
 | Write docs for QEMU/KVM. Use virsh to get info about the VM | ❌ |
 | Write docs on redirecting terminal output | ❌ |
 | Write docs for what systemd is and how to use it | ❌ |
+| Write docs for how to use Android Command Line Tools | ❌ |
