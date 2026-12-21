@@ -1,8 +1,18 @@
 python3 -c '
 import json
 
-a = json.load(open("/home/abdul/brave-original-files/Preferences"))
-b = json.load(open("/home/abdul/.config/BraveSoftware/Brave-Browser/Default/Preferences"))
+PAIRS = [
+    (
+        "Preferences",
+        "/home/abdul/brave-original-files/Preferences",
+        "/home/abdul/.config/BraveSoftware/Brave-Browser/Default/Preferences",
+    ),
+    (
+        "Local State",
+        "/home/abdul/brave-original-files/Local State",
+        "/home/abdul/.config/BraveSoftware/Brave-Browser/Local State",
+    ),
+]
 
 def fmt_val(v):
     return json.dumps(v)
@@ -42,7 +52,7 @@ def fmt(v, indent=0):
 def hdr_lines(headers, indent=0):
     return [f"  " * (indent + idx) + f"[{h}]" for idx, h in enumerate(headers)]
 
-def walk(d1, d2, headers=None):
+def walk(d1, d2, out, headers=None):
     if headers is None:
         headers = []
     for k in sorted(set(d1) | set(d2)):
@@ -54,27 +64,37 @@ def walk(d1, d2, headers=None):
             val = d2[k]
             if isinstance(val, dict):
                 sub_hdr = "\n".join(hdr_lines(headers + [k]))
-                print(f"ADDED:\n{sub_hdr}\n--- b ---\n{fmt(val, len(headers) + 1)}\n")
+                out.append(f"ADDED:\n{sub_hdr}\n--- b ---\n{fmt(val, len(headers) + 1)}\n")
             else:
-                print(f"ADDED:\n{prefix}--- b ---\n{kv_indent}{json.dumps(k)}: {fmt_val(val)}\n")
+                out.append(f"ADDED:\n{prefix}--- b ---\n{kv_indent}{json.dumps(k)}: {fmt_val(val)}\n")
 
         elif k not in d2:
             val = d1[k]
             if isinstance(val, dict):
                 sub_hdr = "\n".join(hdr_lines(headers + [k]))
-                print(f"REMOVED:\n{sub_hdr}\n--- a ---\n{fmt(val, len(headers) + 1)}\n")
+                out.append(f"REMOVED:\n{sub_hdr}\n--- a ---\n{fmt(val, len(headers) + 1)}\n")
             else:
-                print(f"REMOVED:\n{prefix}--- a ---\n{kv_indent}{json.dumps(k)}: {fmt_val(val)}\n")
+                out.append(f"REMOVED:\n{prefix}--- a ---\n{kv_indent}{json.dumps(k)}: {fmt_val(val)}\n")
 
         elif isinstance(d1[k], dict) and isinstance(d2[k], dict):
-            walk(d1[k], d2[k], headers + [k])
+            walk(d1[k], d2[k], out, headers + [k])
 
         elif d1[k] != d2[k]:
             v1, v2 = d1[k], d2[k]
             if isinstance(v1, list) or isinstance(v2, list):
-                print(f"CHANGED:\n{prefix}--- a ---\n{kv_indent}{json.dumps(k)}:\n{fmt(v1, len(headers) + 1)}\n--- b ---\n{kv_indent}{json.dumps(k)}:\n{fmt(v2, len(headers) + 1)}\n")
+                out.append(f"CHANGED:\n{prefix}--- a ---\n{kv_indent}{json.dumps(k)}:\n{fmt(v1, len(headers) + 1)}\n--- b ---\n{kv_indent}{json.dumps(k)}:\n{fmt(v2, len(headers) + 1)}\n")
             else:
-                print(f"CHANGED:\n{prefix}--- a ---\n{kv_indent}{json.dumps(k)}: {fmt_val(v1)}\n--- b ---\n{kv_indent}{json.dumps(k)}: {fmt_val(v2)}\n")
+                out.append(f"CHANGED:\n{prefix}--- a ---\n{kv_indent}{json.dumps(k)}: {fmt_val(v1)}\n--- b ---\n{kv_indent}{json.dumps(k)}: {fmt_val(v2)}\n")
 
-walk(a, b)
+sections = []
+for label, path_a, path_b in PAIRS:
+    a = json.load(open(path_a))
+    b = json.load(open(path_b))
+    out = []
+    walk(a, b, out)
+    body = "\n".join(out) if out else "(No differences)\n"
+    banner = "=" * 60
+    sections.append(f"{banner}\nFILE: {label}\n  a: {path_a}\n  b: {path_b}\n{banner}\n\n{body}")
+
+print("\n".join(sections))
 ' | copyq copy -
