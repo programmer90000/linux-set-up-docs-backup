@@ -1,6 +1,6 @@
 I deleted the VM completely and installed it from scratch on 21st of Dec
 
-Rewrite the window switcher in Rust before doing anything else to it. Install it and add it to the dash
+First, log the output of all of the files and fix any errors. The Rofi app isn't built which means the window switcher won't load
 
 The hibernate power option and suspend power options can't be used on a VM. Make a note of this in the main repo. I will need to test the button after installing Debian on my computer. Make a note that if a VM is running, don't run systemctl suspend on the host either as this can mess up the VM
 
