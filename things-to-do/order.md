@@ -4,7 +4,7 @@ First, log the output of all of the files and fix any errors. The Rofi app isn't
 
 The hibernate power option and suspend power options can't be used on a VM. Make a note of this in the main repo. I will need to test the button after installing Debian on my computer. Make a note that if a VM is running, don't run systemctl suspend on the host either as this can mess up the VM
 
-Check the Brave settings page. Ensure all of the settings are correct. Write docs to update the Brave default search engine manually. Write to update it on the new tab page. Write if I want to add any extensions. I can then tick it in the apps to setup file
+Check the Brave settings page. I still need to set the settings on the System settings page. Ensure all of the settings are correct. Write docs to update the Brave default search engine manually. Write to update it on the new tab page. Write if I want to add any extensions. I can then tick it in the apps to setup file
 
 1. [sway.md](things-to-do/sway.md)
 2. [window-switcher.md](things-to-do/window-switcher.md)
