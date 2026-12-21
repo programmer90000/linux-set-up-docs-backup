@@ -1,6 +1,4 @@
-Instead of Rofi, try making popups within the dash
-
-For workspaces, use Rofi to manage and switch between them
+For workspaces, use a popup in the dash to manage and switch between them
 
 Setup keyboard shortcuts for scratchpad and marks. Use Rofi to manage and switch between them.
 
