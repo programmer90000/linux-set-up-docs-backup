@@ -729,7 +729,28 @@ Get:398 http://deb.debian.org/debian trixie/main amd64 vdpau-driver-all amd64 1.
 Get:399 http://deb.debian.org/debian trixie/main amd64 gnupg-utils amd64 2.4.7-21+deb13u1+b5 [194 kB]
 Fetched 262 MB in 41s (6,441 kB/s)
 Selecting previously unselected package poppler-data.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 40985 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 40985 files and directories currently installed.)
 Preparing to unpack .../000-poppler-data_0.4.12-1_all.deb ...
 Unpacking poppler-data (0.4.12-1) ...
 Selecting previously unselected package gtk-update-icon-cache.
@@ -2206,10 +2227,14 @@ Setting up libproxy1v5:amd64 (0.5.9-1) ...
 Setting up libarpack2t64:amd64 (3.9.1-6) ...
 Setting up libfftw3-single3:amd64 (3.3.10-2+b1) ...
 Setting up gpg-agent (2.4.7-21+deb13u1+b5) ...
-Created symlink '/etc/systemd/user/sockets.target.wants/gpg-agent-browser.socket' → '/usr/lib/systemd/user/gpg-agent-browser.socket'.
-Created symlink '/etc/systemd/user/sockets.target.wants/gpg-agent-extra.socket' → '/usr/lib/systemd/user/gpg-agent-extra.socket'.
-Created symlink '/etc/systemd/user/sockets.target.wants/gpg-agent-ssh.socket' → '/usr/lib/systemd/user/gpg-agent-ssh.socket'.
-Created symlink '/etc/systemd/user/sockets.target.wants/gpg-agent.socket' → '/usr/lib/systemd/user/gpg-agent.socket'.
+Created symlink '/etc/systemd/user/sockets.target.wants/gpg-agent-browser.socket' → '/usr/lib/systemd/user/gpg-agent-browser.socket'.
+
+Created symlink '/etc/systemd/user/sockets.target.wants/gpg-agent-extra.socket' → '/usr/lib/systemd/user/gpg-agent-extra.socket'.
+
+Created symlink '/etc/systemd/user/sockets.target.wants/gpg-agent-ssh.socket' → '/usr/lib/systemd/user/gpg-agent-ssh.socket'.
+
+Created symlink '/etc/systemd/user/sockets.target.wants/gpg-agent.socket' → '/usr/lib/systemd/user/gpg-agent.socket'.
+
 Setting up libatk1.0-0t64:amd64 (2.56.2-1+deb13u2) ...
 Setting up libzmq5:amd64 (4.3.5-1+b3) ...
 Setting up libzvbi0t64:amd64 (0.2.44-1) ...
@@ -2235,7 +2260,8 @@ Setting up libpostproc58:amd64 (7:7.1.6-0+deb13u1) ...
 Setting up librsvg2-2:amd64 (2.60.0+dfsg-1+deb13u1) ...
 Setting up libkmldom1t64:amd64 (1.3.0-12+b2) ...
 Setting up dirmngr (2.4.7-21+deb13u1+b5) ...
-Created symlink '/etc/systemd/user/sockets.target.wants/dirmngr.socket' → '/usr/lib/systemd/user/dirmngr.socket'.
+Created symlink '/etc/systemd/user/sockets.target.wants/dirmngr.socket' → '/usr/lib/systemd/user/dirmngr.socket'.
+
 Setting up libvorbisfile3:amd64 (1.3.7-3) ...
 Setting up libswresample5:amd64 (7:7.1.6-0+deb13u1) ...
 Setting up libqt5core5t64:amd64 (5.15.15+dfsg-6+deb13u1) ...
@@ -2268,7 +2294,8 @@ Setting up liblilv-0-0:amd64 (0.24.26-1) ...
 Setting up libopenmpt0t64:amd64 (0.7.13-1+b1) ...
 Setting up libavahi-client3:amd64 (0.8-16) ...
 Setting up gpg (2.4.7-21+deb13u1+b5) ...
-Created symlink '/etc/systemd/user/sockets.target.wants/keyboxd.socket' → '/usr/lib/systemd/user/keyboxd.socket'.
+Created symlink '/etc/systemd/user/sockets.target.wants/keyboxd.socket' → '/usr/lib/systemd/user/keyboxd.socket'.
+
 Setting up libqt6dbus6:amd64 (6.8.2+dfsg-9+deb13u2) ...
 Setting up gnupg-utils (2.4.7-21+deb13u1+b5) ...
 Setting up libspatialite8t64:amd64 (5.1.0-3+b2) ...
@@ -2629,7 +2656,28 @@ Get:122 http://deb.debian.org/debian trixie/main amd64 x11-xserver-utils amd64 7
 Get:123 http://deb.debian.org/debian trixie/main amd64 xdg-utils all 1.2.1-2 [75.8 kB]
 Fetched 44.8 MB in 7s (6,675 kB/s)
 Selecting previously unselected package libisl23:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 53681 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 53681 files and directories currently installed.)
 Preparing to unpack .../000-libisl23_0.27-1_amd64.deb ...
 Unpacking libisl23:amd64 (0.27-1) ...
 Selecting previously unselected package libmpfr6:amd64.
@@ -3263,7 +3311,28 @@ Get:72 http://deb.debian.org/debian trixie/main amd64 libpaper-utils amd64 2.2.5
 Preconfiguring packages ...
 Fetched 50.5 MB in 6s (8,422 kB/s)
 Selecting previously unselected package fonts-droid-fallback.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 56394 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 56394 files and directories currently installed.)
 Preparing to unpack .../00-fonts-droid-fallback_1%3a8.1.0r7-1~1.gbp36536b_all.deb ...
 Unpacking fonts-droid-fallback (1:8.1.0r7-1~1.gbp36536b) ...
 Selecting previously unselected package fonts-liberation.
@@ -3582,7 +3651,28 @@ Get:3 http://deb.debian.org/debian trixie/main amd64 libotr5t64 amd64 4.1.1-6 [8
 Get:4 http://deb.debian.org/debian trixie/main amd64 psmisc amd64 23.7-2 [267 kB]
 Fetched 80.0 MB in 9s (8,593 kB/s)
 Selecting previously unselected package libevent-2.1-7t64:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 60746 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 60746 files and directories currently installed.)
 Preparing to unpack .../libevent-2.1-7t64_2.1.13-stable-1~deb13u1_amd64.deb ...
 Unpacking libevent-2.1-7t64:amd64 (2.1.13-stable-1~deb13u1) ...
 Selecting previously unselected package libotr5t64:amd64.
@@ -3644,7 +3734,28 @@ Get:13 http://deb.debian.org/debian trixie/main amd64 copyq-plugins amd64 10.0.0
 Get:14 http://deb.debian.org/debian trixie/main amd64 libkf6config-bin amd64 6.13.0-2 [33.5 kB]
 Fetched 3,650 kB in 2s (2,078 kB/s)
 Selecting previously unselected package libkf6notifications-data.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 60971 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 60971 files and directories currently installed.)
 Preparing to unpack .../00-libkf6notifications-data_6.13.0-1_all.deb ...
 Unpacking libkf6notifications-data (6.13.0-1) ...
 Selecting previously unselected package sound-theme-freedesktop.
@@ -3744,7 +3855,28 @@ Get:14 http://deb.debian.org/debian trixie/main amd64 libwxgtk3.2-1t64 amd64 3.2
 Get:15 http://deb.debian.org/debian trixie/main amd64 audacity amd64 3.7.3+dfsg-1 [6,998 kB]
 Fetched 16.0 MB in 3s (6,183 kB/s)
 Selecting previously unselected package audacity-data.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 61521 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 61521 files and directories currently installed.)
 Preparing to unpack .../00-audacity-data_3.7.3+dfsg-1_all.deb ...
 Unpacking audacity-data (3.7.3+dfsg-1) ...
 Selecting previously unselected package libflac++11:amd64.
@@ -4351,7 +4483,28 @@ Get:304 http://deb.debian.org/debian trixie/main amd64 python3-venv amd64 3.13.5
 Preconfiguring packages ...
 Fetched 375 MB in 1min 16s (4,932 kB/s)
 Selecting previously unselected package liblqr-1-0:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 61904 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 61904 files and directories currently installed.)
 Preparing to unpack .../000-liblqr-1-0_0.4.2-2.1+b2_amd64.deb ...
 Unpacking liblqr-1-0:amd64 (0.4.2-2.1+b2) ...
 Selecting previously unselected package imagemagick-7-common.
@@ -5834,7 +5987,28 @@ Get:34 http://deb.debian.org/debian trixie/main amd64 screenruler all 1.2.1-1 [1
 Get:35 http://deb.debian.org/debian trixie/main amd64 zip amd64 3.0-15+deb13u1 [235 kB]
 Fetched 10.8 MB in 3s (4,126 kB/s)
 Selecting previously unselected package fonts-lato.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 84905 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 84905 files and directories currently installed.)
 Preparing to unpack .../00-fonts-lato_2.015-1_all.deb ...
 Unpacking fonts-lato (2.015-1) ...
 Selecting previously unselected package libcanberra-gtk3-0:amd64.
@@ -6014,7 +6188,28 @@ Get:9 http://deb.debian.org/debian trixie/main amd64 gprename all 20210415-1 [47
 Get:10 http://deb.debian.org/debian trixie/main amd64 libintl-xs-perl amd64 1.35-1 [15.3 kB]
 Fetched 1,445 kB in 0s (3,863 kB/s)
 Selecting previously unselected package libextutils-depends-perl.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 90684 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 90684 files and directories currently installed.)
 Preparing to unpack .../0-libextutils-depends-perl_0.8002-1_all.deb ...
 Unpacking libextutils-depends-perl (0.8002-1) ...
 Selecting previously unselected package libglib-perl:amd64.
@@ -6111,7 +6306,28 @@ Get:24 http://deb.debian.org/debian trixie/main amd64 xdg-desktop-portal amd64 1
 Get:25 http://deb.debian.org/debian trixie/main amd64 xdg-desktop-portal-wlr amd64 0.7.1-2 [44.2 kB]
 Fetched 4,863 kB in 1s (4,926 kB/s)
 Selecting previously unselected package bubblewrap.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 91367 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 91367 files and directories currently installed.)
 Preparing to unpack .../00-bubblewrap_0.12.0-1~deb13u1_amd64.deb ...
 Unpacking bubblewrap (0.12.0-1~deb13u1) ...
 Selecting previously unselected package fuse3.
@@ -6202,7 +6418,8 @@ Setting up sgml-base (1.31+nmu1) ...
 Setting up libpolkit-gobject-1-0:amd64 (126-2) ...
 Setting up libroc0.4:amd64 (0.4.0+dfsg-5) ...
 Setting up xdg-desktop-portal (1.20.3+ds-1) ...
-Created symlink '/etc/systemd/user/graphical-session-pre.target.wants/xdg-desktop-portal-rewrite-launchers.service' → '/usr/lib/systemd/user/xdg-desktop-portal-rewrite-launchers.service'.
+Created symlink '/etc/systemd/user/graphical-session-pre.target.wants/xdg-desktop-portal-rewrite-launchers.service' → '/usr/lib/systemd/user/xdg-desktop-portal-rewrite-launchers.service'.
+
 Setting up libwireplumber-0.5-0:amd64 (0.5.8-2) ...
 Setting up libglibmm-2.4-1t64:amd64 (2.66.8-1) ...
 Setting up libxml++2.6-2v5:amd64 (2.42.3-2) ...
@@ -6213,15 +6430,21 @@ No diversion 'diversion of /lib/udev/rules.d/60-ffado.rules to /lib/udev/rules.d
 Setting up libpipewire-0.3-modules:amd64 (1.4.2-1) ...
 Setting up pipewire-bin (1.4.2-1) ...
 Setting up pipewire:amd64 (1.4.2-1) ...
-Created symlink '/etc/systemd/user/default.target.wants/filter-chain.service' → '/usr/lib/systemd/user/filter-chain.service'.
-Created symlink '/etc/systemd/user/sockets.target.wants/pipewire.socket' → '/usr/lib/systemd/user/pipewire.socket'.
-Created symlink '/etc/systemd/user/default.target.wants/pipewire.service' → '/usr/lib/systemd/user/pipewire.service'.
+Created symlink '/etc/systemd/user/default.target.wants/filter-chain.service' → '/usr/lib/systemd/user/filter-chain.service'.
+
+Created symlink '/etc/systemd/user/sockets.target.wants/pipewire.socket' → '/usr/lib/systemd/user/pipewire.socket'.
+
+Created symlink '/etc/systemd/user/default.target.wants/pipewire.service' → '/usr/lib/systemd/user/pipewire.service'.
+
 Setting up xdg-desktop-portal-wlr (0.7.1-2) ...
 Setting up wireplumber (0.5.8-2) ...
-Created symlink '/etc/systemd/user/pipewire.service.wants/wireplumber.service' → '/usr/lib/systemd/user/wireplumber.service'.
+Created symlink '/etc/systemd/user/pipewire.service.wants/wireplumber.service' → '/usr/lib/systemd/user/wireplumber.service'.
+
 Setting up pipewire-pulse (1.4.2-1) ...
-Created symlink '/etc/systemd/user/default.target.wants/pipewire-pulse.service' → '/usr/lib/systemd/user/pipewire-pulse.service'.
-Created symlink '/etc/systemd/user/sockets.target.wants/pipewire-pulse.socket' → '/usr/lib/systemd/user/pipewire-pulse.socket'.
+Created symlink '/etc/systemd/user/default.target.wants/pipewire-pulse.service' → '/usr/lib/systemd/user/pipewire-pulse.service'.
+
+Created symlink '/etc/systemd/user/sockets.target.wants/pipewire-pulse.socket' → '/usr/lib/systemd/user/pipewire-pulse.socket'.
+
 Processing triggers for initramfs-tools (0.148.4) ...
 update-initramfs: Generating /boot/initrd.img-6.12.122+deb13-amd64
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
@@ -6232,8 +6455,10 @@ Processing triggers for dbus (1.16.6-0+deb13u1) ...
 Processing triggers for procps (2:4.0.4-9) ...
 Processing triggers for sgml-base (1.31+nmu1) ...
 Setting up polkitd (126-2) ...
-Creating group 'polkitd' with GID 989.
-Creating user 'polkitd' (User for polkitd) with UID 989 and GID 989.
+Creating group 'polkitd' with GID 989.
+
+Creating user 'polkitd' (User for polkitd) with UID 989 and GID 989.
+
 Setting up rtkit (0.13-5.1) ...
 Installing grim
 
@@ -6253,7 +6478,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 grim amd64 1.4.0+ds-2+b1 [15.7 kB]
 Fetched 15.7 kB in 0s (140 kB/s)
 Selecting previously unselected package grim.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 92168 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 92168 files and directories currently installed.)
 Preparing to unpack .../grim_1.4.0+ds-2+b1_amd64.deb ...
 Unpacking grim (1.4.0+ds-2+b1) ...
 Setting up grim (1.4.0+ds-2+b1) ...
@@ -6299,7 +6545,28 @@ Get:3 http://deb.debian.org/debian trixie/main amd64 netpbm amd64 2:11.10.02-1 [
 Get:4 http://security.debian.org/debian-security trixie-security/main amd64 imagemagick amd64 8:7.1.1.43+dfsg1-1+deb13u15 [36.8 kB]
 Fetched 3,048 kB in 1s (5,687 kB/s)
 Selecting previously unselected package imagemagick-7.q16.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 92174 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 92174 files and directories currently installed.)
 Preparing to unpack .../imagemagick-7.q16_8%3a7.1.1.43+dfsg1-1+deb13u15_amd64.deb ...
 Unpacking imagemagick-7.q16 (8:7.1.1.43+dfsg1-1+deb13u15) ...
 Selecting previously unselected package imagemagick.
@@ -6366,7 +6633,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 wf-recorder amd64 0.5.0-2 [53.5 kB]
 Fetched 53.5 kB in 0s (118 kB/s)
 Selecting previously unselected package wf-recorder.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 93021 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 93021 files and directories currently installed.)
 Preparing to unpack .../wf-recorder_0.5.0-2_amd64.deb ...
 Unpacking wf-recorder (0.5.0-2) ...
 Setting up wf-recorder (0.5.0-2) ...
@@ -6411,7 +6699,28 @@ Get:11 http://deb.debian.org/debian trixie/main amd64 libgtk-4-bin amd64 4.18.6+
 Get:12 http://deb.debian.org/debian trixie/main amd64 libgtk-4-media-gstreamer amd64 4.18.6+ds-2 [94.1 kB]
 Fetched 11.4 MB in 3s (3,561 kB/s)
 Selecting previously unselected package gstreamer1.0-pipewire:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 93026 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 93026 files and directories currently installed.)
 Preparing to unpack .../00-gstreamer1.0-pipewire_1.4.2-1_amd64.deb ...
 Unpacking gstreamer1.0-pipewire:amd64 (1.4.2-1) ...
 Selecting previously unselected package gstreamer1.0-vaapi:amd64.
@@ -6536,12 +6845,54 @@ Get:35 http://deb.debian.org/debian trixie/main amd64 vulkan-tools amd64 1.4.304
 Preconfiguring packages ...
 Fetched 5,006 kB in 2s (3,086 kB/s)
 Selecting previously unselected package libsigsegv2:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 93382 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 93382 files and directories currently installed.)
 Preparing to unpack .../libsigsegv2_2.14-1+b2_amd64.deb ...
 Unpacking libsigsegv2:amd64 (2.14-1+b2) ...
 Setting up libsigsegv2:amd64 (2.14-1+b2) ...
 Selecting previously unselected package gawk.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 93392 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 93392 files and directories currently installed.)
 Preparing to unpack .../00-gawk_1%3a5.2.1-2+b1_amd64.deb ...
 Unpacking gawk (1:5.2.1-2+b1) ...
 Selecting previously unselected package libsctp1:amd64.
@@ -6665,7 +7016,8 @@ Setting up libbytesize-common (2.11-2) ...
 Setting up libblockdev-utils3:amd64 (3.3.0-2.1) ...
 Setting up lsscsi (0.32-2) ...
 Setting up lm-sensors (1:3.6.2-2) ...
-Created symlink '/etc/systemd/system/multi-user.target.wants/lm-sensors.service' → '/usr/lib/systemd/system/lm-sensors.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/lm-sensors.service' → '/usr/lib/systemd/system/lm-sensors.service'.
+
 Setting up libblockdev-nvme3:amd64 (3.3.0-2.1) ...
 Setting up libblockdev-fs3:amd64 (3.3.0-2.1) ...
 Setting up libaio1t64:amd64 (0.3.113-8+b1) ...
@@ -6685,7 +7037,8 @@ Setting up libblockdev-part3:amd64 (3.3.0-2.1) ...
 Setting up mesa-utils (9.0.0-2+b2) ...
 Setting up libiperf0:amd64 (3.18-2+deb13u2) ...
 Setting up udisks2 (2.10.1-12.1+deb13u2) ...
-Created symlink '/etc/systemd/system/graphical.target.wants/udisks2.service' → '/usr/lib/systemd/system/udisks2.service'.
+Created symlink '/etc/systemd/system/graphical.target.wants/udisks2.service' → '/usr/lib/systemd/system/udisks2.service'.
+
 Setting up iperf3 (3.18-2+deb13u2) ...
 Processing triggers for man-db (2.13.1-1) ...
 Processing triggers for dbus (1.16.6-0+deb13u1) ...
@@ -6756,7 +7109,28 @@ Get:31 http://deb.debian.org/debian trixie/main amd64 usb-modeswitch-data all 20
 Get:32 http://deb.debian.org/debian trixie/main amd64 usb-modeswitch amd64 2.6.1-4+b2 [51.0 kB]
 Fetched 12.2 MB in 2s (6,540 kB/s)
 Selecting previously unselected package bolt.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 94163 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 94163 files and directories currently installed.)
 Preparing to unpack .../00-bolt_0.9.8-1_amd64.deb ...
 Unpacking bolt (0.9.8-1) ...
 Selecting previously unselected package libftdi1-2:amd64.
@@ -6860,7 +7234,8 @@ Setting up libftdi1-2:amd64 (1.5-10) ...
 Setting up libflashrom1:amd64 (1.4.0-3) ...
 Setting up libqrtr-glib0:amd64 (1.2.2-1+b2) ...
 Setting up hardinfo2 (2.2.10-1) ...
-Created symlink '/etc/systemd/system/basic.target.wants/hardinfo2.service' → '/usr/lib/systemd/system/hardinfo2.service'.
+Created symlink '/etc/systemd/system/basic.target.wants/hardinfo2.service' → '/usr/lib/systemd/system/hardinfo2.service'.
+
 Setting up libtss2-sys1t64:amd64 (4.1.3-1.2) ...
 Setting up usb-modeswitch-data (20191128-7) ...
 Setting up libtss2-tcti-device0t64:amd64 (4.1.3-1.2) ...
@@ -6884,13 +7259,18 @@ Setting up libmbim-utils (1.32.0-1) ...
 Setting up libqmi-glib5:amd64 (1.36.0-1) ...
 Setting up libqmi-proxy (1.36.0-1) ...
 Setting up modemmanager (1.24.0-1+deb13u1) ...
-Created symlink '/etc/systemd/system/dbus-org.freedesktop.ModemManager1.service' → '/usr/lib/systemd/system/ModemManager.service'.
-Created symlink '/etc/systemd/system/multi-user.target.wants/ModemManager.service' → '/usr/lib/systemd/system/ModemManager.service'.
+Created symlink '/etc/systemd/system/dbus-org.freedesktop.ModemManager1.service' → '/usr/lib/systemd/system/ModemManager.service'.
+
+Created symlink '/etc/systemd/system/multi-user.target.wants/ModemManager.service' → '/usr/lib/systemd/system/ModemManager.service'.
+
 Setting up libqmi-utils (1.36.0-1) ...
 Setting up fwupd (2.0.20-1~deb13u1) ...
-Creating group 'fwupd-refresh' with GID 988.
-Creating user 'fwupd-refresh' (Firmware update daemon) with UID 988 and GID 988.
-Created symlink '/etc/systemd/system/timers.target.wants/fwupd-refresh.timer' → '/usr/lib/systemd/system/fwupd-refresh.timer'.
+Creating group 'fwupd-refresh' with GID 988.
+
+Creating user 'fwupd-refresh' (Firmware update daemon) with UID 988 and GID 988.
+
+Created symlink '/etc/systemd/system/timers.target.wants/fwupd-refresh.timer' → '/usr/lib/systemd/system/fwupd-refresh.timer'.
+
 fwupd-refresh.service is a disabled or a static unit, not starting it.
 fwupd.service is a disabled or a static unit, not starting it.
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
@@ -6919,7 +7299,28 @@ Get:1 http://deb.debian.org/debian trixie/main amd64 python3-psutil amd64 7.0.0-
 Get:2 http://deb.debian.org/debian trixie/main amd64 trash-cli all 0.24.5.26-0.3 [52.8 kB]
 Fetched 273 kB in 0s (1,509 kB/s)
 Selecting previously unselected package python3-psutil.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 94850 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 94850 files and directories currently installed.)
 Preparing to unpack .../python3-psutil_7.0.0-2_amd64.deb ...
 Unpacking python3-psutil (7.0.0-2) ...
 Selecting previously unselected package trash-cli.
@@ -6949,7 +7350,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 wdiff amd64 1.2.2-9 [122 kB]
 Fetched 122 kB in 0s (1,037 kB/s)
 Selecting previously unselected package wdiff.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 95124 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 95124 files and directories currently installed.)
 Preparing to unpack .../wdiff_1.2.2-9_amd64.deb ...
 Unpacking wdiff (1.2.2-9) ...
 Setting up wdiff (1.2.2-9) ...
@@ -6972,7 +7394,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 colordiff all 1.0.21-1 [17.4 kB]
 Fetched 17.4 kB in 0s (203 kB/s)
 Selecting previously unselected package colordiff.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 95204 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 95204 files and directories currently installed.)
 Preparing to unpack .../colordiff_1.0.21-1_all.deb ...
 Unpacking colordiff (1.0.21-1) ...
 Setting up colordiff (1.0.21-1) ...
@@ -7012,7 +7455,28 @@ Get:9 http://deb.debian.org/debian trixie/main amd64 rmlint amd64 2.10.2-0.2 [16
 Get:10 http://deb.debian.org/debian trixie/main amd64 rmlint-gui all 2.10.2-0.2 [97.7 kB]
 Fetched 975 kB in 0s (3,253 kB/s)
 Selecting previously unselected package libgtksourceview-3.0-common.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 95219 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 95219 files and directories currently installed.)
 Preparing to unpack .../0-libgtksourceview-3.0-common_3.24.11-3_all.deb ...
 Unpacking libgtksourceview-3.0-common (3.24.11-3) ...
 Selecting previously unselected package libgtksourceview-3.0-1:amd64.
@@ -7074,7 +7538,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 tree amd64 2.2.1-1 [59.4 kB]
 Fetched 59.4 kB in 5s (11.3 kB/s)
 Selecting previously unselected package tree.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 95561 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 95561 files and directories currently installed.)
 Preparing to unpack .../tree_2.2.1-1_amd64.deb ...
 Unpacking tree (2.2.1-1) ...
 Setting up tree (2.2.1-1) ...
@@ -7097,7 +7582,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 lnav amd64 0.12.4-1+deb13u1 [3,902 kB]
 Fetched 3,902 kB in 5s (833 kB/s)
 Selecting previously unselected package lnav.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 95569 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 95569 files and directories currently installed.)
 Preparing to unpack .../lnav_0.12.4-1+deb13u1_amd64.deb ...
 Unpacking lnav (0.12.4-1+deb13u1) ...
 Setting up lnav (0.12.4-1+deb13u1) ...
@@ -7138,7 +7644,28 @@ Get:10 http://deb.debian.org/debian trixie/main amd64 valgrind amd64 1:3.24.0-3 
 Preconfiguring packages ...
 Fetched 27.6 MB in 5s (5,409 kB/s)
 Selecting previously unselected package libdebuginfod-common.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 95577 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 95577 files and directories currently installed.)
 Preparing to unpack .../0-libdebuginfod-common_0.192-4_all.deb ...
 Unpacking libdebuginfod-common (0.192-4) ...
 Selecting previously unselected package libdw1t64:amd64.
@@ -7232,7 +7759,28 @@ Get:5 http://deb.debian.org/debian trixie/main amd64 libayatana-appindicator3-1 
 Get:6 https://deb.beekeeperstudio.io stable/main amd64 beekeeper-studio amd64 6.3.5 [275 MB]
 Fetched 275 MB in 34s (8,077 kB/s)
 Selecting previously unselected package beekeeper-studio.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 96775 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 96775 files and directories currently installed.)
 Preparing to unpack .../0-beekeeper-studio_6.3.5_amd64.deb ...
 Unpacking beekeeper-studio (6.3.5) ...
 Selecting previously unselected package libayatana-ido3-0.4-0:amd64.
@@ -7277,7 +7825,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 dunst amd64 1.12.2-1 [138 kB]
 Fetched 138 kB in 0s (837 kB/s)
 Selecting previously unselected package dunst.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 98031 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 98031 files and directories currently installed.)
 Preparing to unpack .../dunst_1.12.2-1_amd64.deb ...
 Unpacking dunst (1.12.2-1) ...
 Setting up dunst (1.12.2-1) ...
@@ -7300,7 +7869,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 libnotify-bin amd64 0.8.6-1 [12.8 kB]
 Fetched 12.8 kB in 0s (140 kB/s)
 Selecting previously unselected package libnotify-bin.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 98055 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 98055 files and directories currently installed.)
 Preparing to unpack .../libnotify-bin_0.8.6-1_amd64.deb ...
 Unpacking libnotify-bin (0.8.6-1) ...
 Setting up libnotify-bin (0.8.6-1) ...
@@ -7333,7 +7923,28 @@ Get:4 http://deb.debian.org/debian trixie/main amd64 libqt5concurrent5t64 amd64 
 Get:5 http://deb.debian.org/debian trixie/main amd64 keepassxc-full amd64 2.7.10+dfsg1-1 [8,336 kB]
 Fetched 10.8 MB in 2s (6,892 kB/s)
 Selecting previously unselected package fonts-font-awesome.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 98061 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 98061 files and directories currently installed.)
 Preparing to unpack .../fonts-font-awesome_5.0.10+really4.7.0~dfsg-4.1_all.deb ...
 Unpacking fonts-font-awesome (5.0.10+really4.7.0~dfsg-4.1) ...
 Selecting previously unselected package libtspi1.
@@ -7578,7 +8189,28 @@ Get:124 http://deb.debian.org/debian trixie/main amd64 xwayland amd64 2:24.1.6-1
 Preconfiguring packages ...
 Fetched 76.9 MB in 10s (7,453 kB/s)
 Selecting previously unselected package libopeniscsiusr.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 98219 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 98219 files and directories currently installed.)
 Preparing to unpack .../000-libopeniscsiusr_2.1.11-1+deb13u2_amd64.deb ...
 Unpacking libopeniscsiusr (2.1.11-1+deb13u2) ...
 Selecting previously unselected package libisns0t64:amd64.
@@ -8002,7 +8634,8 @@ Setting up qemu-system-data (1:10.0.13+ds-0+deb13u1) ...
 Setting up bridge-utils (1.7.1-4+b1) ...
 Setting up seabios (1.16.3-2) ...
 Setting up systemd-container (257.13-1~deb13u1) ...
-Created symlink '/etc/systemd/system/multi-user.target.wants/machines.target' → '/usr/lib/systemd/system/machines.target'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/machines.target' → '/usr/lib/systemd/system/machines.target'.
+
 Setting up libslirp0:amd64 (4.8.0-1+deb13u1) ...
 Setting up libblkio1:amd64 (1.5.0-2) ...
 Setting up libisofs6t64:amd64 (1.5.6.pl01-1.1+b1) ...
@@ -8034,9 +8667,12 @@ Setting up gnutls-bin (3.8.9-3+deb13u4) ...
 Setting up qemu-system-common (1:10.0.13+ds-0+deb13u1) ...
 Setting up swtpm-libs:amd64 (0.7.1-1.5) ...
 Setting up open-iscsi (2.1.11-1+deb13u2) ...
-Created symlink '/etc/systemd/system/sockets.target.wants/iscsid.socket' → '/usr/lib/systemd/system/iscsid.socket'.
-Created symlink '/etc/systemd/system/iscsi.service' → '/usr/lib/systemd/system/open-iscsi.service'.
-Created symlink '/etc/systemd/system/sysinit.target.wants/open-iscsi.service' → '/usr/lib/systemd/system/open-iscsi.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/iscsid.socket' → '/usr/lib/systemd/system/iscsid.socket'.
+
+Created symlink '/etc/systemd/system/iscsi.service' → '/usr/lib/systemd/system/open-iscsi.service'.
+
+Created symlink '/etc/systemd/system/sysinit.target.wants/open-iscsi.service' → '/usr/lib/systemd/system/open-iscsi.service'.
+
 Setting up libnl-route-3-200:amd64 (3.7.0-2) ...
 Setting up libosinfo-1.0-0:amd64 (1.12.0-2) ...
 Setting up libnss-mymachines:amd64 (257.13-1~deb13u1) ...
@@ -8050,9 +8686,12 @@ Setting up libvirt-daemon-log (11.3.0-3+deb13u3) ...
 Removing 'diversion of /lib/systemd/system/virtlogd-admin.socket to /lib/systemd/system/virtlogd-admin.socket.usr-is-merged by libvirt-daemon-log'
 Removing 'diversion of /lib/systemd/system/virtlogd.service to /lib/systemd/system/virtlogd.service.usr-is-merged by libvirt-daemon-log'
 Removing 'diversion of /lib/systemd/system/virtlogd.socket to /lib/systemd/system/virtlogd.socket.usr-is-merged by libvirt-daemon-log'
-Created symlink '/etc/systemd/system/sockets.target.wants/virtlogd-admin.socket' → '/usr/lib/systemd/system/virtlogd-admin.socket'.
-Created symlink '/etc/systemd/system/sockets.target.wants/virtlogd.socket' → '/usr/lib/systemd/system/virtlogd.socket'.
-Created symlink '/etc/systemd/system/multi-user.target.wants/virtlogd.service' → '/usr/lib/systemd/system/virtlogd.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/virtlogd-admin.socket' → '/usr/lib/systemd/system/virtlogd-admin.socket'.
+
+Created symlink '/etc/systemd/system/sockets.target.wants/virtlogd.socket' → '/usr/lib/systemd/system/virtlogd.socket'.
+
+Created symlink '/etc/systemd/system/multi-user.target.wants/virtlogd.service' → '/usr/lib/systemd/system/virtlogd.service'.
+
 Setting up libibverbs1:amd64 (56.1-1) ...
 Setting up ibverbs-providers:amd64 (56.1-1) ...
 Setting up iptables (1.8.11-2) ...
@@ -8068,7 +8707,8 @@ Setting up dnsmasq-base (2.91-1+deb13u2) ...
 Setting up libvirt-daemon-common (11.3.0-3+deb13u3) ...
 Removing 'diversion of /lib/systemd/system/libvirt-guests.service to /lib/systemd/system/libvirt-guests.service.usr-is-merged by libvirt-daemon-common'
 Removing 'diversion of /lib/systemd/system/virt-guest-shutdown.target to /lib/systemd/system/virt-guest-shutdown.target.usr-is-merged by libvirt-daemon-common'
-Created symlink '/etc/systemd/system/multi-user.target.wants/libvirt-guests.service' → '/usr/lib/systemd/system/libvirt-guests.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/libvirt-guests.service' → '/usr/lib/systemd/system/libvirt-guests.service'.
+
 Setting up virt-install (1:5.0.0-5+deb13u1) ...
 Setting up swtpm-tools (0.7.1-1.5) ...
 Setting up libvirt-l10n (11.3.0-3+deb13u3) ...
@@ -8077,9 +8717,12 @@ Setting up libvirt-daemon-lock (11.3.0-3+deb13u3) ...
 Removing 'diversion of /lib/systemd/system/virtlockd-admin.socket to /lib/systemd/system/virtlockd-admin.socket.usr-is-merged by libvirt-daemon-lock'
 Removing 'diversion of /lib/systemd/system/virtlockd.service to /lib/systemd/system/virtlockd.service.usr-is-merged by libvirt-daemon-lock'
 Removing 'diversion of /lib/systemd/system/virtlockd.socket to /lib/systemd/system/virtlockd.socket.usr-is-merged by libvirt-daemon-lock'
-Created symlink '/etc/systemd/system/sockets.target.wants/virtlockd-admin.socket' → '/usr/lib/systemd/system/virtlockd-admin.socket'.
-Created symlink '/etc/systemd/system/sockets.target.wants/virtlockd.socket' → '/usr/lib/systemd/system/virtlockd.socket'.
-Created symlink '/etc/systemd/system/multi-user.target.wants/virtlockd.service' → '/usr/lib/systemd/system/virtlockd.service'.
+Created symlink '/etc/systemd/system/sockets.target.wants/virtlockd-admin.socket' → '/usr/lib/systemd/system/virtlockd-admin.socket'.
+
+Created symlink '/etc/systemd/system/sockets.target.wants/virtlockd.socket' → '/usr/lib/systemd/system/virtlockd.socket'.
+
+Created symlink '/etc/systemd/system/multi-user.target.wants/virtlockd.service' → '/usr/lib/systemd/system/virtlockd.service'.
+
 Setting up libvirt-daemon-plugin-lockd (11.3.0-3+deb13u3) ...
 Setting up librdmacm1t64:amd64 (56.1-1) ...
 Setting up libiscsi7:amd64 (1.20.0-4) ...
@@ -8090,10 +8733,14 @@ Removing 'diversion of /lib/systemd/system/libvirtd-tcp.socket to /lib/systemd/s
 Removing 'diversion of /lib/systemd/system/libvirtd-tls.socket to /lib/systemd/system/libvirtd-tls.socket.usr-is-merged by libvirt-daemon'
 Removing 'diversion of /lib/systemd/system/libvirtd.service to /lib/systemd/system/libvirtd.service.usr-is-merged by libvirt-daemon'
 Removing 'diversion of /lib/systemd/system/libvirtd.socket to /lib/systemd/system/libvirtd.socket.usr-is-merged by libvirt-daemon'
-Created symlink '/etc/systemd/system/multi-user.target.wants/libvirtd.service' → '/usr/lib/systemd/system/libvirtd.service'.
-Created symlink '/etc/systemd/system/sockets.target.wants/libvirtd.socket' → '/usr/lib/systemd/system/libvirtd.socket'.
-Created symlink '/etc/systemd/system/sockets.target.wants/libvirtd-ro.socket' → '/usr/lib/systemd/system/libvirtd-ro.socket'.
-Created symlink '/etc/systemd/system/sockets.target.wants/libvirtd-admin.socket' → '/usr/lib/systemd/system/libvirtd-admin.socket'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/libvirtd.service' → '/usr/lib/systemd/system/libvirtd.service'.
+
+Created symlink '/etc/systemd/system/sockets.target.wants/libvirtd.socket' → '/usr/lib/systemd/system/libvirtd.socket'.
+
+Created symlink '/etc/systemd/system/sockets.target.wants/libvirtd-ro.socket' → '/usr/lib/systemd/system/libvirtd-ro.socket'.
+
+Created symlink '/etc/systemd/system/sockets.target.wants/libvirtd-admin.socket' → '/usr/lib/systemd/system/libvirtd-admin.socket'.
+
 Setting up librados2 (18.2.7+ds-1+deb13u1) ...
 Setting up libvirt-daemon-driver-nwfilter (11.3.0-3+deb13u3) ...
 Setting up virtinst (1:5.0.0-5+deb13u1) ...
@@ -8118,12 +8765,16 @@ Setting up qemu-system-modules-spice (1:10.0.13+ds-0+deb13u1) ...
 Setting up libvirt-daemon-system (11.3.0-3+deb13u3) ...
 Setting up liblvm2cmd2.03:amd64 (2.03.31-2) ...
 Setting up dmeventd (2:1.02.205-2) ...
-Created symlink '/etc/systemd/system/sockets.target.wants/dm-event.socket' → '/usr/lib/systemd/system/dm-event.socket'.
+Created symlink '/etc/systemd/system/sockets.target.wants/dm-event.socket' → '/usr/lib/systemd/system/dm-event.socket'.
+
 dm-event.service is a disabled or a static unit, not starting it.
 Setting up lvm2 (2.03.31-2) ...
-Created symlink '/etc/systemd/system/sysinit.target.wants/blk-availability.service' → '/usr/lib/systemd/system/blk-availability.service'.
-Created symlink '/etc/systemd/system/sysinit.target.wants/lvm2-monitor.service' → '/usr/lib/systemd/system/lvm2-monitor.service'.
-Created symlink '/etc/systemd/system/sysinit.target.wants/lvm2-lvmpolld.socket' → '/usr/lib/systemd/system/lvm2-lvmpolld.socket'.
+Created symlink '/etc/systemd/system/sysinit.target.wants/blk-availability.service' → '/usr/lib/systemd/system/blk-availability.service'.
+
+Created symlink '/etc/systemd/system/sysinit.target.wants/lvm2-monitor.service' → '/usr/lib/systemd/system/lvm2-monitor.service'.
+
+Created symlink '/etc/systemd/system/sysinit.target.wants/lvm2-lvmpolld.socket' → '/usr/lib/systemd/system/lvm2-lvmpolld.socket'.
+
 Setting up libvirt-daemon-driver-storage-logical (11.3.0-3+deb13u3) ...
 Processing triggers for initramfs-tools (0.148.4) ...
 update-initramfs: Generating /boot/initrd.img-6.12.122+deb13-amd64
@@ -8180,7 +8831,28 @@ Get:2 http://security.debian.org/debian-security trixie-security/main amd64 libs
 Get:3 http://security.debian.org/debian-security trixie-security/main amd64 uidmap amd64 1:4.17.5-0+deb13u1 [193 kB]
 Fetched 1,469 kB in 0s (4,085 kB/s)
 Selecting previously unselected package libsubid5:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 102694 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 102694 files and directories currently installed.)
 Preparing to unpack .../libsubid5_1%3a4.17.5-0+deb13u1_amd64.deb ...
 Unpacking libsubid5:amd64 (1:4.17.5-0+deb13u1) ...
 Selecting previously unselected package uidmap.
@@ -8234,7 +8906,28 @@ Get:12 http://deb.debian.org/debian trixie/main amd64 pipewire-audio all 1.4.2-1
 Get:13 http://deb.debian.org/debian trixie/main amd64 pulsemixer all 1.5.1-1.1 [22.6 kB]
 Fetched 2,738 kB in 1s (3,057 kB/s)
 Selecting previously unselected package libbluetooth3:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 102723 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 102723 files and directories currently installed.)
 Preparing to unpack .../00-libbluetooth3_5.82-1.1_amd64.deb ...
 Unpacking libbluetooth3:amd64 (5.82-1.1) ...
 Selecting previously unselected package libsigc++-3.0-0:amd64.
@@ -8314,7 +9007,28 @@ Get:2 http://deb.debian.org/debian trixie/main amd64 mpv-mpris amd64 0.7.1-1+b1 
 Get:3 http://deb.debian.org/debian trixie/main amd64 playerctl amd64 2.4.1-3 [36.1 kB]
 Fetched 104 kB in 1s (89.2 kB/s)
 Selecting previously unselected package libplayerctl2:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 102886 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 102886 files and directories currently installed.)
 Preparing to unpack .../libplayerctl2_2.4.1-3_amd64.deb ...
 Unpacking libplayerctl2:amd64 (2.4.1-3) ...
 Selecting previously unselected package mpv-mpris.
@@ -8394,7 +9108,28 @@ Get:29 http://deb.debian.org/debian trixie/main amd64 ppp amd64 2.5.2-1+1 [344 k
 Get:30 http://deb.debian.org/debian trixie/main amd64 wireless-regdb all 2026.09.03-1~deb13u1 [12.5 kB]
 Fetched 19.6 MB in 3s (5,744 kB/s)
 Selecting previously unselected package libgck-2-2:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 102917 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 102917 files and directories currently installed.)
 Preparing to unpack .../00-libgck-2-2_4.4.0.1-3_amd64.deb ...
 Unpacking libgck-2-2:amd64 (4.4.0.1-3) ...
 Selecting previously unselected package libgcr-4-4:amd64.
@@ -8514,12 +9249,17 @@ which means they are currently configured by ifupdown:
 If you want to manage those interfaces with NetworkManager instead
 remove their configuration from /etc/network/interfaces.
 
-Created symlink '/etc/systemd/system/dbus-org.freedesktop.nm-dispatcher.service' → '/usr/lib/systemd/system/NetworkManager-dispatcher.service'.
-Created symlink '/etc/systemd/system/network-online.target.wants/NetworkManager-wait-online.service' → '/usr/lib/systemd/system/NetworkManager-wait-online.service'.
-Created symlink '/etc/systemd/system/multi-user.target.wants/NetworkManager.service' → '/usr/lib/systemd/system/NetworkManager.service'.
+Created symlink '/etc/systemd/system/dbus-org.freedesktop.nm-dispatcher.service' → '/usr/lib/systemd/system/NetworkManager-dispatcher.service'.
+
+Created symlink '/etc/systemd/system/network-online.target.wants/NetworkManager-wait-online.service' → '/usr/lib/systemd/system/NetworkManager-wait-online.service'.
+
+Created symlink '/etc/systemd/system/multi-user.target.wants/NetworkManager.service' → '/usr/lib/systemd/system/NetworkManager.service'.
+
 Setting up wpasupplicant (2:2.10-24+deb13u2) ...
-Created symlink '/etc/systemd/system/dbus-fi.w1.wpa_supplicant1.service' → '/usr/lib/systemd/system/wpa_supplicant.service'.
-Created symlink '/etc/systemd/system/multi-user.target.wants/wpa_supplicant.service' → '/usr/lib/systemd/system/wpa_supplicant.service'.
+Created symlink '/etc/systemd/system/dbus-fi.w1.wpa_supplicant1.service' → '/usr/lib/systemd/system/wpa_supplicant.service'.
+
+Created symlink '/etc/systemd/system/multi-user.target.wants/wpa_supplicant.service' → '/usr/lib/systemd/system/wpa_supplicant.service'.
+
 Setting up ukui-polkit (1.2.2.2-1.1+b1) ...
 Setting up gcr (3.41.2-3) ...
 Processing triggers for hicolor-icon-theme (0.18-2) ...
@@ -8530,11 +9270,15 @@ Setting up pinentry-gnome3 (1.3.1-2) ...
 Processing triggers for dbus (1.16.6-0+deb13u1) ...
 Processing triggers for shared-mime-info (2.4-5+b2) ...
 Setting up gnome-keyring (48.0-1) ...
-Created symlink '/etc/systemd/user/graphical-session-pre.target.wants/gnome-keyring-daemon.service' → '/usr/lib/systemd/user/gnome-keyring-daemon.service'.
-Created symlink '/etc/systemd/user/sockets.target.wants/gnome-keyring-daemon.socket' → '/usr/lib/systemd/user/gnome-keyring-daemon.socket'.
+Created symlink '/etc/systemd/user/graphical-session-pre.target.wants/gnome-keyring-daemon.service' → '/usr/lib/systemd/user/gnome-keyring-daemon.service'.
+
+Created symlink '/etc/systemd/user/sockets.target.wants/gnome-keyring-daemon.socket' → '/usr/lib/systemd/user/gnome-keyring-daemon.socket'.
+
 Setting up gcr4 (4.4.0.1-3) ...
-Created symlink '/etc/systemd/user/graphical-session-pre.target.wants/gcr-ssh-agent.service' → '/usr/lib/systemd/user/gcr-ssh-agent.service'.
-Created symlink '/etc/systemd/user/sockets.target.wants/gcr-ssh-agent.socket' → '/usr/lib/systemd/user/gcr-ssh-agent.socket'.
+Created symlink '/etc/systemd/user/graphical-session-pre.target.wants/gcr-ssh-agent.service' → '/usr/lib/systemd/user/gcr-ssh-agent.service'.
+
+Created symlink '/etc/systemd/user/sockets.target.wants/gcr-ssh-agent.socket' → '/usr/lib/systemd/user/gcr-ssh-agent.socket'.
+
 Setting up libnma0:amd64 (1.10.6-5) ...
 Setting up nm-connection-editor (1.36.0-3+b1) ...
 Setting up network-manager-applet (1.36.0-3+b1) ...
@@ -8570,7 +9314,28 @@ Get:7 http://deb.debian.org/debian trixie/main amd64 clamdscan amd64 1.4.6+dfsg-
 Preconfiguring packages ...
 Fetched 13.8 MB in 2s (7,236 kB/s)
 Selecting previously unselected package clamav-base.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 110141 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 110141 files and directories currently installed.)
 Preparing to unpack .../0-clamav-base_1.4.6+dfsg-1~deb13u1_all.deb ...
 Unpacking clamav-base (1.4.6+dfsg-1~deb13u1) ...
 Selecting previously unselected package libmspack0t64:amd64.
@@ -8594,12 +9359,17 @@ Unpacking clamdscan (1.4.6+dfsg-1~deb13u1) ...
 Setting up libmspack0t64:amd64 (0.11-1.1+b1) ...
 Setting up libclamav12:amd64 (1.4.6+dfsg-1~deb13u1) ...
 Setting up clamav-base (1.4.6+dfsg-1~deb13u1) ...
-Creating group 'clamav' with GID 987.
-Creating user 'clamav' (n/a) with UID 987 and GID 987.
+Creating group 'clamav' with GID 987.
+
+Creating user 'clamav' (n/a) with UID 987 and GID 987.
+
 Setting up clamav-freshclam (1.4.6+dfsg-1~deb13u1) ...
-Created symlink '/etc/systemd/system/multi-user.target.wants/clamav-freshclam-once.service' → '/usr/lib/systemd/system/clamav-freshclam-once.service'.
-Created symlink '/etc/systemd/system/timers.target.wants/clamav-freshclam-once.timer' → '/usr/lib/systemd/system/clamav-freshclam-once.timer'.
-Created symlink '/etc/systemd/system/multi-user.target.wants/clamav-freshclam.service' → '/usr/lib/systemd/system/clamav-freshclam.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/clamav-freshclam-once.service' → '/usr/lib/systemd/system/clamav-freshclam-once.service'.
+
+Created symlink '/etc/systemd/system/timers.target.wants/clamav-freshclam-once.timer' → '/usr/lib/systemd/system/clamav-freshclam-once.timer'.
+
+Created symlink '/etc/systemd/system/multi-user.target.wants/clamav-freshclam.service' → '/usr/lib/systemd/system/clamav-freshclam.service'.
+
 Setting up clamdscan (1.4.6+dfsg-1~deb13u1) ...
 Setting up clamav-daemon (1.4.6+dfsg-1~deb13u1) ...
 Setting up clamav (1.4.6+dfsg-1~deb13u1) ...
@@ -8634,7 +9404,28 @@ Get:5 http://deb.debian.org/debian trixie/main amd64 ssh all 1:10.0p1-7+deb13u4 
 Preconfiguring packages ...
 Fetched 875 kB in 0s (2,314 kB/s)
 Selecting previously unselected package openssh-sftp-server.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 110257 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 110257 files and directories currently installed.)
 Preparing to unpack .../openssh-sftp-server_1%3a10.0p1-7+deb13u4_amd64.deb ...
 Unpacking openssh-sftp-server (1:10.0p1-7+deb13u4) ...
 Selecting previously unselected package runit-helper.
@@ -8660,14 +9451,21 @@ Creating SSH2 ECDSA key; this may take some time ...
 256 SHA256:V/DwN5tLYV26HsJGw+1xoJAA7/SNVWdR3+QX5eQAlzU root@are-debian-13-vm (ECDSA)
 Creating SSH2 ED25519 key; this may take some time ...
 256 SHA256:4I2moHZ4wSjeJ84+DVnmVj8ykiRCC+kg7vQJe4XiOF8 root@are-debian-13-vm (ED25519)
-Creating user 'sshd' (sshd user) with UID 986 and GID 65534.
-Created symlink '/etc/systemd/system/sshd.service' → '/usr/lib/systemd/system/ssh.service'.
-Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
+Creating user 'sshd' (sshd user) with UID 986 and GID 65534.
+
+Created symlink '/etc/systemd/system/sshd.service' → '/usr/lib/systemd/system/ssh.service'.
+
+Created symlink '/etc/systemd/system/multi-user.target.wants/ssh.service' → '/usr/lib/systemd/system/ssh.service'.
+
 ssh.socket is a disabled or a static unit, not starting it.
-Created symlink '/etc/systemd/system/ssh.service.wants/sshd-keygen.service' → '/usr/lib/systemd/system/sshd-keygen.service'.
-Created symlink '/etc/systemd/system/sshd.service.wants/sshd-keygen.service' → '/usr/lib/systemd/system/sshd-keygen.service'.
-Created symlink '/etc/systemd/system/sshd@.service.wants/sshd-keygen.service' → '/usr/lib/systemd/system/sshd-keygen.service'.
-Created symlink '/etc/systemd/system/ssh.socket.wants/sshd-keygen.service' → '/usr/lib/systemd/system/sshd-keygen.service'.
+Created symlink '/etc/systemd/system/ssh.service.wants/sshd-keygen.service' → '/usr/lib/systemd/system/sshd-keygen.service'.
+
+Created symlink '/etc/systemd/system/sshd.service.wants/sshd-keygen.service' → '/usr/lib/systemd/system/sshd-keygen.service'.
+
+Created symlink '/etc/systemd/system/sshd@.service.wants/sshd-keygen.service' → '/usr/lib/systemd/system/sshd-keygen.service'.
+
+Created symlink '/etc/systemd/system/ssh.socket.wants/sshd-keygen.service' → '/usr/lib/systemd/system/sshd-keygen.service'.
+
 Setting up ssh (1:10.0p1-7+deb13u4) ...
 Processing triggers for man-db (2.13.1-1) ...
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
@@ -8689,7 +9487,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 btop amd64 1.3.2-0.1 [535 kB]
 Fetched 535 kB in 0s (3,177 kB/s)
 Selecting previously unselected package btop.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 110329 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 110329 files and directories currently installed.)
 Preparing to unpack .../btop_1.3.2-0.1_amd64.deb ...
 Unpacking btop (1.3.2-0.1) ...
 Setting up btop (1.3.2-0.1) ...
@@ -8742,7 +9561,28 @@ Get:15 http://deb.debian.org/debian trixie/main amd64 python3-pycriu all 4.1.1-1
 Get:16 http://security.debian.org/debian-security trixie-security/main amd64 needrestart all 3.11-1.1~deb13u2 [69.0 kB]
 Fetched 81.1 MB in 10s (8,385 kB/s)
 Selecting previously unselected package runc.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 110370 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 110370 files and directories currently installed.)
 Preparing to unpack .../00-runc_1.1.15+ds1-2+deb13u1_amd64.deb ...
 Unpacking runc (1.1.15+ds1-2+deb13u1) ...
 Selecting previously unselected package containerd.
@@ -8801,14 +9641,17 @@ Setting up criu (4.1.1-1) ...
 Setting up libterm-readkey-perl (2.38-2+b4) ...
 Setting up python3-protobuf (3.21.12-11+deb13u1) ...
 Setting up containerd (1.7.24~ds1-6+deb13u2) ...
-Created symlink '/etc/systemd/system/multi-user.target.wants/containerd.service' → '/usr/lib/systemd/system/containerd.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/containerd.service' → '/usr/lib/systemd/system/containerd.service'.
+
 Setting up docker-buildx (0.13.1+ds1-3) ...
 Setting up libsort-naturally-perl (1.03-4) ...
 Setting up needrestart (3.11-1.1~deb13u2) ...
 Setting up python3-pycriu (4.1.1-1) ...
 Setting up docker.io (26.1.5+dfsg1-9+deb13u1+b1) ...
-Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
-Created symlink '/etc/systemd/system/sockets.target.wants/docker.socket' → '/usr/lib/systemd/system/docker.socket'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/docker.service' → '/usr/lib/systemd/system/docker.service'.
+
+Created symlink '/etc/systemd/system/sockets.target.wants/docker.socket' → '/usr/lib/systemd/system/docker.socket'.
+
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
 Processing triggers for man-db (2.13.1-1) ...
 Installing strace
@@ -8833,7 +9676,28 @@ Get:1 http://deb.debian.org/debian trixie/main amd64 libunwind8 amd64 1.8.1-0.1 
 Get:2 http://deb.debian.org/debian trixie/main amd64 strace amd64 6.13+ds-1 [1,423 kB]
 Fetched 1,479 kB in 0s (4,105 kB/s)
 Selecting previously unselected package libunwind8:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 111056 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 111056 files and directories currently installed.)
 Preparing to unpack .../libunwind8_1.8.1-0.1_amd64.deb ...
 Unpacking libunwind8:amd64 (1.8.1-0.1) ...
 Selecting previously unselected package strace.
@@ -8861,7 +9725,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 fzf amd64 0.60.3-1+b2 [1,474 kB]
 Fetched 1,474 kB in 0s (5,103 kB/s)
 Selecting previously unselected package fzf.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 111079 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 111079 files and directories currently installed.)
 Preparing to unpack .../fzf_0.60.3-1+b2_amd64.deb ...
 Unpacking fzf (0.60.3-1+b2) ...
 Setting up fzf (0.60.3-1+b2) ...
@@ -8901,7 +9786,28 @@ Get:10 http://deb.debian.org/debian trixie/main amd64 libvirt-glib-1.0-data all 
 Get:11 http://deb.debian.org/debian trixie/main amd64 virt-viewer amd64 11.0-3+b1 [233 kB]
 Fetched 1,060 kB in 0s (3,045 kB/s)
 Selecting previously unselected package libgvnc-1.0-0:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 111101 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 111101 files and directories currently installed.)
 Preparing to unpack .../00-libgvnc-1.0-0_1.5.0-1_amd64.deb ...
 Unpacking libgvnc-1.0-0:amd64 (1.5.0-1) ...
 Selecting previously unselected package libgtk-vnc-2.0-0:amd64.
@@ -9766,7 +10672,28 @@ Get:396 http://deb.debian.org/debian trixie/main amd64 nodejs-doc all 20.19.2+df
 Get:397 http://deb.debian.org/debian trixie/main amd64 npm all 9.2.0~ds1-3 [669 kB]
 Fetched 35.8 MB in 7s (5,015 kB/s)
 Selecting previously unselected package node-fast-deep-equal.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 111270 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 111270 files and directories currently installed.)
 Preparing to unpack .../000-node-fast-deep-equal_3.1.3-3_all.deb ...
 Unpacking node-fast-deep-equal (3.1.3-3) ...
 Selecting previously unselected package node-json-schema-traverse.
@@ -11385,7 +12312,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 yad amd64 0.40.0-1.1 [168 kB]
 Fetched 168 kB in 0s (1,112 kB/s)
 Selecting previously unselected package yad.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 142956 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 142956 files and directories currently installed.)
 Preparing to unpack .../yad_0.40.0-1.1_amd64.deb ...
 Unpacking yad (0.40.0-1.1) ...
 Setting up yad (0.40.0-1.1) ...
@@ -11412,7 +12360,28 @@ Summary:
 Get:1 http://security.debian.org/debian-security trixie-security/main amd64 ffmpeg amd64 7:7.1.6-0+deb13u1 [2,032 kB]
 Fetched 2,032 kB in 0s (5,937 kB/s)
 Selecting previously unselected package ffmpeg.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 142979 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 142979 files and directories currently installed.)
 Preparing to unpack .../ffmpeg_7%3a7.1.6-0+deb13u1_amd64.deb ...
 Unpacking ffmpeg (7:7.1.6-0+deb13u1) ...
 Setting up ffmpeg (7:7.1.6-0+deb13u1) ...
@@ -11435,7 +12404,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 ncdu amd64 1.22-1 [51.5 kB]
 Fetched 51.5 kB in 0s (493 kB/s)
 Selecting previously unselected package ncdu.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 143014 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 143014 files and directories currently installed.)
 Preparing to unpack .../archives/ncdu_1.22-1_amd64.deb ...
 Unpacking ncdu (1.22-1) ...
 Setting up ncdu (1.22-1) ...
@@ -11458,7 +12448,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 bat amd64 0.25.0-2+b2 [2,339 kB]
 Fetched 2,339 kB in 0s (6,338 kB/s)
 Selecting previously unselected package bat.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 143020 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 143020 files and directories currently installed.)
 Preparing to unpack .../bat_0.25.0-2+b2_amd64.deb ...
 Unpacking bat (0.25.0-2+b2) ...
 Setting up bat (0.25.0-2+b2) ...
@@ -11491,7 +12502,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 ripgrep amd64 14.1.1-1+b4 [1,434 kB]
 Fetched 1,434 kB in 0s (5,384 kB/s)
 Selecting previously unselected package ripgrep.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 143032 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 143032 files and directories currently installed.)
 Preparing to unpack .../ripgrep_14.1.1-1+b4_amd64.deb ...
 Unpacking ripgrep (14.1.1-1+b4) ...
 Setting up ripgrep (14.1.1-1+b4) ...
@@ -11518,7 +12550,28 @@ Get:1 http://deb.debian.org/debian trixie/main amd64 libpcre2-posix3 amd64 10.46
 Get:2 http://deb.debian.org/debian trixie/main amd64 tig amd64 2.5.8-1+b1 [385 kB]
 Fetched 449 kB in 0s (2,291 kB/s)
 Selecting previously unselected package libpcre2-posix3:amd64.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 143043 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 143043 files and directories currently installed.)
 Preparing to unpack .../libpcre2-posix3_10.46-1~deb13u3_amd64.deb ...
 Unpacking libpcre2-posix3:amd64 (10.46-1~deb13u3) ...
 Selecting previously unselected package tig.
@@ -11561,7 +12614,28 @@ Get:8 http://deb.debian.org/debian trixie/main amd64 python3-xlib all 0.33-3 [12
 Get:9 http://deb.debian.org/debian trixie/main amd64 ueberzug amd64 18.3.1-2+b1 [67.3 kB]
 Fetched 2,620 kB in 0s (5,894 kB/s)
 Selecting previously unselected package lf.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 143072 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 143072 files and directories currently installed.)
 Preparing to unpack .../0-lf_34+ds-2+b1_amd64.deb ...
 Unpacking lf (34+ds-2+b1) ...
 Selecting previously unselected package libraqm0:amd64.
@@ -11617,7 +12691,28 @@ Summary:
 Get:1 http://deb.debian.org/debian trixie/main amd64 rustup amd64 1.27.1-3+b1 [2,158 kB]
 Fetched 2,158 kB in 0s (6,243 kB/s)
 Selecting previously unselected package rustup.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 143441 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 143441 files and directories currently installed.)
 Preparing to unpack .../rustup_1.27.1-3+b1_amd64.deb ...
 Unpacking rustup (1.27.1-3+b1) ...
 Setting up rustup (1.27.1-3+b1) ...
@@ -11674,7 +12769,28 @@ Get:10 http://deb.debian.org/debian trixie/main amd64 pkgconf-bin amd64 1.8.1-4 
 Get:11 http://deb.debian.org/debian trixie/main amd64 pkgconf amd64 1.8.1-4 [26.2 kB]
 Fetched 50.1 MB in 6s (8,929 kB/s)
 Selecting previously unselected package golang-1.24-doc.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 143467 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 143467 files and directories currently installed.)
 Preparing to unpack .../00-golang-1.24-doc_1.24.4-1_all.deb ...
 Unpacking golang-1.24-doc (1.24.4-1) ...
 Selecting previously unselected package golang-1.24-src.
@@ -11759,7 +12875,28 @@ Get:11 http://deb.debian.org/debian trixie/main amd64 gir1.2-nm-1.0 amd64 1.52.1
 Get:12 http://deb.debian.org/debian trixie/main amd64 blueman amd64 2.4.4-1 [1,055 kB]
 Fetched 5,740 kB in 1s (6,701 kB/s)
 Selecting previously unselected package bluez.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 159279 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 159279 files and directories currently installed.)
 Preparing to unpack .../00-bluez_5.82-1.1_amd64.deb ...
 Unpacking bluez (5.82-1.1) ...
 Selecting previously unselected package libcamel-1.2-64t64:amd64.
@@ -11798,9 +12935,12 @@ Unpacking blueman (2.4.4-1) ...
 Setting up libcamel-1.2-64t64:amd64 (3.56.2-0+deb13u1) ...
 Setting up libphonenumber8:amd64 (8.13.51+ds-4.2) ...
 Setting up bluez (5.82-1.1) ...
-Created symlink '/etc/systemd/user/default.target.wants/mpris-proxy.service' → '/usr/lib/systemd/user/mpris-proxy.service'.
-Created symlink '/etc/systemd/system/dbus-org.bluez.service' → '/usr/lib/systemd/system/bluetooth.service'.
-Created symlink '/etc/systemd/system/bluetooth.target.wants/bluetooth.service' → '/usr/lib/systemd/system/bluetooth.service'.
+Created symlink '/etc/systemd/user/default.target.wants/mpris-proxy.service' → '/usr/lib/systemd/user/mpris-proxy.service'.
+
+Created symlink '/etc/systemd/system/dbus-org.bluez.service' → '/usr/lib/systemd/system/bluetooth.service'.
+
+Created symlink '/etc/systemd/system/bluetooth.target.wants/bluetooth.service' → '/usr/lib/systemd/system/bluetooth.service'.
+
 Setting up gir1.2-nm-1.0:amd64 (1.52.1-1) ...
 Setting up evolution-data-server-common (3.56.2-0+deb13u1) ...
 Processing triggers for man-db (2.13.1-1) ...
@@ -11814,9 +12954,11 @@ Setting up libebackend-1.2-11t64:amd64 (3.56.2-0+deb13u1) ...
 Setting up libedata-book-1.2-27t64:amd64 (3.56.2-0+deb13u1) ...
 Setting up libebook-1.2-21t64:amd64 (3.56.2-0+deb13u1) ...
 Setting up bluez-obexd (5.82-1.1) ...
-Created symlink '/etc/systemd/user/dbus-org.bluez.obex.service' → '/usr/lib/systemd/user/obex.service'.
+Created symlink '/etc/systemd/user/dbus-org.bluez.obex.service' → '/usr/lib/systemd/user/obex.service'.
+
 Setting up blueman (2.4.4-1) ...
-Created symlink '/etc/systemd/system/multi-user.target.wants/blueman-mechanism.service' → '/usr/lib/systemd/system/blueman-mechanism.service'.
+Created symlink '/etc/systemd/system/multi-user.target.wants/blueman-mechanism.service' → '/usr/lib/systemd/system/blueman-mechanism.service'.
+
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
 Installing Extrepo
 
@@ -11848,7 +12990,28 @@ Get:7 http://deb.debian.org/debian trixie/main amd64 libtypes-serialiser-perl al
 Get:8 http://deb.debian.org/debian trixie/main amd64 libjson-xs-perl amd64 4.040-1~deb13u1 [91.0 kB]
 Fetched 1,671 kB in 0s (5,655 kB/s)
 Selecting previously unselected package libcryptx-perl.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 159997 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 159997 files and directories currently installed.)
 Preparing to unpack .../0-libcryptx-perl_0.085-1+deb13u1_amd64.deb ...
 Unpacking libcryptx-perl (0.085-1+deb13u1) ...
 Selecting previously unselected package libyaml-libyaml-perl.
@@ -11918,7 +13081,28 @@ Get:1 https://brave-browser-apt-release.s3.brave.com stable/main amd64 brave-key
 Get:2 https://brave-browser-apt-release.s3.brave.com stable/main amd64 brave-browser amd64 1.101.67 [160 MB]
 Fetched 160 MB in 19s (8,594 kB/s)
 Selecting previously unselected package brave-keyring.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 161491 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 161491 files and directories currently installed.)
 Preparing to unpack .../brave-keyring_1.20_all.deb ...
 Unpacking brave-keyring (1.20) ...
 Selecting previously unselected package brave-browser.
@@ -11976,7 +13160,28 @@ Summary:
 Get:1 https://repo.vivaldi.com/archive/deb stable/main amd64 vivaldi-stable amd64 8.3.4191.64-1 [143 MB]
 Fetched 143 MB in 17s (8,510 kB/s)
 Selecting previously unselected package vivaldi-stable.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 161957 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 161957 files and directories currently installed.)
 Preparing to unpack .../vivaldi-stable_8.3.4191.64-1_amd64.deb ...
 Unpacking vivaldi-stable (8.3.4191.64-1) ...
 Setting up vivaldi-stable (8.3.4191.64-1) ...
@@ -12022,7 +13227,28 @@ Summary:
 Get:1 https://repo.librewolf.net librewolf/main amd64 librewolf amd64 162.0.1-1 [155 MB]
 Fetched 155 MB in 18s (8,435 kB/s)
 Selecting previously unselected package librewolf.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 163379 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 163379 files and directories currently installed.)
 Preparing to unpack .../librewolf_162.0.1-1_amd64.deb ...
 Unpacking librewolf (162.0.1-1) ...
 Setting up librewolf (162.0.1-1) ...
@@ -12164,7 +13390,28 @@ Get:67 http://deb.debian.org/debian trixie/main amd64 pkg-config amd64 1.8.1-4 [
 Get:68 http://deb.debian.org/debian trixie/main amd64 wayland-protocols all 1.44-1 [125 kB]
 Fetched 24.5 MB in 4s (6,396 kB/s)
 Selecting previously unselected package m4.
-(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 163438 files and directories currently installed.)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 163438 files and directories currently installed.)
 Preparing to unpack .../00-m4_1.4.19-8_amd64.deb ...
 Unpacking m4 (1.4.19-8) ...
 Selecting previously unselected package flex.
