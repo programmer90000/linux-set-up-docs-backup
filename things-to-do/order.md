@@ -1,8 +1,6 @@
 I deleted the VM completely and installed it from scratch on 21st of Dec
 
-I deleted all of the snapshots except for the initial snapshot and ran them on the 22nd of Dec
-
-First, log the output of all of the files and fix any errors. The Rofi app isn't built which means the window switcher won't load
+I deleted all of the snapshots except for the initial snapshot and ran them on the 22nd of Dec
 
 Remove any duplicate commands from the installing-apps.sh file
 
