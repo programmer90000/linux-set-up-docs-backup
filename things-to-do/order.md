@@ -1,8 +1,6 @@
 I deleted the VM completely and installed it from scratch on 21st of Dec
 
-I deleted all of the snapshots except for the initial snapshot and ran them on the 22nd of Dec
-
-Remove any duplicate commands from the installing-apps.sh file
+I deleted all of the snapshots except for the initial snapshot and ran them on the 22nd of Dec
 
 The hibernate power option and suspend power options can't be used on a VM. Make a note of this in the main repo. I will need to test the button after installing Debian on my computer. Make a note that if a VM is running, don't run systemctl suspend on the host either as this can mess up the VM
 
