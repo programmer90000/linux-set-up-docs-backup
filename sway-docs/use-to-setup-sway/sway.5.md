@@ -24,11 +24,6 @@ The following commands cannot be used directly in the configuration file. They a
 
 > Moves the focused container in the direction specified. The optional *px* argument specifies how many pixels to move the container. If unspecified, the default is 10 pixels. Pixels are ignored when moving tiled containers.
 
-**nop** \<comment\>
-
-> A no operation command that can be used to override default behaviour. The optional comment argument is ignored, but logged for debugging purposes.
-
-
 **resize** shrink\|grow width\|height \[\<amount\> \[px\|ppt\]\]
 
 > Resizes the currently focused container by *amount*, specified in pixels or percentage points. If the units are omitted, floating containers are resized in px and tiled containers by ppt. *amount* will default to 10 if omitted.
