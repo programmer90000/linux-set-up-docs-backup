@@ -45,20 +45,6 @@ The following commands cannot be used directly in the configuration file. They a
 > "Sticks" a floating window to the current output so that it shows up on all workspaces.
 
 
-## Config or runtime commands
-
-**for_window** \<criteria\> \<command\>
-
-> Whenever a window that matches *criteria* appears, run list of commands. See **CRITERIA** for more details.
-
-**mode** \<mode\>
-
-> Switches to the specified mode. The default mode is *default*.
-
-**mode** \[--pango_markup\] \<mode\> \<mode-subcommands...\>
-
-> The only valid *mode-subcommands...* are **bindsym**, **bindcode**, **bindswitch**, and **set**. If *--pango_markup* is given, then *mode* will be interpreted as pango markup.
-
 # CRITERIA
 
 A criteria is a string in the form of, for example:
