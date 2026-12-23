@@ -1,76 +1,3 @@
-# NAME
-
-sway - configuration file and commands
-
-# DESCRIPTION
-
-A sway configuration file is a list of sway commands that are executed by sway on startup. These commands usually consist of setting your preferences and setting key bindings. An example config is likely present in /etc/sway/config for you to check out.
-
-Lines in the configuration file might be extended through multiple lines by adding a '\\' character at the end of line. e.g.:
-
-    bindsym Shift+XF86AudioRaiseVolume exec \
-    	pactl set-sink-volume @DEFAULT_SINK@ -1%
-
-Commands can also be given as a block in the form **command { \<subcommands...\>** }. Anything before the opening **{** will be prepended to the lines inside the block. For example:
-
-    output eDP-1 {
-    	background ~/wallpaper.png fill
-    	resolution 1920x1080
-    }
-
-is identical to
-
-    output eDP-1 background ~/wallpaper.png fill
-    output eDP-1 resolution 1920x1080
-
-These commands can be executed in your config file, via **swaymsg**(1), or via the bindsym command.
-
-# COMMAND CONVENTIONS
-
-Commands are split into several arguments using spaces. You can enclose arguments with quotation marks (**"..."** or **'...'**) to add spaces to a single argument. You may also run several commands in order by separating each with **,** or **;**. Criteria is retained across commands separated by **,**, but will be reset (and allow for new criteria, if desired) for commands separated by a **;**.
-
-Throughout the documentation, **\|** is used to distinguish between arguments for which you may only select one. **\[...\]** is used for optional arguments, and **\<...\>** for arguments where you are expected to supply some value.
-
-# COMMANDS
-
-This section only lists general commands. For input and output commands, refer to **sway-input**(5) and **sway-output**(5).
-
-## Config only commands
-
-The following commands may only be used in the configuration file.
-
-**bar** \[\<bar-id\>\] \<bar-subcommands...\>
-
-> For details on bar subcommands, see **sway-bar**(5).
-
-**default_orientation** horizontal\|vertical\|auto
-
-> Sets the default container layout for tiled containers.
-
-**include** \<path\>
-
-> Includes another file from *path*. *path* can be either a full path or a path relative to the parent config, and expands shell syntax (see **wordexp**(3) for details). The same include file can only be included once; subsequent attempts will be ignored.
-
-**swaybg_command** \<command\>
-
-> Executes custom background *command*. Default is *swaybg*. Refer to **sway-output**(5) for more information.
->
-> It can be disabled by setting the command to a single dash: *swaybg_command -*
-
-**swaynag_command** \<command\>
-
-> Executes custom command for *swaynag*. Default is *swaynag*. Additional arguments may be appended to the end. This should only be used to either direct sway to call swaynag from a custom path or to provide additional arguments. This should be placed at the top of the config for the best results.
->
-> It can be disabled by setting the command to a single dash: *swaynag_command -*
-
-**workspace_layout** default\|stacking\|tabbed
-
-> Specifies the initial layout for new containers in an empty workspace.
-
-**xwayland** enable\|disable\|force
-
-> Enables or disables Xwayland support, which allows X11 applications to be used. *enable* will lazily load Xwayland so Xwayland will not be launched until the first client attempts to connect. In some cases, such as slower machines, it may be desirable to have Xwayland started immediately by using *force* instead of *enable*.
-
 ## Runtime only commands
 
 The following commands cannot be used directly in the configuration file. They are expected to be used with **bindsym** or at runtime through **swaymsg**(1).
@@ -425,83 +352,6 @@ The following commands may be used either in the configuration file or at runtim
     		bindgesture pinch:inward+left move left
     		bindgesture pinch:inward+right move right
 
-**client.background** \<color\>
-
-> This command is ignored and is only present for i3 compatibility.
-
-**client.\<class\>** \<border\> \<background\> \<text\> \[\<indicator\> \[\<child_border\>\]\]
-
-> Configures the color of window borders and title bars. The first three colors are required. When omitted *indicator* will use a sane default and *child_border* will use the color set for *background*. Colors may be specified in hex, either as *\#RRGGBB* or *\#RRGGBBAA*.
->
-> The available classes are:
->
-> **client.focused**
->
-> > The window that has focus.
->
-> **client.focused_inactive**
->
-> > The most recently focused view within a container which is not focused.
->
-> **client.focused_tab_title**
->
-> > A view that has focused descendant container. Tab or stack container title that is the parent of the focused container but is not directly focused. Defaults to focused_inactive if not specified and does not use the indicator and child_border colors.
->
-> **client.placeholder**
->
-> > Ignored (present for i3 compatibility).
->
-> **client.unfocused**
->
-> > A view that does not have focus.
->
-> **client.urgent**
->
-> > A view with an urgency hint. **Note**: Native Wayland windows do not support urgency. Urgency only works for Xwayland windows.
->
-> The meaning of each color is:
->
-> *border*
->
-> > The border around the title bar.
->
-> *background*
->
-> > The background of the title bar.
->
-> *text*
->
-> > The text color of the title bar.
->
-> *indicator*
->
-> > The color used to indicate where a new view will open. In a tiled container, this would paint the right border of the current view if a new view would be opened to the right.
->
-> *child_border*
->
-> > The border around the view itself.
-
-The default colors are:
-
-|  |  |  |  |  |  |
-|:--:|:---|:---|:---|:---|:---|
-| **class** | *border* | *background* | *text* | *indicator* | *child_border* |
-| **background** | n/a | \#ffffff | n/a | n/a | n/a |
-| **focused** | \#4c7899 | \#285577 | \#ffffff | \#2e9ef4 | \#285577 |
-| **focused_inactive** | \#333333 | \#5f676a | \#ffffff | \#484e50 | \#5f676a |
-| **focused_tab_title** | \#333333 | \#5f676a | \#ffffff | n/a | n/a |
-| **unfocused** | \#333333 | \#222222 | \#888888 | \#292d2e | \#222222 |
-| **urgent** | \#2f343a | \#900000 | \#ffffff | \#900000 | \#900000 |
-| **placeholder** | \#000000 | \#0c0c0c | \#ffffff | \#000000 | \#0c0c0c |
-
-**default_border** normal\|none\|pixel \[\<n\>\]
-
-> Set default border style for new tiled windows. Config reload won't affect existing windows, only newly created ones after the reload.
-
-**default_floating_border** normal\|none\|pixel \[\<n\>\]
-
-> Set default border style for new floating windows. This only applies to windows that are spawned in floating mode, not windows that become floating afterwards.
-
 **exec** \<shell command\>
 
 > Executes *shell command* with sh.
@@ -510,69 +360,9 @@ The default colors are:
 
 > Like **exec**, but the shell command will be executed *again* after **reload**.
 
-**floating_maximum_size** \<width\> x \<height\>
-
-> Specifies the maximum size of floating windows. -1 x -1 removes the upper limit. The default is 0 x 0, which will use the width and height of the entire output layout as the maximums
-
-**floating_minimum_size** \<width\> x \<height\>
-
-> Specifies the minimum size of floating windows. The default is 75 x 50.
-
-**floating_modifier** \<modifier\> \[normal\|inverse\]
-
-> When the *modifier* key is held down, you may hold left click to move windows, and right click to resize them. Setting *modifier* to *none* disables this feature. If *inverse* is specified, left click is used for resizing and right click for moving.
-
-**focus_follows_mouse** yes\|no\|always
-
-> If set to *yes*, moving your mouse over a window will focus that window. If set to *always*, the window under the cursor will always be focused, even after switching between workspaces.
-
-**focus_on_window_activation** smart\|urgent\|focus\|none
-
-> This option determines what to do when a client requests window activation. If set to *urgent*, the urgent state will be set for that window. If set to *focus*, the window will become focused. If set to *smart*, the window will become focused only if it is already visible, otherwise the urgent state will be set. Default is *urgent*.
-
-**focus_wrapping** yes\|no\|force\|workspace
-
-> This option determines what to do when attempting to focus over the edge of a container. If set to *no*, the focused container will retain focus, if there are no other containers in the direction. If set to *yes*, focus will be wrapped to the opposite edge of the container, if there are no other containers in the direction. If set to *force*, focus will be wrapped to the opposite edge of the container, even if there are other containers in the direction. If set to *workspace*, focus will wrap like in the *yes* case and additionally wrap when moving outside of workspaces boundaries. Default is *yes*.
-
-**font** \[pango:\]\<font\>
-
-> Sets font to use for the title bars. To enable support for pango markup, preface the font name with *pango:*. For example, *monospace 10* is the default font. To enable support for pango markup, *pango:monospace 10* should be used instead. Regardless of whether pango markup is enabled, *font* should be specified as a pango font description. For more information on pango font descriptions, see https://docs.gtk.org/Pango/type_func.FontDescription.from_string.html#description
-
-**force_display_urgency_hint** \<timeout\> \[ms\]
-
-> If an application on another workspace sets an urgency hint, switching to this workspace may lead to immediate focus of the application, which also means the window decoration color would be immediately reset to **client.focused**. This may make it unnecessarily hard to tell which window originally raised the event. This option allows one to set a *timeout* in ms to delay the urgency hint reset.
-
-**titlebar_border_thickness** \<thickness\>
-
-> Thickness of the titlebar border in pixels
-
-**titlebar_padding** \<horizontal\> \[\<vertical\>\]
-
-> Padding of the text in the titlebar. *horizontal* value affects horizontal padding of the text while *vertical* value affects vertical padding (space above and below text). Padding includes titlebar borders so their value should be greater than titlebar_border_thickness. If *vertical* value is not specified it is set to the *horizontal* value.
-
 **for_window** \<criteria\> \<command\>
 
 > Whenever a window that matches *criteria* appears, run list of commands. See **CRITERIA** for more details.
-
-**gaps** inner\|outer\|horizontal\|vertical\|top\|right\|bottom\|left \<amount\>
-
-> Sets default *amount* pixels of *inner* or *outer* gap, where the inner affects spacing around each view and outer affects the spacing around each workspace. Outer gaps are in addition to inner gaps. To reduce or remove outer gaps, outer gaps can be set to a negative value. *outer* gaps can also be specified per side with *top*, *right*, *bottom*, and *left* or per direction with *horizontal* and *vertical*.
->
-> This affects new workspaces only, and is used when the workspace doesn't have its own gaps settings (see: workspace \<ws\> gaps ...).
-
-**hide_edge_borders** \[--i3\] none\|vertical\|horizontal\|both\|smart\|smart_no_gaps
-
-> Hides window borders adjacent to the screen edges. Default is *none*. The *--i3* option enables i3-compatible behavior to hide the title bar on tabbed and stacked containers with one child. The *smart*\|*smart_no_gaps* options are equivalent to setting *smart_borders* smart\|no_gaps and *hide_edge_borders* none.
-
-**input** \<input_device\> \<input-subcommands...\>
-
-> For details on input subcommands, see **sway-input**(5).
->
-> \* may be used in lieu of a specific device name to configure all input devices. A list of input device names may be obtained via **swaymsg -t** get_inputs.
-
-**seat** \<seat\> \<seat-subcommands...\>
-
-> For details on seat subcommands, see **sway-input**(5).
 
 **kill**
 
@@ -581,10 +371,6 @@ The default colors are:
 **smart_borders** on\|no_gaps\|off
 
 > If smart_borders are *on*, borders will only be enabled if the workspace has more than one visible child. If smart_borders is set to *no_gaps*, borders will only be enabled if the workspace has more than one visible child and gaps equal to zero.
-
-**smart_gaps** on\|off\|toggle\|inverse_outer
-
-> If smart_gaps are *on* gaps will only be enabled if a workspace has more than one child. If smart_gaps are *inverse_outer* outer gaps will only be enabled if a workspace has exactly one child.
 
 **mark** --add\|--replace \[--toggle\] \<identifier\>
 
@@ -598,51 +384,13 @@ The default colors are:
 
 > The only valid *mode-subcommands...* are **bindsym**, **bindcode**, **bindswitch**, and **set**. If *--pango_markup* is given, then *mode* will be interpreted as pango markup.
 
-**mouse_warping** output\|container\|none
-
-> If *output* is specified, the mouse will be moved to new outputs as you move focus between them. If *container* is specified, the mouse will be moved to the middle of the container on switch. Default is *output*.
-
 **no_focus** \<criteria\>
 
 > Prevents windows matching \<criteria\> from being focused automatically when they're created. This has no effect on the first window in a workspace.
 
-**output** \<output_name\> \<output-subcommands...\>
-
-> For details on output subcommands, see **sway-output**(5).
->
-> \* may be used in lieu of a specific output name to configure all outputs. A list of output names may be obtained via **swaymsg -t get_outputs**.
-
-**popup_during_fullscreen** smart\|ignore\|leave_fullscreen
-
-> Determines what to do when a fullscreen view opens a dialog. If *smart* (the default), the dialog will be displayed. If *ignore*, the dialog will not be rendered. If *leave_fullscreen*, the view will exit fullscreen mode and the dialog will be rendered.
-
-**primary_selection** enabled\|disabled
-
-> Enable or disable the primary selection clipboard. May only be configured at launch. Default is *enabled*.
-
 **set** \$\<name\> \<value\>
 
 > Sets variable \$*name* to *value*. You can use the new variable in the arguments of future commands. When the variable is used, it can be escaped with an additional \$ (ie \$\$*name*) to have the replacement happen at run time instead of when reading the config. However, it does not always make sense for the variable to be replaced at run time since some arguments do need to be known at config time.
-
-**show_marks** yes\|no
-
-> If **show_marks** is yes, marks will be displayed in the window borders. Any mark that starts with an underscore will not be drawn even if **show_marks** is yes. The default is *yes*.
-
-**opacity** \[set\|plus\|minus\] \<value\>
-
-> Adjusts the opacity of the window between 0 (completely transparent) and 1 (completely opaque). If the operation is omitted, *set* will be used.
-
-**tiling_drag** enable\|disable\|toggle
-
-> Sets whether or not tiling containers can be dragged with the mouse. If *enabled* (default), the *floating_mod* can be used to drag tiling, as well as floating, containers. Using the left mouse button on title bars without the *floating_mod* will also allow the container to be dragged. *toggle* should not be used in the config file.
-
-**tiling_drag_threshold** \<threshold\>
-
-> Sets the threshold that must be exceeded for a container to be dragged by its titlebar. This has no effect if *floating_mod* is used or if *tiling_drag* is set to *disable*. Once the threshold has been exceeded once, the drag starts and the cursor can come back inside the threshold without stopping the drag. *threshold* is multiplied by the scale of the output that the cursor on. The default is 9.
-
-**title_align** left\|center\|right
-
-> Sets the title alignment. If *right* is selected and *show_marks* is set to *yes*, the marks will be shown on the *left* side instead of the *right* side.
 
 **unbindswitch** \<switch\>:\<state\>
 
@@ -697,10 +445,6 @@ The default colors are:
 > Specifies that workspace *name* should be shown on the specified *outputs*. Multiple outputs can be listed and the first available will be used. If the workspace gets placed on an output further down the list and an output that is higher on the list becomes available, the workspace will be moved to the higher priority output.
 >
 > This command does not affect existing workspaces. To move an existing workspace, use the *move* command in combination with the *workspace* criteria (non-empty workspaces only) or *workspace* command (to switch to the workspace before moving).
-
-**workspace_auto_back_and_forth** yes\|no
-
-> When *yes*, repeating a workspace switch command will switch back to the prior workspace. For example, if you are currently on workspace 1, switch to workspace 2, then invoke the **workspace 2** command again, you will be returned to workspace 1. Default is *no*.
 
 # CRITERIA
 
