@@ -2,15 +2,6 @@
 
 The following commands cannot be used directly in the configuration file. They are expected to be used with **bindsym** or at runtime through **swaymsg**(1).
 
-
-**floating** enable\|disable\|toggle
-
-> Make focused view floating, non-floating, or the opposite of what it is now.
-
-**focus** up\|right\|down\|left
-
-> Moves focus to the next container in the specified direction.
-
 **layout** default\|splith\|splitv\|stacking\|tabbed
 
 > Sets the layout mode of the focused container.
@@ -19,19 +10,6 @@ The following commands cannot be used directly in the configuration file. They a
 >
 > The *tabbed* layout is similar to *stacking*, but the windows’ list is vertically split.
 
-
-**move** left\|right\|up\|down \[\<px\> px\]
-
-> Moves the focused container in the direction specified. The optional *px* argument specifies how many pixels to move the container. If unspecified, the default is 10 pixels. Pixels are ignored when moving tiled containers.
-
-**resize** shrink\|grow width\|height \[\<amount\> \[px\|ppt\]\]
-
-> Resizes the currently focused container by *amount*, specified in pixels or percentage points. If the units are omitted, floating containers are resized in px and tiled containers by ppt. *amount* will default to 10 if omitted.
-
-**shortcuts_inhibitor** enable\|disable
-
-> Enables or disables the ability of clients to inhibit keyboard shortcuts for a view. This is primarily useful for virtualization and remote desktop software. It affects either the currently focused view or a set of views selected by criteria. Subcommand *disable* additionally deactivates any active inhibitors for the given view(s). Criteria are particularly useful with the **for_window** command to configure a class of views differently from the per-seat defaults established by the **seat** subcommand of the same name. See **sway-input**(5) for more ways to affect inhibitors.
-
 **splith**
 
 > Equivalent to **split horizontal**
@@ -39,98 +17,3 @@ The following commands cannot be used directly in the configuration file. They a
 **splitv**
 
 > Equivalent to **split vertical**
-
-**sticky** enable\|disable\|toggle
-
-> "Sticks" a floating window to the current output so that it shows up on all workspaces.
-
-
-# CRITERIA
-
-A criteria is a string in the form of, for example:
-
-    [class="[Rr]egex.*" title="some title"]
-
-The string contains one or more (space separated) attribute/value pairs. They are used by some commands to choose which views to execute actions on. All attributes must match for the criteria to match. Criteria is retained across commands separated by a **,**, but will be reset (and allow for new criteria, if desired) for commands separated by a **;**.
-
-Criteria may be used with either the **for_window** or **assign** commands to specify operations to perform on new views. A criteria may also be used to perform specific commands (ones that normally act upon one window) on all views that match that criteria. For example:
-
-Focus on a window with the mark "IRC":
-
-    [con_mark="IRC"] focus
-
-Kill all windows with the title "Emacs":
-
-    [class="Emacs"] kill
-
-You may like to use swaymsg -t get_tree for finding the values of these properties in practice for your applications.
-
-The following attributes may be matched with:
-
-**all**
-
-> Matches all windows.
-
-**app_id**
-
-> Compare value against the app id. Can be a regular expression. If value is \_\_focused\_\_, then the app id must be the same as that of the currently focused window. *app_id* are specific to Wayland applications.
-
-**class**
-
-> Compare value against the window class. Can be a regular expression. If value is \_\_focused\_\_, then the window class must be the same as that of the currently focused window. *class* are specific to X11 applications and require XWayland.
-
-**con_id**
-
-> Compare against the internal container ID, which you can find via IPC. If value is \_\_focused\_\_, then the id must be the same as that of the currently focused window.
-
-**con_mark**
-
-> Compare against the window marks. Can be a regular expression.
-
-**floating**
-
-> Matches floating windows.
-
-**id**
-
-> Compare value against the X11 window ID. Must be numeric. id is specific to X11 applications and requires XWayland.
-
-**instance**
-
-> Compare value against the window instance. Can be a regular expression. If value is \_\_focused\_\_, then the window instance must be the same as that of the currently focused window. instance is specific to X11 applications and requires XWayland.
-
-**pid**
-
-> Compare value against the window's process ID. Must be numeric.
-
-**shell**
-
-> Compare value against the window shell, such as "xdg_shell" or "xwayland". Can be a regular expression. If value is \_\_focused\_\_, then the shell must be the same as that of the currently focused window.
-
-**tiling**
-
-> Matches tiling windows.
-
-**title**
-
-> Compare against the window title. Can be a regular expression. If value is \_\_focused\_\_, then the window title must be the same as that of the currently focused window.
-
-**urgent**
-
-> Compares the urgent state of the window. Can be *first*, *last*, *latest*, *newest*, *oldest* or *recent*.
-
-**window_role**
-
-> Compare against the window role (WM_WINDOW_ROLE). Can be a regular expression. If value is \_\_focused\_\_, then the window role must be the same as that of the currently focused window. window_role is specific to X11 applications and requires XWayland.
-
-**window_type**
-
-> Compare against the window type (\_NET_WM_WINDOW_TYPE). Possible values are normal, dialog, utility, toolbar, splash, menu, dropdown_menu, popup_menu, tooltip and notification. window_type is specific to X11 applications and requires XWayland.
-
-**workspace**
-
-> Compare against the workspace name for this view. Can be a regular expression. If the value is \_\_focused\_\_, then all the views on the currently focused workspace matches.
-
-# SEE ALSO
-
-**sway**(1) **sway-input**(5) **sway-output**(5) **sway-bar**(5) **sway-ipc**(7)
