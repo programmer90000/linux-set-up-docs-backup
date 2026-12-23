@@ -11,17 +11,6 @@ The following commands cannot be used directly in the configuration file. They a
 
 > Moves focus to the next container in the specified direction.
 
-**fullscreen** \[enable\|disable\|toggle\] \[global\]
-
-> Makes focused view fullscreen, non-fullscreen, or the opposite of what it is now. If no argument is given, it does the same as *toggle*. If *global* is specified, the view will be fullscreen across all outputs.
-
-
-**inhibit_idle** focus\|fullscreen\|open\|none\|visible
-
-> Set/unset an idle inhibitor for the view. *focus* will inhibit idle when the view is focused by any seat. *fullscreen* will inhibit idle when the view is fullscreen (or a descendant of a fullscreen container) and is visible. *open* will inhibit idle until the view is closed (or the inhibitor is unset/changed). *visible* will inhibit idle when the view is visible on any output. *none* will remove any existing idle inhibitor for the view.
->
-> This can also be used with criteria to set an idle inhibitor for any existing view or with *for_window* to set idle inhibitors for future views.
-
 **layout** default\|splith\|splitv\|stacking\|tabbed
 
 > Sets the layout mode of the focused container.
