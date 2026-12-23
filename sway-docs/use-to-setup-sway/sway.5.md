@@ -578,6 +578,10 @@ The default colors are:
 
 > Kills (closes) the currently focused container and all of its children.
 
+**smart_borders** on\|no_gaps\|off
+
+> If smart_borders are *on*, borders will only be enabled if the workspace has more than one visible child. If smart_borders is set to *no_gaps*, borders will only be enabled if the workspace has more than one visible child and gaps equal to zero.
+
 **smart_gaps** on\|off\|toggle\|inverse_outer
 
 > If smart_gaps are *on* gaps will only be enabled if a workspace has more than one child. If smart_gaps are *inverse_outer* outer gaps will only be enabled if a workspace has exactly one child.
