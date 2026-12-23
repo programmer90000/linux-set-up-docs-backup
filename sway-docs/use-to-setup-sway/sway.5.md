@@ -2,9 +2,6 @@
 
 The following commands cannot be used directly in the configuration file. They are expected to be used with **bindsym** or at runtime through **swaymsg**(1).
 
-**border** none\|normal\|csd\|pixel \[\<n\>\]
-
-> Set border style for focused window. *normal* includes a border of thickness *n* and a title bar. *pixel* is a border without title bar *n* pixels thick. The title bar always shows in stacking or tabbed layouts. *csd* is short for client-side-decorations, which allows the client to draw its own decorations. Default is *normal* with border thickness 2.
 
 **floating** enable\|disable\|toggle
 
@@ -77,10 +74,6 @@ The following commands cannot be used directly in the configuration file. They a
 **mode** \[--pango_markup\] \<mode\> \<mode-subcommands...\>
 
 > The only valid *mode-subcommands...* are **bindsym**, **bindcode**, **bindswitch**, and **set**. If *--pango_markup* is given, then *mode* will be interpreted as pango markup.
-
-**no_focus** \<criteria\>
-
-> Prevents windows matching \<criteria\> from being focused automatically when they're created. This has no effect on the first window in a workspace.
 
 # CRITERIA
 
