@@ -6,65 +6,18 @@ The following commands cannot be used directly in the configuration file. They a
 
 > Set border style for focused window. *normal* includes a border of thickness *n* and a title bar. *pixel* is a border without title bar *n* pixels thick. The title bar always shows in stacking or tabbed layouts. *csd* is short for client-side-decorations, which allows the client to draw its own decorations. Default is *normal* with border thickness 2.
 
-**border** toggle
-
-> Cycles through the available border styles.
-
-**exit**
-
-> Exit sway and end your Wayland session.
-
 **floating** enable\|disable\|toggle
 
 > Make focused view floating, non-floating, or the opposite of what it is now.
-
-\<criteria\> **focus**
-
-> Moves focus to the container that matches the specified criteria.
 
 **focus** up\|right\|down\|left
 
 > Moves focus to the next container in the specified direction.
 
-**focus** prev\|next \[sibling\]
-
-> Moves focus to the previous or next container in the current layout. By default, the last active child of the newly focused container will be focused. The *sibling* option indicates not to immediately focus a child of the container.
-
-**focus** child
-
-> Moves focus to the last-focused child of the focused container.
-
-**focus** parent
-
-> Moves focus to the parent of the focused container.
-
-**focus** output up\|right\|down\|left
-
-> Moves focus to the next output in the specified direction.
-
-**focus** output \<name\>
-
-> Moves focus to the named output.
-
-**focus** tiling
-
-> Sets focus to the last focused tiling container.
-
-**focus** floating
-
-> Sets focus to the last focused floating container.
-
-**focus** mode_toggle
-
-> Moves focus between the floating and tiled layers.
-
 **fullscreen** \[enable\|disable\|toggle\] \[global\]
 
 > Makes focused view fullscreen, non-fullscreen, or the opposite of what it is now. If no argument is given, it does the same as *toggle*. If *global* is specified, the view will be fullscreen across all outputs.
 
-**gaps** inner\|outer\|horizontal\|vertical\|top\|right\|bottom\|left all\|current set\|plus\|minus\|toggle \<amount\>
-
-> Changes the *inner* or *outer* gaps for either *all* workspaces or the *current* workspace. *outer* gaps can be altered per side with *top*, *right*, *bottom*, and *left* or per direction with *horizontal* and *vertical*.
 
 **inhibit_idle** focus\|fullscreen\|open\|none\|visible
 
@@ -80,13 +33,6 @@ The following commands cannot be used directly in the configuration file. They a
 >
 > The *tabbed* layout is similar to *stacking*, but the windows’ list is vertically split.
 
-**layout** toggle \[split\|all\]
-
-> Cycles the layout mode of the focused container though a preset list of layouts. If no argument is given, then it cycles through stacking, tabbed and the last split layout. If *split* is given, then it cycles through splith and splitv. If *all* is given, then it cycles through every layout.
-
-**layout** toggle \[split\|tabbed\|stacking\|splitv\|splith\] \[split\|tabbed\|stacking\|splitv\|splith\]...
-
-> Cycles the layout mode of the focused container through a list of layouts.
 
 **max_render_time** off\|\<msec\>
 
