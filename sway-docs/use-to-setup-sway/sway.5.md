@@ -66,15 +66,6 @@ The following commands cannot be used directly in the configuration file. They a
 
 ## Config or runtime commands
 
-**exec** \<shell command\>
-
-> Executes *shell command* with sh.
-
-**exec_always** \<shell command\>
-
-> Like **exec**, but the shell command will be executed *again* after **reload**.
-
-
 **for_window** \<criteria\> \<command\>
 
 > Whenever a window that matches *criteria* appears, run list of commands. See **CRITERIA** for more details.
