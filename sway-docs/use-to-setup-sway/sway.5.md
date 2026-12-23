@@ -120,12 +120,6 @@ The following commands cannot be used directly in the configuration file. They a
 
 > Prevents windows matching \<criteria\> from being focused automatically when they're created. This has no effect on the first window in a workspace.
 
-**set** \$\<name\> \<value\>
-
-> Sets variable \$*name* to *value*. You can use the new variable in the arguments of future commands. When the variable is used, it can be escaped with an additional \$ (ie \$\$*name*) to have the replacement happen at run time instead of when reading the config. However, it does not always make sense for the variable to be replaced at run time since some arguments do need to be known at config time.
-
-
-
 # CRITERIA
 
 A criteria is a string in the form of, for example:
