@@ -124,59 +124,7 @@ The following commands cannot be used directly in the configuration file. They a
 
 > Sets variable \$*name* to *value*. You can use the new variable in the arguments of future commands. When the variable is used, it can be escaped with an additional \$ (ie \$\$*name*) to have the replacement happen at run time instead of when reading the config. However, it does not always make sense for the variable to be replaced at run time since some arguments do need to be known at config time.
 
-**unbindswitch** \<switch\>:\<state\>
 
-> Removes a binding for when \<switch\> changes to \<state\>.
-
-**unbindgesture** \[--exact\] \[--input-device=\<device\>\] \<gesture\>\[:\<fingers\>\]\[:directions\]
-
-> Removes a binding for the specified *gesture*, *fingers* and *directions* combination.
-
-**unbindsym** \[--whole-window\] \[--border\] \[--exclude-titlebar\] \[--release\] \[--locked\] \[--to-code\] \[--input-device=\<device\>\] \<key combo\>
-
-> Removes the binding for *key combo* that was previously bound with the given flags. If *input-device* is given, only the binding for that input device will be unbound.
->
-> **unbindcode** \[--whole-window\] \[--border\] \[--exclude-titlebar\] \[--release\] \[--locked\] \[--input-device=\<device\>\] \<code\> is also available for unbinding with key/button codes instead of key/button names.
-
-**unmark** \[\<identifier\>\]
-
-> **unmark** will remove *identifier* from the list of current marks on a window. If *identifier* is omitted, all marks are removed.
-
-**urgent** enable\|disable\|allow\|deny
-
-> Using *enable* or *disable* manually sets or unsets the window's urgent state. Using *allow* or *deny* controls the window's ability to set itself as urgent. By default, windows are allowed to set their own urgency.
-
-**workspace** \[--no-auto-back-and-forth\] \[number\] \<\[num:\]name\>
-
-> Switches to the specified workspace. The *num:* portion of the name is optional and will be used for ordering. If *num:* is not given and *name* is a number, then it will be also be used for ordering.
->
-> If the *no-auto-back-and-forth* option is given, then this command will not perform a back-and-forth operation when the workspace is already focused and *workspace_auto_back_and_forth* is enabled.
->
-> If the *number* keyword is specified and a workspace with the number already exists, then the workspace with the number will be used. If a workspace with the number does not exist, a new workspace will be created with the name *name*.
-
-**workspace** prev\|next
-
-> Switches to the next workspace on the current output or on the next output if currently on the last workspace.
-
-**workspace** prev_on_output\|next_on_output
-
-> Switches to the next workspace on the current output.
-
-**workspace** back_and_forth
-
-> Switches to the previously focused workspace.
-
-**workspace** \<name\> gaps inner\|outer\|horizontal\|vertical\|top\|right\|bottom\|left \<amount\>
-
-> Specifies that workspace *name* should have the given gaps settings when it is created.
->
-> This command does not affect existing workspaces. To alter the gaps of an existing workspace, use the *gaps* command.
-
-**workspace** \<name\> output \<outputs...\>
-
-> Specifies that workspace *name* should be shown on the specified *outputs*. Multiple outputs can be listed and the first available will be used. If the workspace gets placed on an output further down the list and an output that is higher on the list becomes available, the workspace will be moved to the higher priority output.
->
-> This command does not affect existing workspaces. To move an existing workspace, use the *move* command in combination with the *workspace* criteria (non-empty workspaces only) or *workspace* command (to switch to the workspace before moving).
 
 # CRITERIA
 
