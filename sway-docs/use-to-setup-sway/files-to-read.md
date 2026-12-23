@@ -8,5 +8,4 @@ sway.5.md
 
 sway-output.md 
 
-# Files I still need to read:
-sway-input.md - Line 0
+sway-input.md
