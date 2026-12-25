@@ -117,13 +117,22 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
     list_box.set_selection_mode(gtk::SelectionMode::None);
     content.append(&list_box);
 
-    // Seed with a placeholder so the popover always has non-zero content size
     rebuild_list(&list_box, &[]);
 
-    let (mb, _pop) = menu_button(ctx, &content);
+    let (mb, pop) = menu_button(ctx, &content);
     mb.set_child(Some(&label));
     mb.add_css_class("flat");
     tag(&mb, "workspaces");
+
+    mb.connect_clicked(|_| {
+        eprintln!("workspaces MenuButton clicked");
+    });
+    pop.connect_show(|_| {
+        eprintln!("workspaces popover shown");
+    });
+    pop.connect_closed(|_| {
+        eprintln!("workspaces popover closed");
+    });
 
     let (tx, rx) = async_channel::unbounded::<WorkspaceState>();
 
