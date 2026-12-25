@@ -4,31 +4,19 @@ use gtk::{glib, prelude::*};
 use std::time::Duration;
 use swayipc::{Connection, EventType};
 
-#[derive(Clone)]
-struct WsEntry {
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct WorkspaceInfo {
     name: String,
     focused: bool,
+    urgent: bool,
+    output: String,
 }
 
-#[derive(Clone)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 struct WorkspaceState {
     current: u64,
     total: u64,
-    workspaces: Vec<WsEntry>,
-}
-
-fn escape_sway_str(s: &str) -> String {
-    s.replace('\\', "\\\\").replace('"', "\\\"")
-}
-
-fn switch_workspace(name: &str) {
-    let target = name.to_string();
-    std::thread::spawn(move || {
-        if let Ok(mut conn) = Connection::new() {
-            let cmd = format!("workspace \"{}\"", escape_sway_str(&target));
-            let _ = conn.run_command(&cmd);
-        }
-    });
+    items: Vec<WorkspaceInfo>,
 }
 
 fn query_workspaces() -> Option<WorkspaceState> {
@@ -46,19 +34,53 @@ fn query_workspaces() -> Option<WorkspaceState> {
         .map(|p| (p + 1) as u64)
         .unwrap_or(1);
 
-    let entries = workspaces
+    let items = workspaces
         .into_iter()
-        .map(|w| WsEntry {
+        .map(|w| WorkspaceInfo {
             name: w.name,
             focused: w.focused,
+            urgent: w.urgent,
+            output: w.output,
         })
         .collect();
 
     Some(WorkspaceState {
         current,
         total,
-        workspaces: entries,
+        items,
     })
+}
+
+fn rebuild_list(list_box: &gtk::ListBox, items: &[WorkspaceInfo]) {
+    while let Some(child) = list_box.first_child() {
+        list_box.remove(&child);
+    }
+
+    for ws in items {
+        let row_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        row_box.set_margin_start(6);
+        row_box.set_margin_end(6);
+        row_box.set_margin_top(4);
+        row_box.set_margin_bottom(4);
+
+        let name_label = gtk::Label::new(Some(&ws.name));
+        name_label.set_xalign(0.0);
+        name_label.set_hexpand(true);
+        if ws.focused {
+            name_label.add_css_class("focused");
+        }
+        if ws.urgent {
+            name_label.add_css_class("urgent");
+        }
+
+        let out_label = gtk::Label::new(Some(&ws.output));
+        out_label.add_css_class("muted");
+
+        row_box.append(&name_label);
+        row_box.append(&out_label);
+
+        list_box.append(&row_box);
+    }
 }
 
 pub fn build(ctx: &Ctx) -> gtk::Widget {
@@ -69,12 +91,27 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
         .clone()
         .unwrap_or_else(|| "{icon} {current}/{total}".into());
 
-    let list = gtk::Box::new(gtk::Orientation::Vertical, 2);
-    let placeholder = gtk::Label::new(Some("No workspaces"));
-    list.append(&placeholder);
+    let label = gtk::Label::new(Some(&icon));
+    tag(&label, "workspaces");
 
-    let (mb, pop) = menu_button(ctx, &list);
-    mb.set_label(&icon);
+    let content = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    content.set_margin_start(12);
+    content.set_margin_end(12);
+    content.set_margin_top(12);
+    content.set_margin_bottom(12);
+
+    let title = gtk::Label::new(Some("Workspaces"));
+    title.set_xalign(0.0);
+    title.add_css_class("section-title");
+    content.append(&title);
+
+    let list_box = gtk::ListBox::new();
+    list_box.set_selection_mode(gtk::SelectionMode::None);
+    content.append(&list_box);
+
+    let (mb, _pop) = menu_button(ctx, &content);
+    mb.set_child(Some(&label));
+    mb.add_css_class("flat");
     tag(&mb, "workspaces");
 
     let (tx, rx) = async_channel::unbounded::<WorkspaceState>();
@@ -109,7 +146,7 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
     });
 
     let report = ctx.report.clone();
-    let mb_ui = mb.clone();
+    let l = label.clone();
     glib::spawn_future_local(async move {
         while let Ok(state) = rx.recv().await {
             let text = if state.total == 0 {
@@ -121,34 +158,9 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
                     .replace("{total}", &state.total.to_string())
             };
             let trimmed = text.trim().to_string();
-            mb_ui.set_label(&trimmed);
-            report(&text, "");
-
-            while let Some(child) = list.first_child() {
-                list.remove(&child);
-            }
-
-            for ws in state.workspaces {
-                let label = if ws.focused {
-                    format!("• {}", ws.name)
-                } else {
-                    ws.name.clone()
-                };
-                let btn = gtk::Button::with_label(&label);
-                btn.add_css_class("flat");
-                if ws.focused {
-                    btn.add_css_class("focused");
-                }
-
-                let pop_click = pop.clone();
-                let ws_name = ws.name;
-                btn.connect_clicked(move |_| {
-                    pop_click.popdown();
-                    switch_workspace(&ws_name);
-                });
-
-                list.append(&btn);
-            }
+            l.set_text(&trimmed);
+            rebuild_list(&list_box, &state.items);
+            report(&trimmed, "");
         }
     });
 
