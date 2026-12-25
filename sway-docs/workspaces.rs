@@ -45,6 +45,8 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
     let (mb, pop) = menu_button(ctx, &list);
     mb.set_label(&icon);
     tag(&mb, "workspaces");
+    eprintln!("workspaces: new popup code running");
+mb.connect_active_notify(|b| eprintln!("workspaces: active = {}", b.is_active()));
 
     let (tx, rx) = async_channel::unbounded::<Vec<Workspace>>();
 
