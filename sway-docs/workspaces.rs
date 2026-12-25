@@ -4,6 +4,8 @@ use gtk::{glib, prelude::*};
 use swayipc::{Connection, EventType};
 use std::time::Duration;
 
+compile_error!("this workspaces.rs is being compiled");
+
 struct Workspace {
     name: String,
     focused: bool,
