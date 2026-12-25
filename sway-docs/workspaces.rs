@@ -124,8 +124,8 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
     mb.add_css_class("flat");
     tag(&mb, "workspaces");
 
-    mb.connect_clicked(|_| {
-        eprintln!("workspaces MenuButton clicked");
+    mb.connect_active_notify(|mb| {
+        eprintln!("workspaces MenuButton active={}", mb.is_active());
     });
     pop.connect_show(|_| {
         eprintln!("workspaces popover shown");
