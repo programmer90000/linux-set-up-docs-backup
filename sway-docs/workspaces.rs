@@ -56,6 +56,14 @@ fn rebuild_list(list_box: &gtk::ListBox, items: &[WorkspaceInfo]) {
         list_box.remove(&child);
     }
 
+    if items.is_empty() {
+        let empty = gtk::Label::new(Some("No open workspaces"));
+        empty.set_xalign(0.0);
+        empty.add_css_class("muted");
+        list_box.append(&empty);
+        return;
+    }
+
     for ws in items {
         let row_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         row_box.set_margin_start(6);
@@ -109,6 +117,9 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
     list_box.set_selection_mode(gtk::SelectionMode::None);
     content.append(&list_box);
 
+    // Seed with a placeholder so the popover always has non-zero content size
+    rebuild_list(&list_box, &[]);
+
     let (mb, _pop) = menu_button(ctx, &content);
     mb.set_child(Some(&label));
     mb.add_css_class("flat");
@@ -147,6 +158,7 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
 
     let report = ctx.report.clone();
     let l = label.clone();
+    let lb = list_box.clone();
     glib::spawn_future_local(async move {
         while let Ok(state) = rx.recv().await {
             let text = if state.total == 0 {
@@ -159,7 +171,7 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
             };
             let trimmed = text.trim().to_string();
             l.set_text(&trimmed);
-            rebuild_list(&list_box, &state.items);
+            rebuild_list(&lb, &state.items);
             report(&trimmed, "");
         }
     });
