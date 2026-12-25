@@ -70,6 +70,9 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
         .unwrap_or_else(|| "{icon} {current}/{total}".into());
 
     let list = gtk::Box::new(gtk::Orientation::Vertical, 2);
+    let placeholder = gtk::Label::new(Some("No workspaces"));
+    list.append(&placeholder);
+
     let (mb, pop) = menu_button(ctx, &list);
     mb.set_label(&icon);
     tag(&mb, "workspaces");
