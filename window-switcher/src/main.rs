@@ -173,7 +173,7 @@ impl eframe::App for SwitcherApp {
             return;
         }
 
-        let matches = self.filtered();
+        let matches: Vec<WindowEntry> = self.filtered().into_iter().cloned().collect();
         if matches.is_empty() {
             self.selected = 0;
         } else if self.selected >= matches.len() {
@@ -191,8 +191,8 @@ impl eframe::App for SwitcherApp {
             };
         }
         if ctx.input(|i| i.key_pressed(Key::Enter)) {
-            if let Some(chosen) = matches.get(self.selected) {
-                self.activate(&ctx, chosen);
+            if let Some(chosen) = matches.get(self.selected).cloned() {
+                self.activate(&ctx, &chosen);
                 return;
             }
         }
