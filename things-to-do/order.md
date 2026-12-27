@@ -2,12 +2,9 @@ I deleted the VM completely and installed it from scratch on 21st of Dec
 
 I deleted all of the snapshots except for the initial snapshot and ran them on the 22nd of Dec
 
-Make shortcuts on Brave for Cut, Copy, Paste, New tab. To do this, copy the entire Brave dir. Update the shortcuts and then diff the entire dir
-
 The hibernate power option and suspend power options can't be used on a VM. Make a note of this in the main repo. I will need to test the button after installing Debian on my computer. Make a note that if a VM is running, don't run systemctl suspend on the host either as this can mess up the VM
 
-Check the Brave settings page. I still need to set the settings on the System settings page. Ensure all of the settings are correct. Write docs to update the Brave default search engine manually. Write to update it on the new tab page. Write if I want to add any extensions. I can then tick it in the apps to setup file. Make shortcuts for Cut, Copy, Paste, New tab
-
+[things-to-do/notes-for-setting-up-brave.md](things-to-do/notes-for-setting-up-brave.md)
 1. [sway.md](things-to-do/sway.md)
 2. [window-switcher.md](things-to-do/window-switcher.md)
 3. [apps-to-setup.md](things-to-do/apps-to-setup.md)
