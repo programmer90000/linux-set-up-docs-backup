@@ -1,16 +1,18 @@
 python3 -c '
-import hashlib, json
-from pathlib import Path
+import json
 
-DIR_A = Path("/home/abdul/brave-original-files/BraveSoftware")
-DIR_B = Path("/home/abdul/.config/BraveSoftware")
-
-def sha256(p):
-    h = hashlib.sha256()
-    with p.open("rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+PAIRS = [
+    (
+        "Preferences",
+        "/home/abdul/brave-original-files/Preferences",
+        "/home/abdul/.config/BraveSoftware/Brave-Browser/Default/Preferences",
+    ),
+    (
+        "Local State",
+        "/home/abdul/brave-original-files/Local State",
+        "/home/abdul/.config/BraveSoftware/Brave-Browser/Local State",
+    ),
+]
 
 def fmt_val(v):
     return json.dumps(v)
@@ -48,7 +50,7 @@ def fmt(v, indent=0):
     return f"{pad}{fmt_val(v)}"
 
 def hdr_lines(headers, indent=0):
-    return ["  " * (indent + idx) + f"[{h}]" for idx, h in enumerate(headers)]
+    return [f"  " * (indent + idx) + f"[{h}]" for idx, h in enumerate(headers)]
 
 def walk(d1, d2, out, headers=None):
     if headers is None:
@@ -65,6 +67,7 @@ def walk(d1, d2, out, headers=None):
                 out.append(f"ADDED:\n{sub_hdr}\n--- b ---\n{fmt(val, len(headers) + 1)}\n")
             else:
                 out.append(f"ADDED:\n{prefix}--- b ---\n{kv_indent}{json.dumps(k)}: {fmt_val(val)}\n")
+
         elif k not in d2:
             val = d1[k]
             if isinstance(val, dict):
@@ -72,8 +75,10 @@ def walk(d1, d2, out, headers=None):
                 out.append(f"REMOVED:\n{sub_hdr}\n--- a ---\n{fmt(val, len(headers) + 1)}\n")
             else:
                 out.append(f"REMOVED:\n{prefix}--- a ---\n{kv_indent}{json.dumps(k)}: {fmt_val(val)}\n")
+
         elif isinstance(d1[k], dict) and isinstance(d2[k], dict):
             walk(d1[k], d2[k], out, headers + [k])
+
         elif d1[k] != d2[k]:
             v1, v2 = d1[k], d2[k]
             if isinstance(v1, list) or isinstance(v2, list):
@@ -81,30 +86,15 @@ def walk(d1, d2, out, headers=None):
             else:
                 out.append(f"CHANGED:\n{prefix}--- a ---\n{kv_indent}{json.dumps(k)}: {fmt_val(v1)}\n--- b ---\n{kv_indent}{json.dumps(k)}: {fmt_val(v2)}\n")
 
-files_a = {p.relative_to(DIR_A): p for p in DIR_A.rglob("*") if p.is_file()}
-files_b = {p.relative_to(DIR_B): p for p in DIR_B.rglob("*") if p.is_file()}
-
 sections = []
-for rel in sorted(set(files_a) | set(files_b)):
-    pa, pb = files_a.get(rel), files_b.get(rel)
-    if pa is None:
-        sections.append(f"ONLY IN b: {rel}")
-    elif pb is None:
-        sections.append(f"ONLY IN a: {rel}")
-    elif rel.suffix == ".json":
-        try:
-            a = json.loads(pa.read_text(encoding="utf-8"))
-            b = json.loads(pb.read_text(encoding="utf-8"))
-            out = []
-            walk(a, b, out)
-            if out:
-                banner = "=" * 60
-                sections.append(f"{banner}\nJSON DIFF: {rel}\n  a: {pa}\n  b: {pb}\n{banner}\n\n" + "\n".join(out))
-        except Exception as e:
-            sections.append(f"JSON PARSE ERROR ({rel}): {e}")
-    else:
-        if sha256(pa) != sha256(pb):
-            sections.append(f"CHANGED (non-JSON): {rel}")
+for label, path_a, path_b in PAIRS:
+    a = json.load(open(path_a))
+    b = json.load(open(path_b))
+    out = []
+    walk(a, b, out)
+    body = "\n".join(out) if out else "(No differences)\n"
+    banner = "=" * 60
+    sections.append(f"{banner}\nFILE: {label}\n  a: {path_a}\n  b: {path_b}\n{banner}\n\n{body}")
 
-print("\n".join(sections) if sections else "(No differences)")
+print("\n".join(sections))
 ' | copyq copy -
