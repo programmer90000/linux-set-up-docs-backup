@@ -3,6 +3,9 @@ I deleted the VM completely and installed it from scratch on 21st of Dec
 I deleted all of the snapshots except for the initial snapshot and ran them on the 22nd of Dec
 
 [things-to-do/notes-for-setting-up-brave.md](things-to-do/notes-for-setting-up-brave.md)
+
+[test-power-options.md](test-power-options.md)
+
 1. [sway.md](things-to-do/sway.md)
 2. [window-switcher.md](things-to-do/window-switcher.md)
 3. [apps-to-setup.md](things-to-do/apps-to-setup.md)
