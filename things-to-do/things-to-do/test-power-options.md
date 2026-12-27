@@ -1,0 +1,1 @@
+The hibernate power option and suspend power options can't be used on a VM. Make a note of this in the main repo. I will need to test the button after installing Debian on my computer. Make a note that if a VM is running, don't run systemctl suspend on the host either as this can mess up the VM
