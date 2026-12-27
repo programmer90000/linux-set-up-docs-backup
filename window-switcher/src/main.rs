@@ -11,6 +11,12 @@ struct WindowEntry {
     search_text: String,
 }
 
+#[derive(Clone)]
+struct WorkspaceInfo {
+    name: String,
+    focused: bool,
+}
+
 fn str_field<'a>(v: &'a Value, key: &str) -> Option<&'a str> {
     v.get(key).and_then(|x| x.as_str())
 }
@@ -86,12 +92,36 @@ fn find_workspaces(v: &Value, out: &mut Vec<WindowEntry>) {
     }
 }
 
+fn fetch_workspaces() -> Vec<WorkspaceInfo> {
+    let output = Command::new("swaymsg")
+        .args(["-t", "get_workspaces"])
+        .output()
+        .expect("failed to run swaymsg -t get_workspaces");
+    let list: Value =
+        serde_json::from_slice(&output.stdout).expect("invalid JSON from swaymsg get_workspaces");
+
+    let mut workspaces = Vec::new();
+    if let Some(arr) = list.as_array() {
+        for item in arr {
+            if let Some(name) = str_field(item, "name") {
+                let focused = item.get("focused").and_then(|b| b.as_bool()).unwrap_or(false);
+                workspaces.push(WorkspaceInfo {
+                    name: name.to_string(),
+                    focused,
+                });
+            }
+        }
+    }
+    workspaces
+}
+
 fn fetch_windows() -> Vec<WindowEntry> {
     let output = Command::new("swaymsg")
         .args(["-t", "get_tree"])
         .output()
-        .expect("failed to run swaymsg");
-    let tree: Value = serde_json::from_slice(&output.stdout).expect("invalid JSON from swaymsg");
+        .expect("failed to run swaymsg -t get_tree");
+    let tree: Value =
+        serde_json::from_slice(&output.stdout).expect("invalid JSON from swaymsg get_tree");
 
     let mut windows = Vec::new();
     find_workspaces(&tree, &mut windows);
@@ -109,33 +139,68 @@ fn focus_window(con_id: &str) {
 }
 
 struct SwitcherApp {
+    workspaces: Vec<WorkspaceInfo>,
     windows: Vec<WindowEntry>,
+    active_workspace: Option<String>,
     query: String,
     selected: usize,
     focus_search: bool,
 }
 
 impl SwitcherApp {
-    fn new(cc: &eframe::CreationContext<'_>, windows: Vec<WindowEntry>) -> Self {
+    fn new(
+        cc: &eframe::CreationContext<'_>,
+        workspaces: Vec<WorkspaceInfo>,
+        windows: Vec<WindowEntry>,
+    ) -> Self {
         apply_custom_theme(&cc.egui_ctx);
+
+        let initial_ws = workspaces
+            .iter()
+            .find(|w| w.focused)
+            .map(|w| w.name.clone())
+            .or_else(|| windows.first().map(|w| w.workspace.clone()));
+
         Self {
+            workspaces,
             windows,
+            active_workspace: initial_ws,
             query: String::new(),
             selected: 0,
             focus_search: true,
         }
     }
 
+    fn workspace_names(&self) -> Vec<String> {
+        if !self.workspaces.is_empty() {
+            return self.workspaces.iter().map(|w| w.name.clone()).collect();
+        }
+        let mut names = Vec::new();
+        for w in &self.windows {
+            if !names.contains(&w.workspace) {
+                names.push(w.workspace.clone());
+            }
+        }
+        names
+    }
+
+    fn count_in_workspace(&self, ws_name: &str) -> usize {
+        self.windows.iter().filter(|w| w.workspace == ws_name).count()
+    }
+
     fn filtered(&self) -> Vec<&WindowEntry> {
         let needle = self.query.trim().to_lowercase();
-        if needle.is_empty() {
-            self.windows.iter().collect()
-        } else {
-            self.windows
-                .iter()
-                .filter(|w| w.search_text.contains(&needle))
-                .collect()
-        }
+        self.windows
+            .iter()
+            .filter(|w| {
+                let ws_ok = match &self.active_workspace {
+                    Some(active) => &w.workspace == active,
+                    None => true,
+                };
+                let text_ok = needle.is_empty() || w.search_text.contains(&needle);
+                ws_ok && text_ok
+            })
+            .collect()
     }
 
     fn activate(&self, ctx: &egui::Context, entry: &WindowEntry) {
@@ -217,59 +282,103 @@ impl eframe::App for SwitcherApp {
                     self.focus_search = false;
                 }
 
+                ui.add_space(4.0);
+
+                // Workspace bar: shows all workspaces; clicking toggles filtering to that workspace.
+                let ws_names = self.workspace_names();
+                ScrollArea::horizontal()
+                    .id_salt("workspace_bar")
+                    .show(ui, |ui| {
+                        ui.horizontal(|ui| {
+                            let all_selected = self.active_workspace.is_none();
+                            let all_label = format!("All ({})", self.windows.len());
+                            let all_btn = egui::Button::new(all_label).fill(if all_selected {
+                                Color32::from_rgb(52, 92, 168)
+                            } else {
+                                Color32::from_rgb(33, 36, 43)
+                            });
+                            if ui.add(all_btn).clicked() {
+                                self.active_workspace = None;
+                                self.selected = 0;
+                            }
+
+                            for ws in &ws_names {
+                                let is_active = self.active_workspace.as_deref() == Some(ws.as_str());
+                                let count = self.count_in_workspace(ws);
+                                let label = format!("{ws} ({count})");
+                                let btn = egui::Button::new(label).fill(if is_active {
+                                    Color32::from_rgb(52, 92, 168)
+                                } else {
+                                    Color32::from_rgb(33, 36, 43)
+                                });
+                                if ui.add(btn).clicked() {
+                                    if is_active {
+                                        self.active_workspace = None;
+                                    } else {
+                                        self.active_workspace = Some(ws.clone());
+                                    }
+                                    self.selected = 0;
+                                }
+                            }
+                        });
+                    });
+
                 ui.add_space(6.0);
 
-                ScrollArea::vertical().show(ui, |ui| {
-                    for (idx, win) in matches.iter().enumerate() {
-                        let is_selected = idx == self.selected;
-                        let row_bg = if is_selected {
-                            ui.visuals().selection.bg_fill
-                        } else {
-                            ui.visuals().widgets.inactive.bg_fill
-                        };
-                        let stroke = if is_selected {
-                            Stroke::new(1.0, Color32::from_rgb(120, 165, 250))
-                        } else {
-                            Stroke::NONE
-                        };
+                ScrollArea::vertical()
+                    .id_salt("window_list")
+                    .show(ui, |ui| {
+                        for (idx, win) in matches.iter().enumerate() {
+                            let is_selected = idx == self.selected;
+                            let row_bg = if is_selected {
+                                ui.visuals().selection.bg_fill
+                            } else {
+                                ui.visuals().widgets.inactive.bg_fill
+                            };
+                            let stroke = if is_selected {
+                                Stroke::new(1.0, Color32::from_rgb(120, 165, 250))
+                            } else {
+                                Stroke::NONE
+                            };
 
-                        let row_frame = Frame::new()
-                            .fill(row_bg)
-                            .stroke(stroke)
-                            .corner_radius(CornerRadius::same(6))
-                            .inner_margin(Margin::symmetric(10, 7));
+                            let row_frame = Frame::new()
+                                .fill(row_bg)
+                                .stroke(stroke)
+                                .corner_radius(CornerRadius::same(6))
+                                .inner_margin(Margin::symmetric(10, 7));
 
-                        let row_resp = row_frame.show(ui, |ui| {
-                            ui.set_width(ui.available_width());
-                            ui.horizontal(|ui| {
-                                ui.colored_label(
-                                    Color32::from_rgb(130, 195, 165),
-                                    format!("[{}]", win.workspace),
-                                );
-                                ui.strong(&win.app);
-                                ui.colored_label(Color32::GRAY, "—");
-                                ui.label(&win.title);
+                            let row_resp = row_frame.show(ui, |ui| {
+                                ui.set_width(ui.available_width());
+                                ui.horizontal(|ui| {
+                                    ui.colored_label(
+                                        Color32::from_rgb(130, 195, 165),
+                                        format!("[{}]", win.workspace),
+                                    );
+                                    ui.strong(&win.app);
+                                    ui.colored_label(Color32::GRAY, "—");
+                                    ui.label(&win.title);
+                                });
                             });
-                        });
 
-                        let interact = ui.interact(
-                            row_resp.response.rect,
-                            ui.make_persistent_id(("row", &win.con_id)),
-                            egui::Sense::click(),
-                        );
-                        if interact.hovered() {
-                            self.selected = idx;
+                            let interact = ui.interact(
+                                row_resp.response.rect,
+                                ui.make_persistent_id(("row", &win.con_id)),
+                                egui::Sense::click(),
+                            );
+                            if interact.hovered() {
+                                self.selected = idx;
+                            }
+                            if interact.clicked() {
+                                self.activate(&ctx, win);
+                            }
                         }
-                        if interact.clicked() {
-                            self.activate(&ctx, win);
-                        }
-                    }
-                });
+                    });
             });
     }
 }
 
 fn main() -> eframe::Result<()> {
+    let workspaces = fetch_workspaces();
     let windows = fetch_windows();
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
@@ -282,6 +391,6 @@ fn main() -> eframe::Result<()> {
     eframe::run_native(
         "window-switcher",
         options,
-        Box::new(|cc| Ok(Box::new(SwitcherApp::new(cc, windows)))),
+        Box::new(|cc| Ok(Box::new(SwitcherApp::new(cc, workspaces, windows)))),
     )
 }
