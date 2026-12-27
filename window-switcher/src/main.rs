@@ -1,19 +1,14 @@
-use eframe::egui;
+use eframe::egui::{self, Color32, CornerRadius, Frame, Key, Margin, ScrollArea, Stroke};
 use serde_json::Value;
-use std::collections::BTreeMap;
 use std::process::{Command, Stdio};
 
 #[derive(Clone)]
 struct WindowEntry {
-    id: String,
+    con_id: String,
+    workspace: String,
     app: String,
     title: String,
-}
-
-#[derive(Default)]
-struct WorkspaceTree {
-    current: Option<String>,
-    by_workspace: BTreeMap<String, Vec<WindowEntry>>,
+    search_text: String,
 }
 
 fn str_field<'a>(v: &'a Value, key: &str) -> Option<&'a str> {
@@ -30,7 +25,14 @@ fn collect_windows(v: &Value, ws: &str, out: &mut Vec<WindowEntry>) {
             let ty = str_field(v, "type");
             let has_pid = map.get("pid").map_or(false, |p| !p.is_null());
             if matches!(ty, Some("con") | Some("floating_con")) && has_pid {
-                let id = map.get("id").map(|i| i.to_string()).unwrap_or_default();
+                let con_id = map
+                    .get("id")
+                    .and_then(|i| {
+                        i.as_u64()
+                            .map(|n| n.to_string())
+                            .or_else(|| Some(i.to_string()))
+                    })
+                    .unwrap_or_default();
                 let app = non_null(map.get("app_id"))
                     .and_then(|x| x.as_str())
                     .or_else(|| {
@@ -40,7 +42,15 @@ fn collect_windows(v: &Value, ws: &str, out: &mut Vec<WindowEntry>) {
                     .unwrap_or("unknown")
                     .to_string();
                 let title = str_field(v, "name").unwrap_or("").to_string();
-                out.push(WindowEntry { id, app, title });
+                let search_text = format!("[{ws}] {app} — {title}").to_lowercase();
+
+                out.push(WindowEntry {
+                    con_id,
+                    workspace: ws.to_string(),
+                    app,
+                    title,
+                    search_text,
+                });
             }
             for child in map.values() {
                 collect_windows(child, ws, out);
@@ -55,45 +65,43 @@ fn collect_windows(v: &Value, ws: &str, out: &mut Vec<WindowEntry>) {
     }
 }
 
-fn find_workspaces(v: &Value, data: &mut WorkspaceTree) {
+fn find_workspaces(v: &Value, out: &mut Vec<WindowEntry>) {
     match v {
         Value::Object(map) => {
             if str_field(v, "type") == Some("workspace") {
-                let ws = str_field(v, "name").unwrap_or("").to_string();
-                if v.get("focused").and_then(|x| x.as_bool()) == Some(true) {
-                    data.current = Some(ws.clone());
-                }
-                let mut windows = Vec::new();
-                collect_windows(v, &ws, &mut windows);
-                // Ensure empty workspaces still appear as buttons if focused
-                data.by_workspace.entry(ws).or_default().extend(windows);
+                let ws = str_field(v, "name").unwrap_or("");
+                collect_windows(v, ws, out);
             } else {
                 for child in map.values() {
-                    find_workspaces(child, data);
+                    find_workspaces(child, out);
                 }
             }
         }
         Value::Array(arr) => {
             for child in arr {
-                find_workspaces(child, data);
+                find_workspaces(child, out);
             }
         }
         _ => {}
     }
 }
 
-fn load_sway_tree() -> WorkspaceTree {
-    let mut data = WorkspaceTree::default();
-    let Ok(output) = Command::new("swaymsg").args(["-t", "get_tree"]).output() else {
-        return data;
-    };
-    if let Ok(tree) = serde_json::from_slice::<Value>(&output.stdout) {
-        find_workspaces(&tree, &mut data);
-    }
-    data
+fn fetch_windows() -> Vec<WindowEntry> {
+    let output = Command::new("swaymsg")
+        .args(["-t", "get_tree"])
+        .output()
+        .expect("failed to run swaymsg");
+    let tree: Value = serde_json::from_slice(&output.stdout).expect("invalid JSON from swaymsg");
+
+    let mut windows = Vec::new();
+    find_workspaces(&tree, &mut windows);
+    windows
 }
 
 fn focus_window(con_id: &str) {
+    if con_id.is_empty() {
+        return;
+    }
     let _ = Command::new("swaymsg")
         .arg(format!("[con_id={con_id}] focus"))
         .stdout(Stdio::null())
@@ -101,115 +109,176 @@ fn focus_window(con_id: &str) {
 }
 
 struct SwitcherApp {
-    tree: WorkspaceTree,
-    selected_ws: String,
-    search: String,
+    windows: Vec<WindowEntry>,
+    query: String,
+    selected: usize,
+    focus_search: bool,
 }
 
 impl SwitcherApp {
-    fn new() -> Self {
-        let tree = load_sway_tree();
-        let selected_ws = tree
-            .current
-            .clone()
-            .or_else(|| tree.by_workspace.keys().next().cloned())
-            .unwrap_or_default();
-
+    fn new(cc: &eframe::CreationContext<'_>, windows: Vec<WindowEntry>) -> Self {
+        apply_custom_theme(&cc.egui_ctx);
         Self {
-            tree,
-            selected_ws,
-            search: String::new(),
+            windows,
+            query: String::new(),
+            selected: 0,
+            focus_search: true,
         }
     }
+
+    fn filtered(&self) -> Vec<&WindowEntry> {
+        let needle = self.query.trim().to_lowercase();
+        if needle.is_empty() {
+            self.windows.iter().collect()
+        } else {
+            self.windows
+                .iter()
+                .filter(|w| w.search_text.contains(&needle))
+                .collect()
+        }
+    }
+
+    fn activate(&self, ctx: &egui::Context, entry: &WindowEntry) {
+        focus_window(&entry.con_id);
+        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+    }
+}
+
+fn apply_custom_theme(ctx: &egui::Context) {
+    let mut style = (*ctx.style()).clone();
+    style.spacing.item_spacing = egui::vec2(8.0, 6.0);
+    style.spacing.button_padding = egui::vec2(10.0, 8.0);
+
+    let mut visuals = egui::Visuals::dark();
+    visuals.panel_fill = Color32::from_rgb(24, 26, 31);
+    visuals.window_fill = Color32::from_rgb(24, 26, 31);
+    visuals.widgets.inactive.bg_fill = Color32::from_rgb(33, 36, 43);
+    visuals.widgets.inactive.corner_radius = CornerRadius::same(6);
+    visuals.widgets.hovered.bg_fill = Color32::from_rgb(45, 50, 60);
+    visuals.widgets.hovered.corner_radius = CornerRadius::same(6);
+    visuals.widgets.active.bg_fill = Color32::from_rgb(66, 118, 214);
+    visuals.widgets.active.corner_radius = CornerRadius::same(6);
+    visuals.selection.bg_fill = Color32::from_rgb(52, 92, 168);
+
+    style.visuals = visuals;
+    ctx.set_style(style);
 }
 
 impl eframe::App for SwitcherApp {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        // Allow closing quickly with Escape
-        if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+        if ctx.input(|i| i.key_pressed(Key::Escape)) {
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
             return;
         }
 
-        egui::CentralPanel::default().show(ctx, |ui| {
-            // Top bar: clickable workspace buttons
-            ui.horizontal_wrapped(|ui| {
-                for ws in self.tree.by_workspace.keys() {
-                    let is_selected = *ws == self.selected_ws;
-                    let is_current = self.tree.current.as_deref() == Some(ws.as_str());
-                    let label = if is_current {
-                        format!("{ws} *")
-                    } else {
-                        ws.clone()
-                    };
+        let matches = self.filtered();
+        if matches.is_empty() {
+            self.selected = 0;
+        } else if self.selected >= matches.len() {
+            self.selected = matches.len() - 1;
+        }
 
-                    if ui.selectable_label(is_selected, label).clicked() {
-                        self.selected_ws = ws.clone();
-                    }
-                }
-            });
-
-            ui.separator();
-
-            // Optional search box
-            ui.horizontal(|ui| {
-                ui.label("Filter:");
-                ui.text_edit_singleline(&mut self.search);
-            });
-
-            ui.separator();
-
-            // Scrollable window list for the selected workspace
-            let query = self.search.to_lowercase();
-            let mut to_focus = None;
-
-            egui::ScrollArea::vertical().show(ui, |ui| {
-                if let Some(windows) = self.tree.by_workspace.get(&self.selected_ws) {
-                    let mut shown = 0;
-                    for win in windows {
-                        let text = format!("{} — {}", win.app, win.title);
-                        if !query.is_empty() && !text.to_lowercase().contains(&query) {
-                            continue;
-                        }
-                        shown += 1;
-
-                        let btn = egui::Button::new(text).frame(true);
-                        if ui
-                            .add_sized([ui.available_width(), 28.0], btn)
-                            .clicked()
-                        {
-                            to_focus = Some(win.id.clone());
-                        }
-                    }
-
-                    if shown == 0 {
-                        ui.weak("No matching windows in this workspace.");
-                    }
-                } else {
-                    ui.weak("No workspaces found.");
-                }
-            });
-
-            if let Some(con_id) = to_focus {
-                focus_window(&con_id);
-                ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        if ctx.input(|i| i.key_pressed(Key::ArrowDown)) && !matches.is_empty() {
+            self.selected = (self.selected + 1) % matches.len();
+        }
+        if ctx.input(|i| i.key_pressed(Key::ArrowUp)) && !matches.is_empty() {
+            self.selected = if self.selected == 0 {
+                matches.len() - 1
+            } else {
+                self.selected - 1
+            };
+        }
+        if ctx.input(|i| i.key_pressed(Key::Enter)) {
+            if let Some(chosen) = matches.get(self.selected) {
+                self.activate(ctx, chosen);
+                return;
             }
-        });
+        }
+
+        let panel_frame = Frame::new()
+            .fill(ctx.style().visuals.panel_fill)
+            .inner_margin(Margin::same(12));
+
+        egui::CentralPanel::default()
+            .frame(panel_frame)
+            .show(ctx, |ui| {
+                let search_id = ui.make_persistent_id("window_search");
+                let response = ui.add(
+                    egui::TextEdit::singleline(&mut self.query)
+                        .id(search_id)
+                        .hint_text("Type to filter windows...")
+                        .desired_width(f32::INFINITY),
+                );
+                if self.focus_search {
+                    response.request_focus();
+                    self.focus_search = false;
+                }
+
+                ui.add_space(6.0);
+
+                ScrollArea::vertical().show(ui, |ui| {
+                    for (idx, win) in matches.iter().enumerate() {
+                        let is_selected = idx == self.selected;
+                        let row_bg = if is_selected {
+                            ui.visuals().selection.bg_fill
+                        } else {
+                            ui.visuals().widgets.inactive.bg_fill
+                        };
+                        let stroke = if is_selected {
+                            Stroke::new(1.0, Color32::from_rgb(120, 165, 250))
+                        } else {
+                            Stroke::NONE
+                        };
+
+                        let row_frame = Frame::new()
+                            .fill(row_bg)
+                            .stroke(stroke)
+                            .corner_radius(CornerRadius::same(6))
+                            .inner_margin(Margin::symmetric(10, 7));
+
+                        let row_resp = row_frame.show(ui, |ui| {
+                            ui.set_width(ui.available_width());
+                            ui.horizontal(|ui| {
+                                ui.colored_label(
+                                    Color32::from_rgb(130, 195, 165),
+                                    format!("[{}]", win.workspace),
+                                );
+                                ui.strong(&win.app);
+                                ui.colored_label(Color32::GRAY, "—");
+                                ui.label(&win.title);
+                            });
+                        });
+
+                        let interact = ui.interact(
+                            row_resp.response.rect,
+                            ui.make_persistent_id(("row", &win.con_id)),
+                            egui::Sense::click(),
+                        );
+                        if interact.hovered() {
+                            self.selected = idx;
+                        }
+                        if interact.clicked() {
+                            self.activate(ctx, win);
+                        }
+                    }
+                });
+            });
     }
 }
 
 fn main() -> eframe::Result<()> {
+    let windows = fetch_windows();
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_inner_size([600.0, 380.0])
             .with_title("Window Switcher")
-            .with_always_on_top(),
+            .with_inner_size([640.0, 400.0])
+            .with_decorations(false),
         ..Default::default()
     };
 
     eframe::run_native(
         "window-switcher",
         options,
-        Box::new(|_cc| Ok(Box::new(SwitcherApp::new()))),
+        Box::new(|cc| Ok(Box::new(SwitcherApp::new(cc, windows)))),
     )
 }

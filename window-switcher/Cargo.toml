@@ -4,5 +4,5 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-eframe = "0.31"
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "system_fonts", "x11"] }
 serde_json = { version = "1", features = ["preserve_order"] }
