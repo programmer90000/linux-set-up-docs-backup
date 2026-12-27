@@ -145,27 +145,29 @@ impl SwitcherApp {
 }
 
 fn apply_custom_theme(ctx: &egui::Context) {
-    let mut style = (*ctx.style()).clone();
-    style.spacing.item_spacing = egui::vec2(8.0, 6.0);
-    style.spacing.button_padding = egui::vec2(10.0, 8.0);
+    ctx.global_style_mut(|style| {
+        style.spacing.item_spacing = egui::vec2(8.0, 6.0);
+        style.spacing.button_padding = egui::vec2(10.0, 8.0);
 
-    let mut visuals = egui::Visuals::dark();
-    visuals.panel_fill = Color32::from_rgb(24, 26, 31);
-    visuals.window_fill = Color32::from_rgb(24, 26, 31);
-    visuals.widgets.inactive.bg_fill = Color32::from_rgb(33, 36, 43);
-    visuals.widgets.inactive.corner_radius = CornerRadius::same(6);
-    visuals.widgets.hovered.bg_fill = Color32::from_rgb(45, 50, 60);
-    visuals.widgets.hovered.corner_radius = CornerRadius::same(6);
-    visuals.widgets.active.bg_fill = Color32::from_rgb(66, 118, 214);
-    visuals.widgets.active.corner_radius = CornerRadius::same(6);
-    visuals.selection.bg_fill = Color32::from_rgb(52, 92, 168);
+        let mut visuals = egui::Visuals::dark();
+        visuals.panel_fill = Color32::from_rgb(24, 26, 31);
+        visuals.window_fill = Color32::from_rgb(24, 26, 31);
+        visuals.widgets.inactive.bg_fill = Color32::from_rgb(33, 36, 43);
+        visuals.widgets.inactive.corner_radius = CornerRadius::same(6);
+        visuals.widgets.hovered.bg_fill = Color32::from_rgb(45, 50, 60);
+        visuals.widgets.hovered.corner_radius = CornerRadius::same(6);
+        visuals.widgets.active.bg_fill = Color32::from_rgb(66, 118, 214);
+        visuals.widgets.active.corner_radius = CornerRadius::same(6);
+        visuals.selection.bg_fill = Color32::from_rgb(52, 92, 168);
 
-    style.visuals = visuals;
-    ctx.set_style(style);
+        style.visuals = visuals;
+    });
 }
 
 impl eframe::App for SwitcherApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        let ctx = ui.ctx().clone();
+
         if ctx.input(|i| i.key_pressed(Key::Escape)) {
             ctx.send_viewport_cmd(egui::ViewportCommand::Close);
             return;
@@ -190,18 +192,19 @@ impl eframe::App for SwitcherApp {
         }
         if ctx.input(|i| i.key_pressed(Key::Enter)) {
             if let Some(chosen) = matches.get(self.selected) {
-                self.activate(ctx, chosen);
+                self.activate(&ctx, chosen);
                 return;
             }
         }
 
+        let panel_fill = ctx.global_style().visuals.panel_fill;
         let panel_frame = Frame::new()
-            .fill(ctx.style().visuals.panel_fill)
+            .fill(panel_fill)
             .inner_margin(Margin::same(12));
 
         egui::CentralPanel::default()
             .frame(panel_frame)
-            .show(ctx, |ui| {
+            .show(ui, |ui| {
                 let search_id = ui.make_persistent_id("window_search");
                 let response = ui.add(
                     egui::TextEdit::singleline(&mut self.query)
@@ -258,7 +261,7 @@ impl eframe::App for SwitcherApp {
                             self.selected = idx;
                         }
                         if interact.clicked() {
-                            self.activate(ctx, win);
+                            self.activate(&ctx, win);
                         }
                     }
                 });
