@@ -1,0 +1,5 @@
+include ~/.config/sway/conf.d/autostart.conf
+include ~/.config/sway/conf.d/input.conf
+include ~/.config/sway/conf.d/keybindings.conf
+include ~/.config/sway/conf.d/settings.conf
+for_window [title="^Window Switcher$"] floating enable, move position center
