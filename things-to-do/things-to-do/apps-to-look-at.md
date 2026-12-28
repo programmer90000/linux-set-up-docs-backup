@@ -14,7 +14,6 @@
 | Look at aria2 | ❌ |
 | Look at bubblewrap and bubblejail | ❌ |
 | Look at ExifTool | ❌ |
-| Look at rmlint | ❌ |
 | Look at yt-dlp | ❌ |
 | Look at Bleachbit | ❌ |
 | Look at isd [https://github.com/kainctl/isd](https://github.com/kainctl/isd) | ❌ |
