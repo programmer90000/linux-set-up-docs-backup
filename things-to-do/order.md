@@ -1,6 +1,6 @@
 I deleted the VM completely and installed it from scratch on 21st of Dec
 
-I deleted all of the snapshots except for the initial snapshot and ran them on the 22nd of Dec
+I deleted all of the snapshots except for the initial snapshot and ran them on the 28th of Dec
 
 [test-power-options.md](test-power-options.md)
 
