@@ -1,5 +1,3 @@
-https://github.com/XXiaoA/atone.nvim/blob/main/lua/atone/config.lua
-
 https://github.com/windwp/nvim-autopairs/blob/master/README.md - Use the Default Values section
 
 https://github.com/numToStr/Comment.nvim/blob/master/README.md - Use the Configuration section
