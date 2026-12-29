@@ -4,7 +4,7 @@
 | App List | ✅ |
 | Clock | ✅ |
 | Date | ✅ |
-| MPD | ❌ |
+| MPD - Works but I need to test volume | ❌ |
 | Pipewire | ❌ |
 | Volume | ❌ |
 | Bluetooth | ❌ |
