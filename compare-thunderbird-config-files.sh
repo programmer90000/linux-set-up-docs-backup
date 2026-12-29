@@ -18,16 +18,12 @@ FILES=(
   "xulstore.json"
 )
 
-# 1. Reset Thunderbird config directory and initialize custom-profile
+# 1. Reset Thunderbird config directory and register custom-profile
 rm -rf "$TB_CONFIG_DIR"
 mkdir -p "$PROFILE_DIR"
 thunderbird -CreateProfile "custom-profile $PROFILE_DIR"
-thunderbird -P custom-profile &
-sleep 3
-pkill thunderbird 2>/dev/null || true
-wait 2>/dev/null || true
 
-# 2. Copy config files into the right locations
+# 2. Copy custom config files BEFORE the first launch
 for f in "${FILES[@]}"; do
   if [ -e "$SRC_CONFIG_DIR/$f" ]; then
     if [ "$f" = "installs.ini" ] || [ "$f" = "profiles.ini" ]; then
@@ -37,6 +33,12 @@ for f in "${FILES[@]}"; do
     fi
   fi
 done
+
+# Initialize Thunderbird with the custom files already in place
+thunderbird -P custom-profile &
+sleep 3
+pkill thunderbird 2>/dev/null || true
+wait 2>/dev/null || true
 
 # 3. Reset ~/thunderbird-original-files/ and snapshot ~/.config/thunderbird
 rm -rf "$ORIG_DIR"
