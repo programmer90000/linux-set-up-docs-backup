@@ -6,8 +6,6 @@ https://github.com/sindrets/diffview.nvim/blob/main/README.md - Use the configur
 
 https://github.com/lukas-reineke/indent-blankline.nvim/blob/master/lua/ibl/config.lua
 
-https://github.com/mason-org/mason.nvim/blob/main/README.md - Use the Configuration section
-
 https://github.com/nvim-tree/nvim-tree.lua/blob/master/doc/nvim-tree-lua.txt
 
 https://github.com/Isrothy/neominimap.nvim/blob/main/README.md - Use the configuration section
