@@ -18,8 +18,6 @@ https://github.com/kylechui/nvim-surround/blob/main/lua/nvim-surround/config.lua
 
 https://github.com/nvim-tree/nvim-web-devicons/blob/master/README.md - Use the Setup section
 
-https://github.com/lucc/nvimpager/blob/main/lua/nvimpager/options.lua
-
 https://github.com/MeanderingProgrammer/render-markdown.nvim/blob/main/README.md - Use the setup section
 
 https://github.com/nvim-treesitter/nvim-treesitter/blob/main/lua/nvim-treesitter/config.lua
