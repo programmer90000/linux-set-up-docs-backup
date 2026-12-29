@@ -14,7 +14,7 @@
 | Power | ❌ |
 | Wheeltani | ❌ |
 | Caps Lock | ❌ |
-| Copyq | ❌ |
+| Copyq | ✅ |
 | Mod | ❌ |
 | Notifications | ❌ |
 | Show More | ❌ |
