@@ -2,8 +2,8 @@
 |---------|-----------|
 | Make dash scrollable | ✅ |
 | App List | ✅ |
-| Clock | ❌ |
-| Date | ❌ |
+| Clock | ✅ |
+| Date | ✅ |
 | MPD | ❌ |
 | Pipewire | ❌ |
 | Volume | ❌ |
