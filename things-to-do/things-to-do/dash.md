@@ -13,7 +13,7 @@
 | Network | ❌ |
 | Power | ❌ |
 | Wheeltani | ❌ |
-| Caps Lock | ❌ |
+| Caps Lock | ✅ |
 | Copyq | ✅ |
 | Mod | ❌ |
 | Notifications | ❌ |
