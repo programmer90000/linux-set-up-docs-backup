@@ -1,4 +1,4 @@
-https://github.com/numToStr/Comment.nvim/blob/master/README.md - Use the Configuration section
+
 
 https://github.com/stevearc/conform.nvim/blob/master/README.md
 
