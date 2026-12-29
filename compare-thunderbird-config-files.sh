@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SRC_CONFIG_DIR="$HOME/apps/config/thunderbird"
+SRC_CONFIG_DIR="$HOME/linux-set-up-docs/apps/config/thunderbird"
 TB_CONFIG_DIR="$HOME/.config/thunderbird"
 PROFILE_DIR="$TB_CONFIG_DIR/custom-profile"
 ORIG_DIR="$HOME/thunderbird-original-files"
