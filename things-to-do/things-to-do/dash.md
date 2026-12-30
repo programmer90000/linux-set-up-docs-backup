@@ -4,7 +4,7 @@
 | App List | ✅ |
 | Clock | ✅ |
 | Date | ✅ |
-| MPD - Works but I need to test volume | ❌ |
+| MPD - Works but I need to test volume and multiple media playing. It should be scrollable | ❌ |
 | Pipewire | ❌ |
 | Volume | ❌ |
 | Bluetooth | ❌ |
