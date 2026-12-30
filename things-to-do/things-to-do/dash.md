@@ -18,4 +18,4 @@
 | Mod | ❌ |
 | Notifications | ❌ |
 | Show More | ❌ |
-| Workspaces - Highlight the current workspace | ❌ |
+| Workspaces - Make it scrollable if theres too many | ❌ |
