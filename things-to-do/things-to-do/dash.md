@@ -18,4 +18,4 @@
 | Mod | ❌ |
 | Notifications | ❌ |
 | Show More | ❌ |
-| Workspaces | ❌ |
+| Workspaces - Highlight the current workspace | ❌ |
