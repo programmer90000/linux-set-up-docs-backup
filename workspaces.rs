@@ -32,6 +32,8 @@ fn switch_workspace(name: &str) {
 }
 
 fn rebuild_list(list: &gtk::Box, pop: &gtk::Popover, items: &[WorkspaceItem]) {
+    eprintln!("workspaces: {items:?}");
+
     while let Some(child) = list.first_child() {
         list.remove(&child);
     }
@@ -58,11 +60,15 @@ fn install_css() {
     let provider = gtk::CssProvider::new();
     provider.load_from_data(
         "
-        button.focused {
-            font-weight: bold;
-            background-color: alpha(currentColor, 0.18);
-            border: 1px solid currentColor;
-            border-radius: 6px;
+        popover box button.focused,
+        popover box button.focused:hover,
+        popover box button.focused:active {
+            background-color: #ff0000;
+            background-image: none;
+            color: #ffffff;
+        }
+        popover box button.focused > label {
+            color: #ffffff;
         }
         ",
     );
@@ -70,7 +76,7 @@ fn install_css() {
         gtk::style_context_add_provider_for_display(
             &display,
             &provider,
-            gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+            gtk::STYLE_PROVIDER_PRIORITY_USER,
         );
     }
 }
