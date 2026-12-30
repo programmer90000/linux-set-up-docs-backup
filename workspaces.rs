@@ -54,7 +54,30 @@ fn rebuild_list(list: &gtk::Box, pop: &gtk::Popover, items: &[WorkspaceItem]) {
     }
 }
 
+fn install_css() {
+    let provider = gtk::CssProvider::new();
+    provider.load_from_data(
+        "
+        button.focused {
+            font-weight: bold;
+            background-color: alpha(currentColor, 0.18);
+            border: 1px solid currentColor;
+            border-radius: 6px;
+        }
+        ",
+    );
+    if let Some(display) = gtk::gdk::Display::default() {
+        gtk::style_context_add_provider_for_display(
+            &display,
+            &provider,
+            gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
+        );
+    }
+}
+
 pub fn build(ctx: &Ctx) -> gtk::Widget {
+    install_css();
+
     let list = gtk::Box::new(gtk::Orientation::Vertical, 2);
     let (mb, pop) = menu_button(ctx, &list);
     mb.set_label(ctx.cfg.icon.as_deref().unwrap_or("▦"));
