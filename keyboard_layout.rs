@@ -6,7 +6,7 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
         kind: "keyboard_layout",
         icon: "⌨",
         format: "{icon} {text}",
-        command: Some(r##"localectl status 2>/dev/null | awk '/X11 Layout/{print $3}' | grep . || echo ''"##),
+        command: Some(r##"swaymsg -t get_inputs -r | jq -r 'first(.[] | select(.type == "keyboard") | .xkb_active_layout_name | select(. != null and . != "English (UK)"))'"##),
         ..Default::default()
     })
 }
