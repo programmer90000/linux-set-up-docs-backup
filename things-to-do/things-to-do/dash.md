@@ -9,7 +9,7 @@
 | Volume | ❌ |
 | Bluetooth | ❌ |
 | Command | ❌ |
-| Keyboard Layout | ❌ |
+| Keyboard Layout | ✅ |
 | Network | ❌ |
 | Power | ❌ |
 | Wheeltani | ❌ |
