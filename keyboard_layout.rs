@@ -6,9 +6,7 @@ pub fn build(ctx: &Ctx) -> gtk::Widget {
         kind: "keyboard_layout",
         icon: "⌨",
         format: "{icon} {text}",
-        command: Some(
-            r##"swaymsg -m -r -t subscribe '["input"]' | jq --unbuffered -r 'select((.change == "xkb_keymap" or .change == "xkb_layout") and .input.type == "keyboard") | .input.xkb_active_layout_name // empty'"##,
-        ),
+        command: Some("echo TEST"),
         ..Default::default()
     })
 }
