@@ -12,7 +12,7 @@
 | Keyboard Layout | ✅ |
 | Network | ❌ |
 | Power | ❌ |
-| Wheeltani | ❌ |
+| Wheeltani | ✅ |
 | Caps Lock | ✅ |
 | Copyq | ✅ |
 | Mod | ❌ |
